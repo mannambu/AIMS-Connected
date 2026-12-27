@@ -1,0 +1,493 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><base target="_top"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F03 · Quản lý tài khoản nhân viên | AIMS</title><link rel="stylesheet" href="atlas.css"><header><nav><a href="index.html" class="home">◈ AIMS</a><a class="top" href="index.html">Bản đồ</a><select aria-label="Chuyển module" onchange="location.href=this.value"><option selected value="M01.html">M01 · Quản lý tài khoản và phân quyền</option><option value="M02.html">M02 · Quản lý món ăn và công thức</option><option value="M03.html">M03 · Quản lý nguyên liệu và lô nguyên liệu</option><option value="M04.html">M04 · Quản lý nhà cung cấp và mua hàng</option><option value="M05.html">M05 · Quản lý nhập kho</option><option value="M06.html">M06 · Quản lý xuất kho và hao hụt</option><option value="M07.html">M07 · Quản lý kiểm kê</option><option value="M08.html">M08 · Quản lý bán hàng tại quầy (POS)</option><option value="M09.html">M09 · Quản lý hoạt động bếp (KDS)</option><option value="M10.html">M10 · Báo cáo và cảnh báo</option></select><div class="search"><input type="search" aria-label="Tìm chức năng" placeholder="Tìm mã hoặc tên…"><div id="results" hidden><a href="F01.html"><b>F01</b> Đăng nhập</a><a href="F02.html"><b>F02</b> Đăng xuất</a><a href="F03.html"><b>F03</b> Quản lý tài khoản nhân viên</a><a href="F04.html"><b>F04</b> Quản lý vai trò</a><a href="F05.html"><b>F05</b> Tra cứu quyền theo vai trò</a><a href="F06.html"><b>F06</b> Tra cứu nhật ký hoạt động</a><a href="F07.html"><b>F07</b> Quản lý thông tin món ăn và nhóm món</a><a href="F08.html"><b>F08</b> Quản lý trạng thái kinh doanh món ăn</a><a href="F09.html"><b>F09</b> Tìm kiếm và tra cứu món ăn</a><a href="F10.html"><b>F10</b> Tạo và cập nhật công thức định lượng</a><a href="F11.html"><b>F11</b> Phê duyệt và quản lý phiên bản công thức</a><a href="F12.html"><b>F12</b> Quản lý giá bán món ăn</a><a href="F13.html"><b>F13</b> Tính chi phí nguyên liệu và lãi sau nguyên liệu dự kiến</a><a href="F14.html"><b>F14</b> Tự động xác định khả năng bán của món ăn</a><a href="F15.html"><b>F15</b> Quản lý thông tin và phân loại nguyên liệu</a><a href="F16.html"><b>F16</b> Quản lý đơn vị tính và quy đổi</a><a href="F17.html"><b>F17</b> Thiết lập mức tồn kho tối thiểu</a><a href="F18.html"><b>F18</b> Theo dõi tồn kho nguyên liệu</a><a href="F19.html"><b>F19</b> Quản lý thông tin lô nguyên liệu</a><a href="F20.html"><b>F20</b> Theo dõi số lượng và lịch sử biến động từng lô</a><a href="F21.html"><b>F21</b> Quản lý trạng thái và hạn sử dụng lô</a><a href="F22.html"><b>F22</b> Xác định thứ tự sử dụng lô theo FEFO</a><a href="F23.html"><b>F23</b> Quản lý thông tin nhà cung cấp</a><a href="F24.html"><b>F24</b> Liên kết nguyên liệu với nhà cung cấp</a><a href="F25.html"><b>F25</b> Theo dõi lịch sử giá nhập nguyên liệu</a><a href="F26.html"><b>F26</b> Thống kê và gợi ý nhu cầu nhập nguyên liệu</a><a href="F27.html"><b>F27</b> Lập và cập nhật phiếu nhập kho</a><a href="F28.html"><b>F28</b> Kiểm nhận và xác nhận nhập kho</a><a href="F29.html"><b>F29</b> Tra cứu lịch sử nhập kho và xử lý sai sót</a><a href="F30.html"><b>F30</b> Tự động giữ và giải phóng nguyên liệu theo đơn hàng</a><a href="F31.html"><b>F31</b> Tự động xuất kho theo định lượng và FEFO</a><a href="F32.html"><b>F32</b> Lập phiếu xuất kho ngoài hoạt động bán hàng</a><a href="F33.html"><b>F33</b> Ghi nhận hao hụt, hư hỏng và tiêu hủy nguyên liệu</a><a href="F34.html"><b>F34</b> Xử lý sai lệch nguyên liệu và điều chỉnh lô ngoài kiểm kê</a><a href="F35.html"><b>F35</b> Tra cứu lịch sử xuất kho</a><a href="F36.html"><b>F36</b> Tạo và quản lý phiên kiểm kê</a><a href="F37.html"><b>F37</b> Ghi nhận số lượng tồn kho thực tế</a><a href="F38.html"><b>F38</b> Đối chiếu tồn kho và xác định nguyên nhân chênh lệch</a><a href="F39.html"><b>F39</b> Phê duyệt kết quả và điều chỉnh tồn kho</a><a href="F40.html"><b>F40</b> Hiển thị và tra cứu danh sách món bán tại quầy</a><a href="F41.html"><b>F41</b> Tạo và cập nhật đơn hàng</a><a href="F42.html"><b>F42</b> Kiểm tra đơn nháp trước thanh toán</a><a href="F43.html"><b>F43</b> Quản lý và áp dụng chương trình giảm giá, tặng món</a><a href="F44.html"><b>F44</b> Thanh toán tiền mặt và phát hành hóa đơn</a><a href="F45.html"><b>F45</b> Tra cứu và in lại hóa đơn</a><a href="F46.html"><b>F46</b> Hủy đơn hàng và hoàn tiền</a><a href="F47.html"><b>F47</b> Xử lý sai sót và điều chỉnh hóa đơn</a><a href="F48.html"><b>F48</b> Đối soát tiền mặt và chốt ngày kinh doanh</a><a href="F49.html"><b>F49</b> Hiển thị và theo dõi danh sách đơn hàng tại bếp</a><a href="F50.html"><b>F50</b> Tiếp nhận đơn hàng và bắt đầu chế biến</a><a href="F51.html"><b>F51</b> Xác nhận hoàn thành đơn hàng</a><a href="F52.html"><b>F52</b> Báo cáo và xử lý sự cố trong quá trình chế biến</a><a href="F53.html"><b>F53</b> Tổng hợp doanh thu, chi phí và kết quả kinh doanh</a><a href="F54.html"><b>F54</b> Thống kê tình hình tiêu thụ món ăn</a><a href="F55.html"><b>F55</b> Báo cáo nhập, xuất và tồn kho nguyên liệu</a><a href="F56.html"><b>F56</b> Báo cáo hao hụt và tổn thất nguyên liệu</a><a href="F57.html"><b>F57</b> Cảnh báo nguyên liệu sắp hết và hết hàng</a><a href="F58.html"><b>F58</b> Cảnh báo nguyên liệu sắp hết hạn và đã hết hạn</a><a href="F59.html"><b>F59</b> Ước lượng nguy cơ dư thừa trước hạn và phát hiện tồn chậm</a><a href="F60.html"><b>F60</b> Phát hiện và cảnh báo chênh lệch tồn kho bất thường</a><a href="F61.html"><b>F61</b> Thống kê hỗ trợ đánh giá định lượng và nguồn cung cấp</a><a href="F62.html"><b>F62</b> Quản lý, cấu hình và theo dõi xử lý cảnh báo</a></div></div></nav></header><main><div class="crumb"><a style="float:right;font-weight:bold" href="F03.html">↖ Sơ đồ F03</a><a href="index.html">← Tổng quan</a> &nbsp; / &nbsp; <a href="M01.html">M01 · Quản lý tài khoản và phân quyền</a> &nbsp; / &nbsp; F03</div><small>F03 &nbsp; / &nbsp; UC DETAIL v0.19</small><h1>Quản lý tài khoản nhân viên</h1><div class="lead"><p>Cho phép quản lý các tài khoản liên kết với hồ sơ nhân viên và cho phép mỗi người tự quản lý liên hệ, đổi mật khẩu cá nhân. Admin cấp một tài khoản cho mỗi vai trò cần dùng; hệ thống tạo tên đăng nhập từ mã nhân viên và hậu tố vai trò. Admin đặt mật khẩu ban đầu và bàn giao; nhân viên được đổi mật khẩu nhưng không đổi tên đăng nhập. Admin có thể mở Truy cập hỗ trợ chỉ xem để kiểm tra giao diện và dữ liệu mà tài khoản được hỗ trợ được phép xem. Tài khoản bị khóa vẫn giữ lịch sử nghiệp vụ.</p>
+</div><div class="jump"><a href="#flow">Luồng chính · 8</a><a href="#alt">Thay thế · 13</a><a href="#err">Ngoại lệ · 14</a><a href="#ac">Nghiệm thu · 28</a><a href="#rules">Quy tắc · M01</a></div><div class="columns"><aside><small>ĐỐI TƯỢNG</small><ul>
+<li><strong>Administrator:</strong> Tạo tài khoản theo từng vai trò, tra cứu, cập nhật hồ sơ, khóa/mở khóa và đặt lại mật khẩu cho nhân viên. Khi có quyền Truy cập hỗ trợ, xem giao diện và dữ liệu theo quyền xem của tài khoản được chọn.</li>
+<li><strong>Restaurant Manager:</strong> Tra cứu, cập nhật hồ sơ, khóa/mở khóa tài khoản thuộc các vai trò Head Chef, Chef, Staff, Warehouse Staff và Purchasing Staff. Không sửa tên đăng nhập hoặc đặt lại mật khẩu cho người khác; không tự nâng quyền.</li>
+<li><strong>Cả bảy vai trò:</strong> Dùng phiên cá nhân để tự đổi mật khẩu theo <a class="ref" href="#A8">A8</a> hoặc xem hồ sơ và sửa thông tin liên hệ của chính mình theo <a class="ref" href="#A13">A13</a>. Không cần quyền quản lý tài khoản.</li>
+</ul>
+<small>KÍCH HOẠT</small><p>Người có quyền mở <strong>Quản lý tài khoản nhân viên</strong>; người dùng chọn <strong>Tài khoản của tôi → Đổi mật khẩu</strong>; hoặc Admin chọn <strong>Truy cập hỗ trợ</strong> từ một tài khoản thuộc phạm vi được quản lý. Người dùng thuộc bất kỳ vai trò nào cũng có thể mở <strong>Tài khoản của tôi</strong> để xem hoặc sửa thông tin liên hệ theo <a class="ref" href="#A13">A13</a>.</p>
+<small>TIỀN ĐIỀU KIỆN</small><ul>
+<li>Quản lý tài khoản: Người thực hiện đã đăng nhập bằng tài khoản của mình và có quyền đối với thao tác, tài khoản cần quản lý. Luồng tạo tài khoản do Administrator thực hiện.</li>
+<li>Tự đổi mật khẩu hoặc xem, sửa liên hệ cá nhân tại <a class="ref" href="#A13">A13</a>: Người dùng có phiên cá nhân hợp lệ của chính mình. Phiên hỗ trợ và phiên thiết bị bếp không được thực hiện các thao tác này.</li>
+<li>Truy cập hỗ trợ: Admin có phiên đăng nhập hợp lệ và quyền hỗ trợ; tài khoản được chọn còn hoạt động, nằm trong phạm vi được hỗ trợ. Hệ thống có thể lưu nhật ký cần thiết vào nơi lưu chính hoặc dự phòng trước khi hiển thị dữ liệu.</li>
+</ul>
+<a href="M01.html">← Về M01</a></aside><article><h2 id="flow">Luồng chính</h2><div class="step" id="s1"><b>1</b><div><p>Hệ thống hiển thị danh sách tài khoản, mã nhân viên, họ tên, tên đăng nhập, vai trò và trạng thái trong phạm vi quản lý.</p>
+</div></div><div class="step" id="s2"><b>2</b><div><p>Administrator chọn <strong>Tạo tài khoản</strong> và chọn hồ sơ nhân viên đã có. Nếu chưa có hồ sơ, thực hiện <a class="ref" href="#A11">A11</a> rồi quay lại bước này.</p>
+</div></div><div class="step" id="s3"><b>3</b><div><p>Admin chọn một trong bảy vai trò cố định. Hệ thống hiển thị bộ quyền, tài khoản nhân viên đang có và tên đăng nhập theo mã nhân viên/hậu tố vai trò. Không chọn nhóm bếp hoặc tùy chỉnh quyền.</p>
+</div></div><div class="step" id="s4"><b>4</b><div><p>Admin nhập mật khẩu ban đầu và xác nhận mật khẩu, kiểm tra thông tin rồi chọn <strong>Lưu</strong>. Tên đăng nhập không được sửa tự do.</p>
+</div></div><div class="step" id="s5"><b>5</b><div><p>Hệ thống kiểm tra quyền, hồ sơ nhân viên, vai trò, tính duy nhất của cặp nhân viên–vai trò và tên đăng nhập; kiểm tra mật khẩu dài 8–15 ký tự, có chữ hoa, ký tự đặc biệt và phần xác nhận khớp.</p>
+</div></div><div class="step" id="s6"><b>6</b><div><p>Hệ thống băm mật khẩu, tạo tài khoản Hoạt động liên kết với hồ sơ nhân viên, lưu vai trò và ghi nhật ký. Nhật ký không chứa mật khẩu hoặc giá trị băm.</p>
+</div></div><div class="step" id="s7"><b>7</b><div><p>Hệ thống thông báo kết quả, hiển thị tên đăng nhập và cập nhật danh sách. Không cung cấp chức năng xem lại mật khẩu đã lưu.</p>
+</div></div><div class="step" id="s8"><b>8</b><div><p>Admin trực tiếp bàn giao tên đăng nhập cùng mật khẩu mình vừa đặt. Nhân viên đăng nhập tại <a class="ref" href="F01.html">F01</a> và có thể tự đổi mật khẩu theo <a class="ref" href="#A8">A8</a>; không bắt buộc đổi ở lần đầu.</p>
+</div></div><section class="end"><small>HẬU ĐIỀU KIỆN</small><ul>
+<li>Tạo thành công: Tài khoản mới liên kết với hồ sơ nhân viên đã chọn, có tên đăng nhập duy nhất, mật khẩu đã băm, đúng một vai trò và trạng thái Hoạt động. Không tạo lại hồ sơ nhân viên chỉ vì cấp thêm tài khoản khác vai trò. Admin bàn giao thông tin đăng nhập.</li>
+<li>Cập nhật thành công: Chỉ các thông tin được phép thay đổi được lưu. Quyền sửa hồ sơ không tự cấp quyền sửa thông tin đăng nhập hoặc phân quyền. Tại <a class="ref" href="#A13">A13</a>, cả bảy vai trò chỉ được cập nhật số điện thoại hoặc email của chính mình, giữ nguyên thông tin đăng nhập và quyền.</li>
+<li>Khóa thành công: Tài khoản được chọn không thể đăng nhập; mọi phiên của tài khoản và phiên hỗ trợ liên quan bị thu hồi; lịch sử được giữ nguyên. Tài khoản khác của cùng nhân viên không bị khóa. Mở khóa thành công chỉ cho phép đăng nhập lại khi hết thời gian chờ nếu còn; không khôi phục phiên cũ.</li>
+<li>Đổi hoặc đặt lại mật khẩu thành công: Mật khẩu mới được lưu dưới dạng băm, mật khẩu cũ hết hiệu lực; thu hồi tất cả phiên của tài khoản được đổi mật khẩu và các phiên hỗ trợ liên quan. Nếu tự đổi, phiên hiện tại cũng bị thu hồi. Nếu Admin đặt lại cho người khác, phiên Admin không bị thu hồi chỉ vì thao tác này. Chỉ thông báo hoàn tất khi mật khẩu mới và việc thu hồi phiên đều có hiệu lực. Giữ bộ đếm đăng nhập sai và thời gian chờ còn lại. Không đổi mật khẩu hoặc thu hồi phiên của tài khoản khác thuộc cùng nhân viên.</li>
+<li>Mở hỗ trợ thành công: Admin chỉ xem trong phạm vi quyền xem của tài khoản đích và quyền hỗ trợ được cấp. Nhật ký phân biệt Admin thực hiện với tài khoản được hỗ trợ; không thay đổi mật khẩu, quyền hoặc dữ liệu nghiệp vụ của tài khoản đích.</li>
+<li>Kết thúc hỗ trợ: Phiên hỗ trợ mất hiệu lực. Admin quay về tài khoản của mình nếu phiên Admin còn hợp lệ; phiên làm việc riêng của nhân viên không bị ảnh hưởng.</li>
+<li>Chỉ tra cứu: Thông tin được hiển thị trong phạm vi được phép; không hiển thị mật khẩu đã lưu.</li>
+<li>Bị từ chối hoặc xử lý thất bại trước khi lưu: Dữ liệu của yêu cầu đó không được áp dụng. Nếu dữ liệu đã lưu nhưng nhật ký gặp lỗi, giữ đúng kết quả thực tế và thông báo riêng lỗi ghi nhật ký.</li>
+</ul>
+</section><div class="alt" id="alt"><h2>Luồng thay thế · 13</h2><details id="A1"><summary><b>A1</b> Tra cứu tài khoản, thay cho bước 2</summary><section><p>Người dùng nhập điều kiện tìm kiếm, chọn tài khoản và xem thông tin thuộc phạm vi được phép. Hệ thống không hiển thị mật khẩu đã lưu.</p>
+</section></details><details id="A2"><summary><b>A2</b> Cập nhật hồ sơ, thay cho bước 2</summary><section><p>Người có quyền mở hồ sơ nhân viên liên kết với tài khoản, cập nhật họ tên hoặc thông tin liên hệ rồi lưu. Hệ thống kiểm tra quyền trên tài khoản đích; Manager chỉ quản lý năm vai trò nhân viên đã liệt kê, Administrator quản lý cả tài khoản Administrator/Restaurant Manager. Thay đổi hồ sơ dùng chung và nhật ký được lưu; quyền sửa hồ sơ không cho phép khóa/mở khóa, đổi thông tin đăng nhập hoặc quản lý tài khoản vai trò khác ngoài phạm vi. Các tài khoản liên quan hiển thị thông tin hồ sơ mới, nhưng mã nhân viên, tên đăng nhập, mật khẩu, vai trò và lịch sử cũ không thay đổi. Tự sửa liên hệ qua <a class="ref" href="#A13">A13</a>, tự đổi mật khẩu qua <a class="ref" href="#A8">A8</a>.</p>
+</section></details><details id="A3"><summary><b>A3</b> Admin đặt lại mật khẩu</summary><section><p>Từ phiên Admin thông thường, Admin chọn đúng tài khoản cần hỗ trợ, nhập mật khẩu mới và xác nhận, ghi lý do rồi xác minh bằng mật khẩu của chính Admin. Hệ thống kiểm tra quyền và dữ liệu, lưu mật khẩu mới dưới dạng băm, thu hồi các phiên của tài khoản đích cùng phiên hỗ trợ liên quan và ghi nhật ký. Admin bàn giao mật khẩu mới. Giữ tên đăng nhập, vai trò, trạng thái khóa, bộ đếm sai và thời gian chờ còn lại; không ảnh hưởng tài khoản khác của cùng nhân viên. Không hiển thị hoặc ghi nhật ký mật khẩu cũ/mới. Nếu Admin tự đổi mật khẩu của mình, dùng <a class="ref" href="#A8">A8</a>.</p>
+</section></details><details id="A4"><summary><b>A4</b> Cấp tài khoản cho vai trò khác</summary><section><p>Khi nhân viên thực sự được giao kiêm nhiệm vai trò khác, Admin chọn hồ sơ đã có, kiểm tra các tài khoản liên quan và thực hiện luồng chính cho vai trò mới. Không cấp tài khoản Manager chỉ để bổ sung một thao tác ngoài vai trò hiện tại. Giữ tài khoản và lịch sử vai trò cũ; nếu nhân viên không còn làm nhiệm vụ cũ thì khóa riêng tài khoản đó theo <a class="ref" href="#A5">A5</a>. Không đổi vai trò hoặc tên đăng nhập tài khoản cũ; tài khoản mới dùng đúng bộ quyền cố định của vai trò mới, không sao chép hoặc cộng quyền.</p>
+</section></details><details id="A5"><summary><b>A5</b> Khóa tài khoản</summary><section><p>Người có quyền chọn đúng tài khoản, chọn <strong>Khóa</strong>, nhập lý do và xác nhận. Hệ thống hiển thị rõ tài khoản bị khóa cùng các tài khoản khác của nhân viên vẫn đang hoạt động. Sau khi kiểm tra vai trò tài khoản đích thuộc phạm vi quản lý và điều kiện bảo vệ Admin cuối cùng, hệ thống khóa tài khoản, thu hồi mọi phiên của tài khoản đó và các phiên hỗ trợ liên quan, ghi nhật ký. Nếu cần ngăn toàn bộ truy cập của nhân viên, rà soát và khóa từng tài khoản còn hoạt động trong phạm vi quyền; tài khoản ngoài quyền phải do Admin xử lý. Không thông báo đã khóa toàn bộ khi còn tài khoản chưa được xử lý.</p>
+</section></details><details id="A6"><summary><b>A6</b> Xem quyền của tài khoản</summary><section><p>Người có quyền chọn tài khoản để xem vai trò và bộ quyền cố định tương ứng tại <a class="ref" href="F05.html">F05</a>. Không có thao tác sửa quyền chung hoặc cấp thêm quyền riêng. Nếu nhân viên thực sự kiêm nhiệm vai trò khác, Admin thực hiện <a class="ref" href="#A4">A4</a>; cả bảy vai trò tự sửa liên hệ theo <a class="ref" href="#A13">A13</a>.</p>
+</section></details><details id="A7"><summary><b>A7</b> Hủy trước khi lưu hoặc xác nhận</summary><section><p>Hệ thống quay về màn hình trước đó và không áp dụng nội dung đang chỉnh sửa.</p>
+</section></details><details id="A8"><summary><b>A8</b> Người dùng đổi mật khẩu của chính mình</summary><section><ol>
+<li>Người dùng mở <strong>Tài khoản của tôi</strong> và chọn <strong>Đổi mật khẩu</strong>.</li>
+<li>Hệ thống yêu cầu nhập mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu mới.</li>
+<li>Người dùng nhập thông tin và chọn <strong>Lưu mật khẩu mới</strong>.</li>
+<li>Hệ thống xác định tài khoản từ phiên đăng nhập còn hiệu lực, kiểm tra đây không phải phiên hỗ trợ và chưa bị chặn bởi thời gian chờ xác minh. Sau đó xác minh mật khẩu hiện tại; kiểm tra mật khẩu mới dài 8–15 ký tự, có chữ hoa và ký tự đặc biệt, khác mật khẩu hiện tại và khớp phần xác nhận.</li>
+<li>Hệ thống lưu mật khẩu mới dưới dạng băm, thu hồi các phiên của tài khoản kể cả phiên hiện tại và các phiên hỗ trợ liên quan, ghi nhật ký tài khoản thực hiện và mã nhân viên. Không thay đổi tên đăng nhập, hồ sơ, quyền hoặc mật khẩu của tài khoản khác; không xóa bộ đếm sai và thời gian chờ đăng nhập còn hiệu lực.</li>
+<li>Hệ thống thông báo kết quả và chuyển về màn hình đăng nhập. Người dùng đăng nhập lại bằng mật khẩu mới tại <a class="ref" href="F01.html">F01</a>.</li>
+</ol>
+</section></details><details id="A9"><summary><b>A9</b> Admin mở Truy cập hỗ trợ chỉ xem</summary><section><ol>
+<li>Từ phiên của chính mình, Admin chọn tài khoản cần kiểm tra và <strong>Truy cập hỗ trợ</strong>.</li>
+<li>Hệ thống yêu cầu lý do hỗ trợ và mật khẩu hiện tại của Admin để xác minh lại danh tính.</li>
+<li>Admin nhập thông tin và xác nhận. Hệ thống kiểm tra kết quả xác minh, quyền hỗ trợ, phạm vi tài khoản đích và trạng thái hoạt động của hai tài khoản.</li>
+<li>Hệ thống lưu sự kiện mở hỗ trợ gồm tài khoản Admin, mã nhân viên của Admin, tài khoản đích và nhân viên liên quan, lý do, thời điểm vào nơi lưu chính hoặc dự phòng. Sau khi lưu được, mở phiên hỗ trợ riêng liên kết với phiên Admin gốc, ghi thời điểm hết hạn tối đa sau 15 phút.</li>
+<li>Hệ thống hiển thị giao diện theo tài khoản đích, kèm nhãn <strong>Chỉ xem</strong> và nút <strong>Kết thúc hỗ trợ</strong>. Admin có thể mở các màn hình, tra cứu và xem dữ liệu trong phạm vi được phép; không được thực hiện thao tác thay đổi dữ liệu, kể cả gửi yêu cầu trực tiếp đến máy chủ.</li>
+<li>Với các yêu cầu tiếp theo, hệ thống kiểm tra hiệu lực phiên và quyền xem hiện tại; lưu nhật ký lượt xem trước khi trả dữ liệu. Nhật ký luôn lưu Admin là người thực hiện; tài khoản đích là tài khoản được hỗ trợ. Kết thúc hỗ trợ theo <a class="ref" href="#A10">A10</a>. Nếu có yêu cầu ghi, áp dụng <a class="ref" href="#E10">E10</a>. Nếu không ghi được nhật ký, áp dụng <a class="ref" href="#E11">E11</a>.</li>
+</ol>
+</section></details><details id="A10"><summary><b>A10</b> Kết thúc Truy cập hỗ trợ</summary><section><p>Admin chọn <strong>Kết thúc hỗ trợ</strong>. Hệ thống thu hồi phiên hỗ trợ, ghi nhận thời điểm và lý do kết thúc rồi kiểm tra lại phiên Admin. Nếu hợp lệ, quay về giao diện Admin; nếu không, chuyển đến đăng nhập. Trường hợp chọn <strong>Đăng xuất</strong> áp dụng <a class="ref" href="F02.html">F02</a> và kết thúc cả phiên Admin hiện tại cùng các phiên hỗ trợ gắn với nó.</p>
+</section></details><details id="A11"><summary><b>A11</b> Nhân viên chưa có hồ sơ</summary><section><p>Admin chọn <strong>Thêm hồ sơ nhân viên</strong>, nhập mã nhân viên duy nhất, họ tên và thông tin liên hệ nếu có. Hệ thống kiểm tra, lưu hồ sơ và ghi nhật ký rồi quay lại bước 2. Nếu hồ sơ đã có, chọn hồ sơ đó; không tạo nhân viên khác để tránh lỗi trùng tài khoản. Hồ sơ mới được lưu nhưng chưa tạo tài khoản không có quyền đăng nhập.</p>
+</section></details><details id="A12"><summary><b>A12</b> Mở khóa tài khoản</summary><section><p>Người có quyền chọn tài khoản bị khóa, nhập lý do và xác nhận mở khóa. Hệ thống kiểm tra vai trò tài khoản đích thuộc phạm vi quản lý, lưu trạng thái Hoạt động và ghi nhật ký. Tài khoản dùng mật khẩu hiện hành, chịu quyền hiện hành và vẫn phải chờ nếu còn thời gian chờ đăng nhập. Không khôi phục các phiên đã thu hồi và không mở khóa tài khoản khác của cùng nhân viên.</p>
+</section></details><details id="A13"><summary><b>A13</b> Quản lý thông tin liên hệ cá nhân</summary><section><p>Từ <strong>Tài khoản của tôi</strong>, người dùng thuộc một trong bảy vai trò mở hồ sơ bằng phiên cá nhân hợp lệ, không qua danh sách quản lý. Máy chủ xác định nhân viên từ tài khoản trong phiên, không cho chọn hồ sơ khác. Hiển thị họ tên, mã nhân viên, tên đăng nhập, vai trò và trạng thái tài khoản ở chế độ chỉ đọc cùng số điện thoại và email. Nếu chỉ xem, kết thúc tại hồ sơ. Khi lưu, chỉ nhận thay đổi số điện thoại hoặc email, kể cả với Administrator và Restaurant Manager. Kiểm lại phiên, quyền, định dạng và phiên bản hồ sơ. Lưu trên hồ sơ nhân viên dùng chung và ghi lịch sử trước/sau gắn tài khoản thực hiện. Các tài khoản liên kết thấy liên hệ mới, giữ nguyên mật khẩu và quyền. Trở về hồ sơ đã cập nhật. Đổi mật khẩu dùng <a class="ref" href="#A8">A8</a>. Dữ liệu sai theo <a class="ref" href="#E1">E1</a>, vượt quyền theo <a class="ref" href="#E3">E3</a> hoặc <a class="ref" href="#E13">E13</a>, lỗi lưu theo <a class="ref" href="#E6">E6</a>, lỗi nhật ký phụ theo <a class="ref" href="#E7">E7</a>, phiên hết hạn hoặc xung đột theo <a class="ref" href="#E14">E14</a>.</p>
+</section></details></div><div class="err" id="err"><h2>Ngoại lệ · 14</h2><details id="E1"><summary><b>E1</b> Thiếu hoặc sai dữ liệu</summary><section><p>Hệ thống chỉ rõ thông tin cần sửa; chưa lưu thay đổi. Người dùng điều chỉnh và gửi lại.</p>
+</section></details><details id="E2"><summary><b>E2</b> Trùng hồ sơ hoặc tài khoản</summary><section><p>Khi thêm hồ sơ, mã nhân viên trùng thì yêu cầu chọn hồ sơ đã có. Khi tạo tài khoản, trùng cặp nhân viên–vai trò hoặc tên đăng nhập thì từ chối, kể cả khi bản trùng đang bị khóa hoặc vừa được Admin khác tạo. Hiển thị tài khoản hiện có trong phạm vi được phép và hướng dẫn xem xét mở khóa nếu phù hợp; không đổi mã nhân viên hoặc hậu tố để tạo bản trùng. Cấp tài khoản khác vai trò cho cùng nhân viên vẫn hợp lệ.</p>
+</section></details><details id="E3"><summary><b>E3</b> Vượt quyền</summary><section><p>Hệ thống từ chối yêu cầu tự đổi tên đăng nhập, đặt lại mật khẩu cho người khác khi không có quyền hoặc sửa mã tài khoản trong yêu cầu tự đổi mật khẩu. Tại <a class="ref" href="#A13">A13</a>, từ chối cả yêu cầu trực tiếp nhắm hồ sơ khác hoặc thay đổi bất kỳ trường nào ngoài số điện thoại và email. Không ghi một phần. Quyền sửa hồ sơ không cho phép quản lý thông tin đăng nhập của người khác. Việc tự đổi mật khẩu đúng quy trình <a class="ref" href="#A8">A8</a> vẫn được phép.</p>
+</section></details><details id="E4"><summary><b>E4</b> Thao tác làm mất quản trị viên hoạt động cuối cùng</summary><section><p>Hệ thống từ chối khóa tài khoản Administrator hoạt động cuối cùng và giữ trạng thái hiện tại. Không cho phép lách điều kiện bằng nhiều yêu cầu khóa đồng thời.</p>
+</section></details><details id="E5"><summary><b>E5</b> Tài khoản không tồn tại hoặc ngoài phạm vi quản lý</summary><section><p>Manager yêu cầu tra cứu/quản lý tài khoản Administrator hoặc Restaurant Manager qua chức năng này bị từ chối, kể cả tài khoản Manager của chính mình; Manager vẫn dùng <a class="ref" href="#A8">A8</a> và <a class="ref" href="#A13">A13</a> trong Tài khoản của tôi. Hệ thống không cho xem hoặc chỉnh sửa và yêu cầu chọn lại tài khoản hợp lệ.</p>
+</section></details><details id="E6"><summary><b>E6</b> Không lưu được dữ liệu tài khoản</summary><section><p>Hệ thống báo lỗi, ghi nhận lượt thao tác thất bại và không thông báo thành công. Nếu chưa xác định được kết quả, kiểm tra theo mã thao tác trước khi cho tạo hoặc cập nhật lại.</p>
+</section></details><details id="E7"><summary><b>E7</b> Đã lưu tài khoản nhưng không ghi được nhật ký</summary><section><p>Hệ thống thông báo thao tác đã hoàn tất nhưng nhật ký chưa được lưu, ghi lỗi ở nơi dự phòng và bổ sung nhật ký sau. Không tự tạo thêm tài khoản hoặc thực hiện lại thay đổi.</p>
+</section></details><details id="E8"><summary><b>E8</b> Mật khẩu không hợp lệ khi đổi hoặc đặt lại</summary><section><p>Nếu mật khẩu mới chưa đạt chính sách, trùng mật khẩu hiện tại khi tự đổi hoặc không khớp phần xác nhận, hệ thống chỉ rõ nội dung cần sửa và chưa thay đổi mật khẩu. Nếu nhập sai mật khẩu dùng để xác minh người thực hiện, hệ thống từ chối và áp dụng bộ đếm xác minh riêng theo quy tắc chung; không tính vào tài khoản được hỗ trợ hoặc đặt lại mật khẩu.</p>
+</section></details><details id="E9"><summary><b>E9</b> Không đủ điều kiện mở hỗ trợ</summary><section><p>Hệ thống từ chối khi thiếu lý do, xác minh Admin không thành công, một trong hai tài khoản bị khóa, tài khoản đích ngoài phạm vi hoặc Admin không có quyền hỗ trợ. Không tạo phiên hỗ trợ. Yêu cầu mở hỗ trợ từ một phiên hỗ trợ đang có cũng bị từ chối.</p>
+</section></details><details id="E10"><summary><b>E10</b> Yêu cầu ghi trong phiên hỗ trợ, tại A9 bước 5 hoặc 6</summary><section><p>Nếu Admin gửi yêu cầu thay đổi dữ liệu, kể cả hủy đơn, hoàn tiền, tiếp nhận đơn tại bếp, đổi mật khẩu, phê duyệt hoặc điều chỉnh kho, máy chủ từ chối và giữ nguyên dữ liệu. Ghi Admin, tài khoản đích, thao tác và lý do từ chối. Nếu không lưu được nhật ký cần thiết, xử lý theo <a class="ref" href="#E11">E11</a>. Kết thúc yêu cầu ghi.</p>
+</section></details><details id="E11"><summary><b>E11</b> Không lưu được nhật ký cần thiết của hỗ trợ</summary><section><p>Nếu nơi lưu chính lỗi nhưng nơi dự phòng lưu được, áp dụng cơ chế dự phòng và thông báo đúng trạng thái. Nếu cả hai nơi đều không lưu được, không mở phiên mới và không cho xem thêm dữ liệu qua phiên hỗ trợ đang có. Vẫn cho phép kết thúc hỗ trợ hoặc đăng xuất; không giữ phiên hoạt động chỉ để chờ ghi nhật ký.</p>
+</section></details><details id="E12"><summary><b>E12</b> Phiên hoặc phạm vi xem thay đổi trong lúc hỗ trợ</summary><section><p>Kiểm tra lại từ yêu cầu tiếp theo; phiên hết hạn, tài khoản bị khóa hoặc mật khẩu đổi/đặt lại thì thu hồi hỗ trợ. Mỗi tài khoản giữ vai trò cố định; không có thao tác chuyển nhóm hoặc thu hồi quyền hỗ trợ riêng tại <a class="ref" href="F05.html">F05</a>.</p>
+</section></details><details id="E13"><summary><b>E13</b> Yêu cầu đổi vai trò, tên đăng nhập hoặc thêm quyền cá nhân</summary><section><p>Hệ thống từ chối cả trên giao diện và yêu cầu gửi trực tiếp. Muốn làm vai trò khác khi thực sự kiêm nhiệm thì thực hiện <a class="ref" href="#A4">A4</a>; không có chức năng chuyển nhóm Staff/Chef; <a class="ref" href="#A13">A13</a> chỉ cho phép sửa điện thoại và email của chính người đang đăng nhập. <a class="ref" href="F05.html">F05</a> chỉ tra cứu, không tiếp nhận yêu cầu thay bộ quyền.</p>
+</section></details><details id="E14"><summary><b>E14</b> Phiên hết hạn hoặc dữ liệu đã thay đổi</summary><section><p>Hệ thống kiểm tra lại quyền và phiên trước khi lưu. Phiên đã đủ 30 phút không thao tác thì yêu cầu đăng nhập, không tự gửi lại thay đổi. Nếu tài khoản hoặc hồ sơ đã được người khác cập nhật, báo cần tải lại để kiểm tra; không ghi đè nội dung mới mà người thực hiện chưa xem.</p>
+</section></details></div></article></div><details id="ac"><summary>Tiêu chí nghiệm thu · 28</summary><section><table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>UC</th>
+<th>Điều kiện</th>
+<th>Kết quả mong đợi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-F03-01</td>
+<td>F03</td>
+<td>Quản lý tài khoản: Người thực hiện đã đăng nhập bằng tài khoản của mình và có quyền đối với thao tác, tài khoản cần quản lý. Luồng tạo tài khoản do Administrator thực hiện. Tự đổi mật khẩu hoặc xem, sửa liên hệ cá nhân tại A13: Người dùng có phiên cá nhân hợp lệ của chính mình. Phiên hỗ trợ và phiên thiết bị bếp không được thực hiện các thao tác này. Truy cập hỗ trợ: Admin có phiên đăng nhập hợp lệ và quyền hỗ trợ; tài khoản được chọn còn hoạt động, nằm trong phạm vi được hỗ trợ. Hệ thống có thể lưu nhật ký cần thiết vào nơi lưu chính hoặc dự phòng trước khi hiển thị dữ liệu.</td>
+<td>Tạo thành công: Tài khoản mới liên kết với hồ sơ nhân viên đã chọn, có tên đăng nhập duy nhất, mật khẩu đã băm, đúng một vai trò và trạng thái Hoạt động. Không tạo lại hồ sơ nhân viên chỉ vì cấp thêm tài khoản khác vai trò. Admin bàn giao thông tin đăng nhập. Cập nhật thành công: Chỉ các thông tin được phép thay đổi được lưu. Quyền sửa hồ sơ không tự cấp quyền sửa thông tin đăng nhập hoặc phân quyền. Tại A13, cả bảy vai trò chỉ được cập nhật số điện thoại hoặc email của chính mình, giữ nguyên thông tin đăng nhập và quyền. Khóa thành công: Tài khoản được chọn không thể đăng nhập; mọi phiên của tài khoản và phiên hỗ trợ liên quan bị thu hồi; lịch sử được giữ nguyên. Tài khoản khác của cùng nhân viên không bị khóa. Mở khóa thành công chỉ cho phép đăng nhập lại khi hết thời gian chờ nếu còn; không khôi phục phiên cũ. Đổi hoặc đặt lại mật khẩu thành công: Mật khẩu mới được lưu dưới dạng băm, mật khẩu cũ hết hiệu lực; thu hồi tất cả phiên của tài khoản được đổi mật khẩu và các phiên hỗ trợ liên quan. Nếu tự đổi, phiên hiện tại cũng bị thu hồi. Nếu Admin đặt lại cho người khác, phiên Admin không bị thu hồi chỉ vì thao tác này. Chỉ thông báo hoàn tất khi mật khẩu mới và việc thu hồi phiên đều có hiệu lực. Giữ bộ đếm đăng nhập sai và thời gian chờ còn lại. Không đổi mật khẩu hoặc thu hồi phiên của tài khoản khác thuộc cùng nhân viên. Mở hỗ trợ thành công: Admin chỉ xem trong phạm vi quyền xem của tài khoản đích và quyền hỗ trợ được cấp. Nhật ký phân biệt Admin thực hiện với tài khoản được hỗ trợ; không thay đổi mật khẩu, quyền hoặc dữ liệu nghiệp vụ của tài khoản đích. Kết thúc hỗ trợ: Phiên hỗ trợ mất hiệu lực. Admin quay về tài khoản của mình nếu phiên Admin còn hợp lệ; phiên làm việc riêng của nhân viên không bị ảnh hưởng. Chỉ tra cứu: Thông tin được hiển thị trong phạm vi được phép; không hiển thị mật khẩu đã lưu. Bị từ chối hoặc xử lý thất bại trước khi lưu: Dữ liệu của yêu cầu đó không được áp dụng. Nếu dữ liệu đã lưu nhưng nhật ký gặp lỗi, giữ đúng kết quả thực tế và thông báo riêng lỗi ghi nhật ký.</td>
+</tr>
+<tr>
+<td>AC-F03-02</td>
+<td>F03</td>
+<td>A1 — Tra cứu tài khoản, thay cho bước 2:</td>
+<td>Người dùng nhập điều kiện tìm kiếm, chọn tài khoản và xem thông tin thuộc phạm vi được phép. Hệ thống không hiển thị mật khẩu đã lưu.</td>
+</tr>
+<tr>
+<td>AC-F03-03</td>
+<td>F03</td>
+<td>A2 — Cập nhật hồ sơ, thay cho bước 2:</td>
+<td>Người có quyền mở hồ sơ nhân viên liên kết với tài khoản, cập nhật họ tên hoặc thông tin liên hệ rồi lưu. Hệ thống kiểm tra quyền trên tài khoản đích; Manager chỉ quản lý năm vai trò nhân viên đã liệt kê, Administrator quản lý cả tài khoản Administrator/Restaurant Manager. Thay đổi hồ sơ dùng chung và nhật ký được lưu; quyền sửa hồ sơ không cho phép khóa/mở khóa, đổi thông tin đăng nhập hoặc quản lý tài khoản vai trò khác ngoài phạm vi. Các tài khoản liên quan hiển thị thông tin hồ sơ mới, nhưng mã nhân viên, tên đăng nhập, mật khẩu, vai trò và lịch sử cũ không thay đổi. Tự sửa liên hệ qua A13, tự đổi mật khẩu qua A8.</td>
+</tr>
+<tr>
+<td>AC-F03-04</td>
+<td>F03</td>
+<td>A3 — Admin đặt lại mật khẩu:</td>
+<td>Từ phiên Admin thông thường, Admin chọn đúng tài khoản cần hỗ trợ, nhập mật khẩu mới và xác nhận, ghi lý do rồi xác minh bằng mật khẩu của chính Admin. Hệ thống kiểm tra quyền và dữ liệu, lưu mật khẩu mới dưới dạng băm, thu hồi các phiên của tài khoản đích cùng phiên hỗ trợ liên quan và ghi nhật ký. Admin bàn giao mật khẩu mới. Giữ tên đăng nhập, vai trò, trạng thái khóa, bộ đếm sai và thời gian chờ còn lại; không ảnh hưởng tài khoản khác của cùng nhân viên. Không hiển thị hoặc ghi nhật ký mật khẩu cũ/mới. Nếu Admin tự đổi mật khẩu của mình, dùng A8.</td>
+</tr>
+<tr>
+<td>AC-F03-05</td>
+<td>F03</td>
+<td>A4 — Cấp tài khoản cho vai trò khác:</td>
+<td>Khi nhân viên thực sự được giao kiêm nhiệm vai trò khác, Admin chọn hồ sơ đã có, kiểm tra các tài khoản liên quan và thực hiện luồng chính cho vai trò mới. Không cấp tài khoản Manager chỉ để bổ sung một thao tác ngoài vai trò hiện tại. Giữ tài khoản và lịch sử vai trò cũ; nếu nhân viên không còn làm nhiệm vụ cũ thì khóa riêng tài khoản đó theo A5. Không đổi vai trò hoặc tên đăng nhập tài khoản cũ; tài khoản mới dùng đúng bộ quyền cố định của vai trò mới, không sao chép hoặc cộng quyền.</td>
+</tr>
+<tr>
+<td>AC-F03-06</td>
+<td>F03</td>
+<td>A5 — Khóa tài khoản:</td>
+<td>Người có quyền chọn đúng tài khoản, chọn <strong>Khóa</strong>, nhập lý do và xác nhận. Hệ thống hiển thị rõ tài khoản bị khóa cùng các tài khoản khác của nhân viên vẫn đang hoạt động. Sau khi kiểm tra vai trò tài khoản đích thuộc phạm vi quản lý và điều kiện bảo vệ Admin cuối cùng, hệ thống khóa tài khoản, thu hồi mọi phiên của tài khoản đó và các phiên hỗ trợ liên quan, ghi nhật ký. Nếu cần ngăn toàn bộ truy cập của nhân viên, rà soát và khóa từng tài khoản còn hoạt động trong phạm vi quyền; tài khoản ngoài quyền phải do Admin xử lý. Không thông báo đã khóa toàn bộ khi còn tài khoản chưa được xử lý.</td>
+</tr>
+<tr>
+<td>AC-F03-07</td>
+<td>F03</td>
+<td>A6 — Xem quyền của tài khoản:</td>
+<td>Người có quyền chọn tài khoản để xem vai trò và bộ quyền cố định tương ứng tại F05. Không có thao tác sửa quyền chung hoặc cấp thêm quyền riêng. Nếu nhân viên thực sự kiêm nhiệm vai trò khác, Admin thực hiện A4; cả bảy vai trò tự sửa liên hệ theo A13.</td>
+</tr>
+<tr>
+<td>AC-F03-08</td>
+<td>F03</td>
+<td>A7 — Hủy trước khi lưu hoặc xác nhận:</td>
+<td>Hệ thống quay về màn hình trước đó và không áp dụng nội dung đang chỉnh sửa.</td>
+</tr>
+<tr>
+<td>AC-F03-09</td>
+<td>F03</td>
+<td>A8 — Người dùng đổi mật khẩu của chính mình:</td>
+<td>1. Người dùng mở <strong>Tài khoản của tôi</strong> và chọn <strong>Đổi mật khẩu</strong>. 2. Hệ thống yêu cầu nhập mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu mới. 3. Người dùng nhập thông tin và chọn <strong>Lưu mật khẩu mới</strong>. 4. Hệ thống xác định tài khoản từ phiên đăng nhập còn hiệu lực, kiểm tra đây không phải phiên hỗ trợ và chưa bị chặn bởi thời gian chờ xác minh. Sau đó xác minh mật khẩu hiện tại; kiểm tra mật khẩu mới dài 8–15 ký tự, có chữ hoa và ký tự đặc biệt, khác mật khẩu hiện tại và khớp phần xác nhận. 5. Hệ thống lưu mật khẩu mới dưới dạng băm, thu hồi các phiên của tài khoản kể cả phiên hiện tại và các phiên hỗ trợ liên quan, ghi nhật ký tài khoản thực hiện và mã nhân viên. Không thay đổi tên đăng nhập, hồ sơ, quyền hoặc mật khẩu của tài khoản khác; không xóa bộ đếm sai và thời gian chờ đăng nhập còn hiệu lực. 6. Hệ thống thông báo kết quả và chuyển về màn hình đăng nhập. Người dùng đăng nhập lại bằng mật khẩu mới tại F01.</td>
+</tr>
+<tr>
+<td>AC-F03-10</td>
+<td>F03</td>
+<td>A9 — Admin mở Truy cập hỗ trợ chỉ xem:</td>
+<td>1. Từ phiên của chính mình, Admin chọn tài khoản cần kiểm tra và <strong>Truy cập hỗ trợ</strong>. 2. Hệ thống yêu cầu lý do hỗ trợ và mật khẩu hiện tại của Admin để xác minh lại danh tính. 3. Admin nhập thông tin và xác nhận. Hệ thống kiểm tra kết quả xác minh, quyền hỗ trợ, phạm vi tài khoản đích và trạng thái hoạt động của hai tài khoản. 4. Hệ thống lưu sự kiện mở hỗ trợ gồm tài khoản Admin, mã nhân viên của Admin, tài khoản đích và nhân viên liên quan, lý do, thời điểm vào nơi lưu chính hoặc dự phòng. Sau khi lưu được, mở phiên hỗ trợ riêng liên kết với phiên Admin gốc, ghi thời điểm hết hạn tối đa sau 15 phút. 5. Hệ thống hiển thị giao diện theo tài khoản đích, kèm nhãn <strong>Chỉ xem</strong> và nút <strong>Kết thúc hỗ trợ</strong>. Admin có thể mở các màn hình, tra cứu và xem dữ liệu trong phạm vi được phép; không được thực hiện thao tác thay đổi dữ liệu, kể cả gửi yêu cầu trực tiếp đến máy chủ. 6. Với các yêu cầu tiếp theo, hệ thống kiểm tra hiệu lực phiên và quyền xem hiện tại; lưu nhật ký lượt xem trước khi trả dữ liệu. Nhật ký luôn lưu Admin là người thực hiện; tài khoản đích là tài khoản được hỗ trợ. Kết thúc hỗ trợ theo A10. Nếu có yêu cầu ghi, áp dụng E10. Nếu không ghi được nhật ký, áp dụng E11.</td>
+</tr>
+<tr>
+<td>AC-F03-11</td>
+<td>F03</td>
+<td>A10 — Kết thúc Truy cập hỗ trợ:</td>
+<td>Admin chọn <strong>Kết thúc hỗ trợ</strong>. Hệ thống thu hồi phiên hỗ trợ, ghi nhận thời điểm và lý do kết thúc rồi kiểm tra lại phiên Admin. Nếu hợp lệ, quay về giao diện Admin; nếu không, chuyển đến đăng nhập. Trường hợp chọn <strong>Đăng xuất</strong> áp dụng F02 và kết thúc cả phiên Admin hiện tại cùng các phiên hỗ trợ gắn với nó.</td>
+</tr>
+<tr>
+<td>AC-F03-12</td>
+<td>F03</td>
+<td>A11 — Nhân viên chưa có hồ sơ:</td>
+<td>Admin chọn <strong>Thêm hồ sơ nhân viên</strong>, nhập mã nhân viên duy nhất, họ tên và thông tin liên hệ nếu có. Hệ thống kiểm tra, lưu hồ sơ và ghi nhật ký rồi quay lại bước 2. Nếu hồ sơ đã có, chọn hồ sơ đó; không tạo nhân viên khác để tránh lỗi trùng tài khoản. Hồ sơ mới được lưu nhưng chưa tạo tài khoản không có quyền đăng nhập.</td>
+</tr>
+<tr>
+<td>AC-F03-13</td>
+<td>F03</td>
+<td>A12 — Mở khóa tài khoản:</td>
+<td>Người có quyền chọn tài khoản bị khóa, nhập lý do và xác nhận mở khóa. Hệ thống kiểm tra vai trò tài khoản đích thuộc phạm vi quản lý, lưu trạng thái Hoạt động và ghi nhật ký. Tài khoản dùng mật khẩu hiện hành, chịu quyền hiện hành và vẫn phải chờ nếu còn thời gian chờ đăng nhập. Không khôi phục các phiên đã thu hồi và không mở khóa tài khoản khác của cùng nhân viên.</td>
+</tr>
+<tr>
+<td>AC-F03-14</td>
+<td>F03</td>
+<td>A13 — Quản lý thông tin liên hệ cá nhân:</td>
+<td>Từ <strong>Tài khoản của tôi</strong>, người dùng thuộc một trong bảy vai trò mở hồ sơ bằng phiên cá nhân hợp lệ, không qua danh sách quản lý. Máy chủ xác định nhân viên từ tài khoản trong phiên, không cho chọn hồ sơ khác. Hiển thị họ tên, mã nhân viên, tên đăng nhập, vai trò và trạng thái tài khoản ở chế độ chỉ đọc cùng số điện thoại và email. Nếu chỉ xem, kết thúc tại hồ sơ. Khi lưu, chỉ nhận thay đổi số điện thoại hoặc email, kể cả với Administrator và Restaurant Manager. Kiểm lại phiên, quyền, định dạng và phiên bản hồ sơ. Lưu trên hồ sơ nhân viên dùng chung và ghi lịch sử trước/sau gắn tài khoản thực hiện. Các tài khoản liên kết thấy liên hệ mới, giữ nguyên mật khẩu và quyền. Trở về hồ sơ đã cập nhật. Đổi mật khẩu dùng A8. Dữ liệu sai theo E1, vượt quyền theo E3 hoặc E13, lỗi lưu theo E6, lỗi nhật ký phụ theo E7, phiên hết hạn hoặc xung đột theo E14.</td>
+</tr>
+<tr>
+<td>AC-F03-15</td>
+<td>F03</td>
+<td>E1 — Thiếu hoặc sai dữ liệu:</td>
+<td>Hệ thống chỉ rõ thông tin cần sửa; chưa lưu thay đổi. Người dùng điều chỉnh và gửi lại.</td>
+</tr>
+<tr>
+<td>AC-F03-16</td>
+<td>F03</td>
+<td>E2 — Trùng hồ sơ hoặc tài khoản:</td>
+<td>Khi thêm hồ sơ, mã nhân viên trùng thì yêu cầu chọn hồ sơ đã có. Khi tạo tài khoản, trùng cặp nhân viên–vai trò hoặc tên đăng nhập thì từ chối, kể cả khi bản trùng đang bị khóa hoặc vừa được Admin khác tạo. Hiển thị tài khoản hiện có trong phạm vi được phép và hướng dẫn xem xét mở khóa nếu phù hợp; không đổi mã nhân viên hoặc hậu tố để tạo bản trùng. Cấp tài khoản khác vai trò cho cùng nhân viên vẫn hợp lệ.</td>
+</tr>
+<tr>
+<td>AC-F03-17</td>
+<td>F03</td>
+<td>E3 — Vượt quyền:</td>
+<td>Hệ thống từ chối yêu cầu tự đổi tên đăng nhập, đặt lại mật khẩu cho người khác khi không có quyền hoặc sửa mã tài khoản trong yêu cầu tự đổi mật khẩu. Tại A13, từ chối cả yêu cầu trực tiếp nhắm hồ sơ khác hoặc thay đổi bất kỳ trường nào ngoài số điện thoại và email. Không ghi một phần. Quyền sửa hồ sơ không cho phép quản lý thông tin đăng nhập của người khác. Việc tự đổi mật khẩu đúng quy trình A8 vẫn được phép.</td>
+</tr>
+<tr>
+<td>AC-F03-18</td>
+<td>F03</td>
+<td>E4 — Thao tác làm mất quản trị viên hoạt động cuối cùng:</td>
+<td>Hệ thống từ chối khóa tài khoản Administrator hoạt động cuối cùng và giữ trạng thái hiện tại. Không cho phép lách điều kiện bằng nhiều yêu cầu khóa đồng thời.</td>
+</tr>
+<tr>
+<td>AC-F03-19</td>
+<td>F03</td>
+<td>E5 — Tài khoản không tồn tại hoặc ngoài phạm vi quản lý:</td>
+<td>Manager yêu cầu tra cứu/quản lý tài khoản Administrator hoặc Restaurant Manager qua chức năng này bị từ chối, kể cả tài khoản Manager của chính mình; Manager vẫn dùng A8 và A13 trong Tài khoản của tôi. Hệ thống không cho xem hoặc chỉnh sửa và yêu cầu chọn lại tài khoản hợp lệ.</td>
+</tr>
+<tr>
+<td>AC-F03-20</td>
+<td>F03</td>
+<td>E6 — Không lưu được dữ liệu tài khoản:</td>
+<td>Hệ thống báo lỗi, ghi nhận lượt thao tác thất bại và không thông báo thành công. Nếu chưa xác định được kết quả, kiểm tra theo mã thao tác trước khi cho tạo hoặc cập nhật lại.</td>
+</tr>
+<tr>
+<td>AC-F03-21</td>
+<td>F03</td>
+<td>E7 — Đã lưu tài khoản nhưng không ghi được nhật ký:</td>
+<td>Hệ thống thông báo thao tác đã hoàn tất nhưng nhật ký chưa được lưu, ghi lỗi ở nơi dự phòng và bổ sung nhật ký sau. Không tự tạo thêm tài khoản hoặc thực hiện lại thay đổi.</td>
+</tr>
+<tr>
+<td>AC-F03-22</td>
+<td>F03</td>
+<td>E8 — Mật khẩu không hợp lệ khi đổi hoặc đặt lại:</td>
+<td>Nếu mật khẩu mới chưa đạt chính sách, trùng mật khẩu hiện tại khi tự đổi hoặc không khớp phần xác nhận, hệ thống chỉ rõ nội dung cần sửa và chưa thay đổi mật khẩu. Nếu nhập sai mật khẩu dùng để xác minh người thực hiện, hệ thống từ chối và áp dụng bộ đếm xác minh riêng theo quy tắc chung; không tính vào tài khoản được hỗ trợ hoặc đặt lại mật khẩu.</td>
+</tr>
+<tr>
+<td>AC-F03-23</td>
+<td>F03</td>
+<td>E9 — Không đủ điều kiện mở hỗ trợ:</td>
+<td>Hệ thống từ chối khi thiếu lý do, xác minh Admin không thành công, một trong hai tài khoản bị khóa, tài khoản đích ngoài phạm vi hoặc Admin không có quyền hỗ trợ. Không tạo phiên hỗ trợ. Yêu cầu mở hỗ trợ từ một phiên hỗ trợ đang có cũng bị từ chối.</td>
+</tr>
+<tr>
+<td>AC-F03-24</td>
+<td>F03</td>
+<td>E10 — Yêu cầu ghi trong phiên hỗ trợ, tại A9 bước 5 hoặc 6:</td>
+<td>Nếu Admin gửi yêu cầu thay đổi dữ liệu, kể cả hủy đơn, hoàn tiền, tiếp nhận đơn tại bếp, đổi mật khẩu, phê duyệt hoặc điều chỉnh kho, máy chủ từ chối và giữ nguyên dữ liệu. Ghi Admin, tài khoản đích, thao tác và lý do từ chối. Nếu không lưu được nhật ký cần thiết, xử lý theo E11. Kết thúc yêu cầu ghi.</td>
+</tr>
+<tr>
+<td>AC-F03-25</td>
+<td>F03</td>
+<td>E11 — Không lưu được nhật ký cần thiết của hỗ trợ:</td>
+<td>Nếu nơi lưu chính lỗi nhưng nơi dự phòng lưu được, áp dụng cơ chế dự phòng và thông báo đúng trạng thái. Nếu cả hai nơi đều không lưu được, không mở phiên mới và không cho xem thêm dữ liệu qua phiên hỗ trợ đang có. Vẫn cho phép kết thúc hỗ trợ hoặc đăng xuất; không giữ phiên hoạt động chỉ để chờ ghi nhật ký.</td>
+</tr>
+<tr>
+<td>AC-F03-26</td>
+<td>F03</td>
+<td>E12 — Phiên hoặc phạm vi xem thay đổi trong lúc hỗ trợ:</td>
+<td>Kiểm tra lại từ yêu cầu tiếp theo; phiên hết hạn, tài khoản bị khóa hoặc mật khẩu đổi/đặt lại thì thu hồi hỗ trợ. Mỗi tài khoản giữ vai trò cố định; không có thao tác chuyển nhóm hoặc thu hồi quyền hỗ trợ riêng tại F05.</td>
+</tr>
+<tr>
+<td>AC-F03-27</td>
+<td>F03</td>
+<td>E13 — Yêu cầu đổi vai trò, tên đăng nhập hoặc thêm quyền cá nhân:</td>
+<td>Hệ thống từ chối cả trên giao diện và yêu cầu gửi trực tiếp. Muốn làm vai trò khác khi thực sự kiêm nhiệm thì thực hiện A4; không có chức năng chuyển nhóm Staff/Chef; A13 chỉ cho phép sửa điện thoại và email của chính người đang đăng nhập. F05 chỉ tra cứu, không tiếp nhận yêu cầu thay bộ quyền.</td>
+</tr>
+<tr>
+<td>AC-F03-28</td>
+<td>F03</td>
+<td>E14 — Phiên hết hạn hoặc dữ liệu đã thay đổi:</td>
+<td>Hệ thống kiểm tra lại quyền và phiên trước khi lưu. Phiên đã đủ 30 phút không thao tác thì yêu cầu đăng nhập, không tự gửi lại thay đổi. Nếu tài khoản hoặc hồ sơ đã được người khác cập nhật, báo cần tải lại để kiểm tra; không ghi đè nội dung mới mà người thực hiện chưa xem.</td>
+</tr>
+</tbody></table>
+</section></details><details id="rules"><summary>Quy tắc chung · M01</summary><section><h3>1. Vai trò và phạm vi quản lý</h3>
+<p>Hệ thống có bảy vai trò nội bộ. Bảng dưới đây nêu phạm vi quản lý tài khoản và các quyền nghiệp vụ liên quan đến M01.</p>
+<table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Phạm vi trong Module 1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Administrator — Quản trị viên</td>
+<td>Tạo tài khoản, chọn vai trò khi tạo; quản lý thông tin vai trò, tra cứu quyền và nhật ký. Truy cập hỗ trợ chỉ xem theo quyền xem của tài khoản đích. Không tùy chỉnh quyền của vai trò hoặc cá nhân. Xem hồ sơ và sửa liên hệ của mình theo <a class="ref" href="F03.html#A13">F03.A13</a>.</td>
+</tr>
+<tr>
+<td>Restaurant Manager — Quản lý nhà hàng</td>
+<td>Tra cứu, cập nhật hồ sơ, khóa/mở khóa tài khoản thuộc các vai trò Head Chef, Chef, Staff, Warehouse Staff và Purchasing Staff; xem vai trò, quyền và nhật ký nghiệp vụ. Không được đặt lại mật khẩu của người khác, cấu hình quyền hoặc truy cập hỗ trợ bằng tài khoản Manager. Xem hồ sơ và sửa liên hệ của mình theo <a class="ref" href="F03.html#A13">F03.A13</a>.</td>
+</tr>
+<tr>
+<td>Warehouse Staff — Nhân viên kho</td>
+<td>Đăng nhập, đăng xuất, đổi mật khẩu cá nhân. Ghi kết quả kiểm kê cuối ngày hoặc kiểm kê nhanh và báo hao hụt. Manager duyệt điều chỉnh sau kiểm kê và xác nhận tổn thất. Xem hồ sơ và sửa liên hệ của mình theo <a class="ref" href="F03.html#A13">F03.A13</a>.</td>
+</tr>
+<tr>
+<td>Head Chef — Bếp trưởng</td>
+<td>Đăng nhập, đăng xuất, đổi mật khẩu cá nhân. Lập và sửa công thức theo định lượng đầu vào trung bình, trình Manager xác nhận trước khi áp dụng. Không thao tác POS. Xem hồ sơ và sửa liên hệ của mình theo <a class="ref" href="F03.html#A13">F03.A13</a>.</td>
+</tr>
+<tr>
+<td>Chef — Nhân viên bếp</td>
+<td>Đăng nhập, đăng xuất, đổi mật khẩu cá nhân. Dùng màn hình bếp theo mục 8. Tài khoản cá nhân không cấp quyền quản lý công thức, kho hoặc POS. Xem hồ sơ và sửa liên hệ của mình theo <a class="ref" href="F03.html#A13">F03.A13</a>.</td>
+</tr>
+<tr>
+<td>Staff — Nhân viên quầy (POS)</td>
+<td>Đăng nhập, đăng xuất, đổi mật khẩu cá nhân. Nhận đơn, thu tiền mặt, hủy đơn và hoàn tiền theo mục 4.1. Xem hồ sơ và sửa liên hệ của mình theo <a class="ref" href="F03.html#A13">F03.A13</a>.</td>
+</tr>
+<tr>
+<td>Purchasing Staff — Nhân viên mua hàng</td>
+<td>Đăng nhập, đăng xuất và đổi mật khẩu của chính mình. Xem hồ sơ và sửa liên hệ của mình theo <a class="ref" href="F03.html#A13">F03.A13</a>.</td>
+</tr>
+</tbody></table>
+<p>Quyền xem hồ sơ, tự sửa số điện thoại và email theo <a class="ref" href="F03.html#A13">F03.A13</a> cùng quyền tự đổi mật khẩu theo <a class="ref" href="F03.html#A8">F03.A8</a> áp dụng cho tất cả vai trò, kể cả Administrator và Restaurant Manager. Quyền này không cho phép xem danh sách tài khoản, đổi mật khẩu của người khác hoặc tự cấp thêm quyền nghiệp vụ.</p>
+<p>Tài khoản Administrator và Restaurant Manager do Administrator quản lý; Manager không quản lý tài khoản của mình hoặc Manager khác qua chức năng quản lý nhân viên. Manager dùng A13 cho liên hệ của chính mình và A8 cho mật khẩu cá nhân. Administrator tiếp tục có các quyền quản lý tài khoản nhân viên đã có. Phạm vi được kiểm trên vai trò tài khoản đích ở cả tra cứu và thao tác ghi, không chỉ ẩn nút trên giao diện.</p>
+<p><a class="ref" href="F04.html">F04</a> quản lý thông tin của bảy vai trò; <a class="ref" href="F05.html">F05</a> tra cứu bộ quyền cố định của vai trò. Phase 1 không tạo thêm, xóa hoặc vô hiệu hóa vai trò; không có chức năng cấu hình quyền. POS là chức năng nghiệp vụ có quyền được quy định sẵn, không phải một vai trò bổ sung ngoài danh mục đã chốt. Việc tạo, khóa và mở khóa tài khoản thực hiện tại <a class="ref" href="F03.html">F03</a>.</p>
+<ul>
+<li><strong>Hồ sơ nhân viên</strong> đại diện cho một người, có mã nhân viên duy nhất. <strong>Tài khoản</strong> là thông tin đăng nhập gắn với hồ sơ đó và đúng một vai trò. Một nhân viên có thể có nhiều tài khoản, nhưng không có hai tài khoản cùng vai trò.</li>
+<li>Head Chef, Chef và Staff là ba vai trò riêng, không còn nhóm Staff/Chef trong Kitchen Staff. Mỗi tài khoản có một vai trò cố định; chuyển công việc thực sự sang vai trò khác dùng <a class="ref" href="F03.html#A4">F03.A4</a>, không đổi vai trò tài khoản cũ hoặc cấp thêm quyền cá nhân. Các định danh vai trò cũ trong lịch sử được giữ để truy vết, không tự đổi tên người thực hiện sự kiện cũ.</li>
+<li>Khi cần làm nhiệm vụ thuộc vai trò khác, nhân viên đăng xuất và đăng nhập bằng tài khoản tương ứng. Không đổi vai trò của tài khoản đã cấp và không cộng quyền từ các tài khoản của cùng một người.</li>
+<li>Nếu cần chấm dứt mọi truy cập của một nhân viên, người có quyền phải rà soát tất cả tài khoản của nhân viên đó. Khóa một tài khoản không đồng nghĩa đã khóa tất cả tài khoản.</li>
+</ul>
+<p>Tên đăng nhập được hệ thống tạo từ mã nhân viên và hậu tố vai trò:</p>
+<table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Hậu tố</th>
+<th>Ví dụ với nhân viên NV001</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Administrator</td>
+<td>ADMIN</td>
+<td><code>NV001_ADMIN</code></td>
+</tr>
+<tr>
+<td>Restaurant Manager</td>
+<td>QL</td>
+<td><code>NV001_QL</code></td>
+</tr>
+<tr>
+<td>Warehouse Staff</td>
+<td>KHO</td>
+<td><code>NV001_KHO</code></td>
+</tr>
+<tr>
+<td>Head Chef</td>
+<td>BEPTRUONG</td>
+<td><code>NV001_BEPTRUONG</code></td>
+</tr>
+<tr>
+<td>Chef</td>
+<td>BEP</td>
+<td><code>NV001_BEP</code></td>
+</tr>
+<tr>
+<td>Staff</td>
+<td>POS</td>
+<td><code>NV001_POS</code></td>
+</tr>
+<tr>
+<td>Purchasing Staff</td>
+<td>MUA</td>
+<td><code>NV001_MUA</code></td>
+</tr>
+</tbody></table>
+<p>Các hậu tố trong bảng là quy ước dùng trong bản đặc tả. Mã vai trò và hậu tố không thay đổi khi sửa tên hiển thị. Tên đăng nhập không phải trường nhập tự do; hệ thống kiểm tra duy nhất cả tên đăng nhập và cặp nhân viên–vai trò, kể cả khi hai Admin cùng tạo tài khoản.</p>
+<h3>2. Tài khoản và thông tin đăng nhập</h3>
+<ul>
+<li>Administrator chọn hồ sơ nhân viên và vai trò; hệ thống tạo tên đăng nhập theo quy ước. Admin đặt mật khẩu ban đầu và trực tiếp bàn giao cho nhân viên. Nhân viên có thể sử dụng mật khẩu đó hoặc tự đổi; không bắt buộc đổi ngay ở lần đăng nhập đầu tiên.</li>
+<li>Người dùng được tự đổi mật khẩu khi đang đăng nhập bằng tài khoản của chính mình, nhập đúng mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu mới. Không dùng phiên Truy cập hỗ trợ để thực hiện luồng này.</li>
+<li>Hệ thống xác định tài khoản cần đổi từ phiên đăng nhập đã xác thực; người dùng không được sửa mã tài khoản trong yêu cầu để đổi mật khẩu cho người khác.</li>
+<li>Khi tự đổi mật khẩu, mật khẩu mới phải đáp ứng chính sách của hệ thống, khác mật khẩu hiện tại và trùng với phần nhập xác nhận. Khi đổi thành công, mật khẩu cũ hết hiệu lực; thu hồi các phiên của tài khoản, bao gồm phiên hiện tại, và yêu cầu đăng nhập lại bằng mật khẩu mới.</li>
+<li>Người dùng không được tự đổi tên đăng nhập. Quyền cập nhật hồ sơ của Restaurant Manager không bao gồm quyền sửa tên đăng nhập hoặc đặt lại mật khẩu cho người khác; việc tự đổi mật khẩu của Manager được thực hiện như các vai trò khác.</li>
+<li>Người quên mật khẩu sử dụng quy trình đặt lại do Administrator thực hiện tại <a class="ref" href="F03.html">F03</a>. Administrator phải xác nhận lại danh tính bằng thông tin xác thực của chính mình và ghi lý do; không xem được mật khẩu hiện tại của người dùng. Mật khẩu được đặt lại có thể được người dùng đổi tiếp sau khi đăng nhập.</li>
+<li>Đăng nhập bằng tên đăng nhập và mật khẩu. Email, nếu được lưu trong hồ sơ, chỉ là thông tin liên hệ trong phạm vi đặc tả này.</li>
+<li>Mật khẩu được lưu dưới dạng băm. Hệ thống không cung cấp chức năng xem lại mật khẩu đã lưu, không đưa mật khẩu hoặc giá trị băm vào nhật ký và không yêu cầu lưu mật khẩu dạng rõ để phục vụ việc bàn giao.</li>
+<li>Mã nhân viên chỉ phải duy nhất ở danh mục nhân viên; nhiều tài khoản khác vai trò được liên kết với cùng mã đó. Tên đăng nhập và cặp nhân viên–vai trò phải duy nhất trên toàn bộ tài khoản, kể cả tài khoản bị khóa. Tài khoản bị khóa được giữ để tra cứu lịch sử; khi làm lại cùng vai trò thì xem xét mở khóa, không tạo bản trùng.</li>
+<li>Không cung cấp một mật khẩu hoặc khóa chung để đăng nhập thay mọi tài khoản. Mục tiêu kiểm tra giao diện và dữ liệu được thực hiện qua Truy cập hỗ trợ chỉ xem, có ghi nhận Administrator thực hiện.</li>
+</ul>
+<p><strong>Chính sách mật khẩu:</strong> Dài từ 8 đến 15 ký tự, có ít nhất một chữ in hoa <code>A–Z</code> và một ký tự đặc biệt; không dùng chữ có dấu hoặc chữ thuộc bảng chữ cái khác. Áp dụng khi tạo tài khoản, tự đổi và Admin đặt lại mật khẩu. Không bổ sung điều kiện bắt buộc có chữ thường hoặc chữ số.</p>
+<p><strong>Tập ký tự mật khẩu:</strong> Chấp nhận <code>A–Z</code>, <code>a–z</code>, <code>0–9</code> và dấu/ký hiệu ASCII hiển thị; không chấp nhận khoảng trắng. Giới hạn 8–15 áp dụng cho mật khẩu, không áp dụng cho tên đăng nhập được tạo từ mã nhân viên.</p>
+<h3>3. Giới hạn đăng nhập thất bại</h3>
+<ul>
+<li>Người dùng được thử đăng nhập tối đa ba lần sai liên tiếp trước khi phải chờ. Sau lần sai thứ ba, hệ thống yêu cầu chờ đủ 5 phút mới được thử tiếp.</li>
+<li>Sau thời gian chờ, người dùng được thử một lần. Nếu vẫn sai, hệ thống yêu cầu chờ thêm 5 phút tính từ lần sai đó. Quy tắc này tiếp tục áp dụng cho mỗi lần thử sai tiếp theo.</li>
+<li>Đăng nhập thành công sẽ đặt lại số lần sai liên tiếp về 0. Hết 5 phút chờ không tự đặt lại bộ đếm để cấp thêm ba lần thử.</li>
+<li>Yêu cầu gửi trong thời gian chờ bị từ chối, kể cả khi nhập đúng mật khẩu. Các yêu cầu này không được tính thành lần thử mới và không kéo dài thời gian chờ hiện tại.</li>
+<li>Thiếu trường bắt buộc, mất kết nối hoặc lỗi xử lý hệ thống không được tính là nhập sai mật khẩu.</li>
+<li>Bộ đếm và thời gian chờ được quản lý tại máy chủ theo tên đăng nhập đang được thử. Tải lại trang, đổi trình duyệt hoặc đăng nhập từ thiết bị khác không làm mất thời gian chờ. Việc thông báo lỗi hoặc thời gian chờ không được xác nhận một tên đăng nhập có tồn tại hay không.</li>
+<li>Thời gian chờ đăng nhập khác với trạng thái tài khoản bị khóa bởi người quản lý. Chờ đủ 5 phút không làm mở khóa tài khoản đã bị khóa tại <a class="ref" href="F03.html">F03</a>.</li>
+<li>Admin đặt lại mật khẩu không xóa bộ đếm sai hoặc thời gian chờ còn lại, không làm bắt đầu lại khoảng chờ. Mở khóa tài khoản cũng không bỏ qua thời gian chờ này. Sau khi đủ thời gian, đăng nhập đúng bằng mật khẩu mới mới đặt lại bộ đếm đăng nhập về 0.</li>
+<li>Bộ đếm của từng tên đăng nhập độc lập. <code>NV001_KHO</code> đang chờ không tự làm <code>NV001_QL</code> bị chờ. Quyền của tài khoản còn đăng nhập được vẫn chỉ là quyền của vai trò gắn với tài khoản đó.</li>
+</ul>
+<p><strong>Ví dụ:</strong> Lần sai thứ ba xảy ra lúc 08:00 thì được thử lại từ 08:05. Nếu lần thử lúc 08:05 vẫn sai, phải chờ đến 08:10. Nếu đăng nhập đúng lúc 08:10, bộ đếm được đặt lại về 0.</p>
+<p>Việc xác minh lại mật khẩu khi tự đổi mật khẩu, đặt lại mật khẩu cho người khác hoặc mở Truy cập hỗ trợ cũng áp dụng ngưỡng ba lần sai liên tiếp và chờ 5 phút. Bộ đếm xác minh thao tác nhạy cảm được theo dõi riêng theo tài khoản thực hiện; không tính lần xác minh sai của Admin vào tài khoản đang được hỗ trợ. Trong thời gian chờ, thao tác cần xác minh chưa được thực hiện; không tự khóa tài khoản đích hoặc thay đổi dữ liệu. Xác minh thành công đặt lại riêng bộ đếm xác minh; không xóa thời gian chờ đăng nhập. Đăng xuất hoặc đặt lại mật khẩu không xóa bộ đếm và thời gian chờ xác minh còn hiệu lực.</p>
+<h3>4. Kiểm tra quyền và bảo vệ tài khoản quản trị</h3>
+<ul>
+<li>Máy chủ kiểm tra quyền trên từng yêu cầu. Ẩn nút trên giao diện không thay thế việc kiểm tra quyền.</li>
+<li>Quyền chưa được cấp sẽ bị từ chối. Quyền xem không bao gồm quyền tạo, sửa, xác nhận hoặc phê duyệt.</li>
+<li>Quyền có hiệu lực chỉ lấy từ vai trò của tài khoản đang đăng nhập. Không có quyền bổ sung cá nhân hoặc cơ chế kế thừa quyền từ tài khoản khác của cùng nhân viên.</li>
+<li>Bộ quyền của từng vai trò được quy định sẵn trong đặc tả và áp dụng thống nhất cho các tài khoản tương ứng. <a class="ref" href="F05.html">F05</a> chỉ hiển thị, không có thao tác thêm, bớt, sao chép hoặc lưu cấu hình quyền. Thay đổi bộ quyền là thay đổi yêu cầu và phần mềm, không phải thao tác vận hành của Admin.</li>
+<li>Quyền đổi mật khẩu cá nhân không cấp quyền quản lý tài khoản. Tài khoản Admin không có quyền duyệt của Manager; người thực sự kiêm nhiệm quản lý phải sử dụng tài khoản Manager riêng.</li>
+<li><strong>Truy cập hỗ trợ chỉ xem</strong> là quyền cố định của Administrator, không có thao tác cấp/thu hồi riêng tại <a class="ref" href="F05.html">F05</a>. Quyền này không thuộc các vai trò khác và không cho sửa, xác nhận, phê duyệt hoặc thực hiện giao dịch dưới danh nghĩa tài khoản đích. Các điều kiện xác minh, nhật ký và giới hạn phiên hỗ trợ vẫn áp dụng.</li>
+<li>Head Chef lập hoặc sửa công thức, Manager xác nhận áp dụng và quyết định bật/tắt món. Manager xác nhận trần cho từng ngày, được sao chép ngày trước và điều chỉnh có lý do theo M02 <a class="ref" href="F08.html#A4">F08.A4</a>. Lưu lịch sử, không giảm dưới số suất đã chiếm. Không lập thực đơn ngày, không duyệt trần nhiều cấp và không lập mẻ sơ chế.</li>
+<li>Manager có thể duyệt hồ sơ do mình lập trong phạm vi quyền. Phải thực hiện thao tác duyệt riêng, lưu bản nội dung được duyệt, lý do, tài khoản, mã nhân viên và thời điểm; lưu hồ sơ không tự chuyển thành Đã duyệt. Nếu cùng một người có tài khoản Head Chef và Manager, nhật ký vẫn thể hiện hai tài khoản thuộc cùng một nhân viên, không coi là hai người khác nhau.</li>
+<li>Restaurant Manager không được tự nâng quyền. Hệ thống không cho phép khóa tài khoản Administrator hoạt động cuối cùng. Không dùng tài khoản vai trò khác của cùng nhân viên để thay cho tài khoản Admin còn hoạt động.</li>
+</ul>
+<h3>4.1. Quyền bán hàng tại quầy (POS)</h3>
+<table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Lập và xác nhận đơn</th>
+<th>Thu tiền mặt</th>
+<th>Hủy đơn</th>
+<th>Hoàn tiền</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Administrator</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Restaurant Manager</td>
+<td>Có</td>
+<td>Có</td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Staff</td>
+<td>Có</td>
+<td>Có</td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Head Chef</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Chef</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Warehouse Staff</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Purchasing Staff</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+</tbody></table>
+<p>Staff và Manager dùng tài khoản cá nhân tại quầy. <a class="ref" href="F41.html">F41</a>–<a class="ref" href="F42.html">F42</a> chỉ xử lý Nháp. Có thể bỏ Nháp chưa giao dịch tiền mà không lưu lịch sử đơn hoặc yêu cầu lý do. Khi tiền chưa rõ phải đối soát. M08 <a class="ref" href="F44.html">F44</a> xác nhận thu tiền mặt hoặc Không phải thu hợp lệ, chốt đơn, giữ nguyên liệu, chiếm suất bán, cấp số và chuyển KDS cùng lúc. Đơn làm lại 0đ theo <a class="ref" href="F44.html#A5">F44.A5</a> không chiếm suất. Số theo ngày bắt đầu 000, cấp từ 001. Mã đơn liên kết quầy, bếp, kho và nhật ký. Chỉ xuất khi bếp tiếp nhận toàn đơn. Không có bước phục vụ tại bàn.</p>
+<p>Với đơn đã chốt, Staff được trực tiếp hủy đơn và hoàn tiền trong phạm vi giao dịch hợp lệ, không cần Manager duyệt trước. Hủy hoặc hoàn phải có lý do. Thiếu lý do thì từ chối thao tác, giữ nguyên đơn, tiền và nguyên liệu. Nếu hủy trước khi bếp tiếp nhận, giải phóng phần giữ tương ứng. Hủy sau khi đã sử dụng nguyên liệu hoặc hoàn tiền không tự hoàn kho. Chỉ ghi số tiền hoàn thực tế. Trả tiền thừa khi thu tiền không phải hoàn tiền.</p>
+<p>Quyền hủy và hoàn tiền không bao gồm tự sửa giá đã chốt, thay hóa đơn sai, duyệt điều chỉnh kho, chốt ngày hoặc xem mọi chỉ số tài chính. Manager giữ quyền sửa sai hóa đơn, đối soát và chốt ngày. Admin chỉ xem dữ liệu POS qua phiên hỗ trợ hợp lệ theo mục 6.</p>
+<p>Head Chef dùng tài khoản cá nhân để xác nhận làm lại trong ngưỡng tại M09 <a class="ref" href="F52.html#A5">F52.A5</a>. Vượt ngưỡng cần Manager duyệt trước. Khi làm lại sau hoàn thành, thiết bị báo sự cố và ghi chú. Staff hoặc Manager lập đơn làm lại 0đ theo <a class="ref" href="F44.html#A5">F44.A5</a>. Thiết bị tiếp nhận và hoàn thành đơn mới, không tự duyệt làm lại. Màn hình bếp (KDS) dùng phiên thiết bị riêng theo mục 8. POS và KDS là hai phân hệ, không bổ sung vai trò hoặc cộng quyền giữa quầy và bếp.</p>
+<h3>5. Ghi nhật ký và xử lý lỗi ghi nhận</h3>
+<p>Hệ thống tự ghi nhật ký cho các thao tác quan trọng, bao gồm đăng nhập, đăng xuất, tự đổi mật khẩu, Admin đặt lại mật khẩu, mở và kết thúc Truy cập hỗ trợ, thay đổi tài khoản, thông tin vai trò và các giao dịch nghiệp vụ cần theo dõi. Không có nghiệp vụ thay bộ quyền tại <a class="ref" href="F05.html">F05</a>. Người dùng không phải tự tạo bản ghi nhật ký.</p>
+<p>Mỗi bản ghi có mã riêng và lưu thời điểm, mã tài khoản thực hiện, mã nhân viên liên kết, vai trò tại thời điểm thao tác nếu xác định được, hành động, đối tượng bị tác động, mã thao tác hoặc giao dịch liên quan, kết quả và nội dung lỗi nếu có. Giữ thông tin vai trò tại thời điểm phát sinh; không sửa lịch sử theo tên hoặc quyền hiện tại. Với đăng nhập thất bại chưa xác định được tài khoản, không tự gán một nhân viên cho bản ghi. Với dữ liệu thay đổi, lưu giá trị trước và sau trong phạm vi được phép; loại bỏ mật khẩu, giá trị băm mật khẩu và mã phiên.</p>
+<p>Với đổi hoặc đặt lại mật khẩu, lưu người thực hiện, tài khoản liên quan, thời điểm, kết quả và lý do nếu có; không lưu nội dung mật khẩu trước/sau. Với Truy cập hỗ trợ, nhật ký phải lưu riêng <strong>Administrator thực hiện</strong> và <strong>tài khoản được hỗ trợ</strong>, lý do mở phiên, thời gian bắt đầu/kết thúc, các lượt mở màn hình dữ liệu, tra cứu và xem chi tiết. Mã tham chiếu nội bộ của lượt hỗ trợ được dùng để liên kết nhật ký; không ghi mã phiên bí mật dùng để xác thực.</p>
+<p>Với hủy đơn và hoàn tiền tại quầy, lưu tài khoản thực hiện, thời điểm, mã đơn, hóa đơn liên quan nếu có, lý do, tiến độ bếp, kết quả và khoản thực hoàn nếu phát sinh. Dùng mã đơn để truy vết xuyên suốt. Khi hiển thị hoặc tra cứu theo số thứ tự phục vụ, đặt số đó cùng ngày kinh doanh gốc của đơn, kể cả khi sự kiện hủy hoặc hoàn tiền diễn ra ngày khác. Sự kiện khôi phục từ dự phòng giữ mã sự kiện gốc. Lỗi ghi nhật ký được ghi thành sự kiện riêng, có cùng mã thao tác.</p>
+<p>Cách xử lý khi có lỗi:</p>
+<ol>
+<li><strong>Thao tác nghiệp vụ thất bại:</strong> Hệ thống báo lỗi và ghi nhật ký kết quả <strong>Thất bại</strong>, kèm nguyên nhân và mã thao tác. Không ghi thao tác đó là thành công.</li>
+<li><strong>Thao tác đã thành công nhưng ghi nhật ký chính thất bại:</strong> Hệ thống thông báo rõ: <strong>“Thao tác đã hoàn tất nhưng chưa lưu được nhật ký hoạt động.”</strong> Hệ thống ghi lỗi vào nơi lưu dự phòng, kèm thông tin của thao tác cần bổ sung nhật ký. Không tự thực hiện lại nghiệp vụ chỉ để thử ghi nhật ký.</li>
+<li><strong>Nơi lưu nhật ký chính hoạt động trở lại:</strong> Hệ thống bổ sung bản ghi còn thiếu và bản ghi lỗi liên quan từ dữ liệu dự phòng. Giữ thời điểm phát sinh ban đầu, ghi thêm thời điểm bổ sung và liên kết bằng mã thao tác để tránh trùng bản ghi.</li>
+<li><strong>Không xác định được kết quả nghiệp vụ:</strong> Hệ thống thông báo chưa thể xác định kết quả; kiểm tra lại theo mã thao tác trước khi cho thực hiện lại. Nhật ký phải phản ánh trạng thái chưa xác định thay vì tự kết luận thành công hoặc thất bại.</li>
+<li><strong>Cả nơi lưu chính và nơi lưu dự phòng đều không ghi được:</strong> Hệ thống báo rõ chưa lưu được nhật ký lỗi. Trong tình huống này, không thể bảo đảm có bản ghi bền vững và không được thông báo rằng lỗi đã được lưu. Cơ chế xử lý lỗi không được tự gọi lặp vô hạn khi chính việc ghi lỗi tiếp tục thất bại.</li>
+</ol>
+<p>Nơi lưu dự phòng cần độc lập với nơi lưu chính để còn ghi được lỗi khi nơi lưu chính gặp sự cố. Đây là cách thực hiện yêu cầu “báo lỗi và lưu lại nhật ký của lượt bị lỗi”. Trạng thái nghiệp vụ và trạng thái lưu nhật ký được theo dõi riêng để thông báo đúng kết quả thực tế.</p>
+<h3>6. Truy cập hỗ trợ chỉ xem</h3>
+<ul>
+<li>Administrator đăng nhập bằng tài khoản riêng, có quyền Truy cập hỗ trợ, chọn tài khoản cần kiểm tra, nhập lý do và xác minh lại mật khẩu của chính Admin. Không cần biết hoặc đặt lại mật khẩu của tài khoản đích để mở phiên hỗ trợ.</li>
+<li>Tài khoản Admin và tài khoản đích phải còn hoạt động và nằm trong phạm vi được phép hỗ trợ. Tài khoản bị khóa không được mở thành phiên hỗ trợ; Admin vẫn có thể tra cứu thông tin quản lý tài khoản theo quyền tại <a class="ref" href="F03.html">F03</a>.</li>
+<li>Hệ thống mở một phiên hỗ trợ riêng, gắn với Admin thực hiện và tài khoản đích. Không lấy lại phiên đang dùng của nhân viên và không thay đổi mật khẩu hoặc quyền của tài khoản đích.</li>
+<li>Dữ liệu hiển thị không vượt quyền xem hiện có của đúng tài khoản đích và phạm vi hỗ trợ được cấp; không cộng quyền từ các tài khoản khác của nhân viên được hỗ trợ. Quyền quản trị riêng của Admin không được cộng thêm vào màn hình đang xem theo tài khoản đích. Mật khẩu, giá trị băm và mã phiên bí mật không được hiển thị.</li>
+<li>Giao diện luôn hiển thị rõ <strong>“Admin [A] đang xem theo tài khoản [B] — Chỉ xem”</strong> và nút <strong>Kết thúc hỗ trợ</strong>.</li>
+<li>Máy chủ chặn mọi thao tác làm thay đổi dữ liệu nghiệp vụ, bao gồm tạo/sửa/xóa, đổi mật khẩu, phân quyền, phê duyệt, tạo đơn, thu/hoàn tiền, bắt đầu chế biến và điều chỉnh kho. Chặn cả yêu cầu gửi trực tiếp và các cập nhật tự động như đánh dấu thông báo đã xem. Hệ thống vẫn được ghi nhật ký kỹ thuật và quản lý vòng đời phiên hỗ trợ.</li>
+<li>Phiên hỗ trợ không được mở tiếp một phiên hỗ trợ khác. Chọn tài khoản mới phải kết thúc phiên hiện tại và quay lại quy trình mở phiên từ tài khoản Admin.</li>
+<li>Phiên hỗ trợ có thời hạn tối đa 15 phút kể từ lúc mở thành công, không gia hạn theo lượt xem và chỉ hiệu lực khi phiên Admin gốc còn hợp lệ. Admin đăng xuất/bị khóa hoặc tài khoản đích bị khóa, đổi/đặt lại mật khẩu thì thu hồi phiên hỗ trợ liên quan. Phiên hỗ trợ khác phiên thiết bị bếp, không được dùng để cập nhật chế biến.</li>
+<li>Chọn <strong>Kết thúc hỗ trợ</strong> chỉ kết thúc phiên hỗ trợ và quay về tài khoản Admin sau khi kiểm tra phiên, quyền và làm mới thông tin phiên phù hợp. Nếu phiên Admin không còn hợp lệ, chuyển về đăng nhập. Chọn <strong>Đăng xuất</strong> sẽ kết thúc cả phiên Admin hiện tại và các phiên hỗ trợ gắn với phiên đó. Các phiên làm việc thực sự của nhân viên không bị đăng xuất chỉ vì Admin kết thúc hỗ trợ.</li>
+<li>Phải lưu được thông tin người thực hiện, tài khoản đích và sự kiện mở hỗ trợ ở nơi lưu chính hoặc dự phòng trước khi cho xem dữ liệu. Nếu cả hai nơi đều không ghi được nhật ký cần thiết, không mở phiên mới và ngừng chấp nhận lượt truy cập hỗ trợ tiếp theo; không tiếp tục truy cập mà bỏ mất dấu vết người thực hiện.</li>
+</ul>
+<h3>7. Thời hạn và phạm vi của phiên</h3>
+<ul>
+<li>Phiên đăng nhập thông thường hết hạn sau <strong>30 phút liên tục không có thao tác của người dùng</strong>. Máy chủ tính thời gian từ thao tác hợp lệ gần nhất; nếu chưa có thao tác, tính từ lúc đăng nhập. Tại mốc đủ 30 phút, phiên không còn hợp lệ.</li>
+<li>Tự tải lại dữ liệu, kiểm tra thông báo hoặc yêu cầu chạy nền không được tính là thao tác để kéo dài phiên. Một yêu cầu đến sau khi phiên đã hết hạn không được làm phiên có hiệu lực trở lại.</li>
+<li>Phiên hỗ trợ hết hạn tại thời điểm đến trước: đủ 15 phút từ khi mở hoặc phiên Admin gốc mất hiệu lực. Các lượt xem do Admin chủ động thực hiện có thể cập nhật thời điểm hoạt động của phiên Admin gốc, nhưng không kéo dài giới hạn 15 phút của phiên hỗ trợ.</li>
+<li>Hết hạn phiên hỗ trợ thì quay về giao diện Admin nếu phiên gốc còn hợp lệ; nếu không, yêu cầu đăng nhập. Muốn hỗ trợ tiếp phải mở lượt mới, nhập lý do và xác minh lại Admin.</li>
+<li>Hết hạn, đăng xuất, khóa hoặc đổi mật khẩu không xóa nghiệp vụ đã lưu, không tự hủy đơn và không tự giải phóng nguyên liệu đã giữ cho đơn. Phần chưa lưu có thể mất; hệ thống không tự gửi lại thao tác nghiệp vụ sau khi đăng nhập.</li>
+<li>Đăng xuất chỉ kết thúc phiên hiện tại và các phiên hỗ trợ gắn với nó. Khóa hoặc đổi/đặt lại mật khẩu kết thúc mọi phiên của <strong>tài khoản bị tác động</strong> và các phiên hỗ trợ liên quan; các tài khoản khác của cùng nhân viên không tự bị khóa hoặc đổi mật khẩu.</li>
+</ul>
+<h3>8. Phiên thiết bị bếp theo ca</h3>
+<p>Manager dùng tài khoản cá nhân để kích hoạt màn hình bếp (KDS) cho một thiết bị và ca có thời điểm bắt đầu, kết thúc. Sau khi kích hoạt, màn hình chỉ dùng phiên thiết bị. Mỗi yêu cầu phải qua kiểm tra thiết bị, phiên, thời hạn và thao tác được phép. Phiên này không mang quyền Manager và không áp dụng giới hạn 30 phút không thao tác của phiên cá nhân. Hết ca hoặc khi Manager thu hồi, thiết bị mất quyền truy cập. Ca mới cần kích hoạt lại. Việc kết thúc phiên không tự hủy đơn, xuất hay hoàn kho.</p>
+<p>Bếp dùng chung màn hình trong ca, không cần đăng nhập cá nhân để xử lý đơn. Thiết bị chỉ được xem đơn đã thanh toán hoặc đã xác nhận Không phải thu còn món hợp lệ, tiếp nhận toàn đơn, xác nhận hoàn thành toàn đơn và báo sự cố. Đơn chờ tiếp nhận hiển thị số thứ tự, hình thức phục vụ, món, số lượng và ghi chú. Khi còn đơn từ ngày trước, hiển thị ngày kinh doanh gốc cùng số thứ tự để bếp phân biệt các đơn. Không hiển thị giá, tiền thu hoặc chi phí.</p>
+<ul>
+<li><strong>Tiếp nhận</strong> là thời điểm bắt đầu chế biến. Hệ thống kiểm tra lại nguồn đã giữ và điều kiện sử dụng lô. Khi đủ điều kiện, chuyển giữ thành xuất theo định lượng và FEFO cho toàn đơn, gồm cả đồ uống. Nếu thiếu nguồn, không ghi nhận tiếp nhận thành công hay xuất một phần. Bếp báo sự cố để xử lý.</li>
+<li><strong>Hoàn thành</strong> ghi nhận kết quả toàn đơn. Không trừ kho hoặc ghi thu lần nữa. Báo sự cố có thể nêu món bị ảnh hưởng nhưng không cấp quyền hủy đơn, hoàn tiền, điều chỉnh tồn hay sửa công thức.</li>
+<li>Ghi riêng tài khoản Manager kích hoạt hoặc thu hồi và thiết bị, ca phát sinh thao tác. Không suy đoán người bấm từ tài khoản kích hoạt. <a class="ref" href="F03.html#A13">F03.A13</a> chỉ dùng trong phiên cá nhân của một trong bảy vai trò. Phiên thiết bị không có quyền mở hoặc sửa hồ sơ cá nhân.</li>
+</ul>
+</section></details><footer>UC Detail v0.19 · use-case.01-module.m10.ver0.19.md<br>Kiến trúc v0.12 §4.1 &nbsp; · &nbsp; Một nhà hàng, một kho bếp &nbsp; · &nbsp; 27.12.2026</footer></main><script src="atlas.js"></script><script>if(self!==top)top.location.href=location.href;let back=document.querySelector(".crumb a");if(/^#[AE][0-9]+$/.test(location.hash))back.href+=location.hash</script></html>

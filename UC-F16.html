@@ -1,0 +1,460 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><base target="_top"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F16 · Quản lý đơn vị tính và quy đổi | AIMS</title><link rel="stylesheet" href="atlas.css"><header><nav><a href="index.html" class="home">◈ AIMS</a><a class="top" href="index.html">Bản đồ</a><select aria-label="Chuyển module" onchange="location.href=this.value"><option value="M01.html">M01 · Quản lý tài khoản và phân quyền</option><option value="M02.html">M02 · Quản lý món ăn và công thức</option><option selected value="M03.html">M03 · Quản lý nguyên liệu và lô nguyên liệu</option><option value="M04.html">M04 · Quản lý nhà cung cấp và mua hàng</option><option value="M05.html">M05 · Quản lý nhập kho</option><option value="M06.html">M06 · Quản lý xuất kho và hao hụt</option><option value="M07.html">M07 · Quản lý kiểm kê</option><option value="M08.html">M08 · Quản lý bán hàng tại quầy (POS)</option><option value="M09.html">M09 · Quản lý hoạt động bếp (KDS)</option><option value="M10.html">M10 · Báo cáo và cảnh báo</option></select><div class="search"><input type="search" aria-label="Tìm chức năng" placeholder="Tìm mã hoặc tên…"><div id="results" hidden><a href="F01.html"><b>F01</b> Đăng nhập</a><a href="F02.html"><b>F02</b> Đăng xuất</a><a href="F03.html"><b>F03</b> Quản lý tài khoản nhân viên</a><a href="F04.html"><b>F04</b> Quản lý vai trò</a><a href="F05.html"><b>F05</b> Tra cứu quyền theo vai trò</a><a href="F06.html"><b>F06</b> Tra cứu nhật ký hoạt động</a><a href="F07.html"><b>F07</b> Quản lý thông tin món ăn và nhóm món</a><a href="F08.html"><b>F08</b> Quản lý trạng thái kinh doanh món ăn</a><a href="F09.html"><b>F09</b> Tìm kiếm và tra cứu món ăn</a><a href="F10.html"><b>F10</b> Tạo và cập nhật công thức định lượng</a><a href="F11.html"><b>F11</b> Phê duyệt và quản lý phiên bản công thức</a><a href="F12.html"><b>F12</b> Quản lý giá bán món ăn</a><a href="F13.html"><b>F13</b> Tính chi phí nguyên liệu và lãi sau nguyên liệu dự kiến</a><a href="F14.html"><b>F14</b> Tự động xác định khả năng bán của món ăn</a><a href="F15.html"><b>F15</b> Quản lý thông tin và phân loại nguyên liệu</a><a href="F16.html"><b>F16</b> Quản lý đơn vị tính và quy đổi</a><a href="F17.html"><b>F17</b> Thiết lập mức tồn kho tối thiểu</a><a href="F18.html"><b>F18</b> Theo dõi tồn kho nguyên liệu</a><a href="F19.html"><b>F19</b> Quản lý thông tin lô nguyên liệu</a><a href="F20.html"><b>F20</b> Theo dõi số lượng và lịch sử biến động từng lô</a><a href="F21.html"><b>F21</b> Quản lý trạng thái và hạn sử dụng lô</a><a href="F22.html"><b>F22</b> Xác định thứ tự sử dụng lô theo FEFO</a><a href="F23.html"><b>F23</b> Quản lý thông tin nhà cung cấp</a><a href="F24.html"><b>F24</b> Liên kết nguyên liệu với nhà cung cấp</a><a href="F25.html"><b>F25</b> Theo dõi lịch sử giá nhập nguyên liệu</a><a href="F26.html"><b>F26</b> Thống kê và gợi ý nhu cầu nhập nguyên liệu</a><a href="F27.html"><b>F27</b> Lập và cập nhật phiếu nhập kho</a><a href="F28.html"><b>F28</b> Kiểm nhận và xác nhận nhập kho</a><a href="F29.html"><b>F29</b> Tra cứu lịch sử nhập kho và xử lý sai sót</a><a href="F30.html"><b>F30</b> Tự động giữ và giải phóng nguyên liệu theo đơn hàng</a><a href="F31.html"><b>F31</b> Tự động xuất kho theo định lượng và FEFO</a><a href="F32.html"><b>F32</b> Lập phiếu xuất kho ngoài hoạt động bán hàng</a><a href="F33.html"><b>F33</b> Ghi nhận hao hụt, hư hỏng và tiêu hủy nguyên liệu</a><a href="F34.html"><b>F34</b> Xử lý sai lệch nguyên liệu và điều chỉnh lô ngoài kiểm kê</a><a href="F35.html"><b>F35</b> Tra cứu lịch sử xuất kho</a><a href="F36.html"><b>F36</b> Tạo và quản lý phiên kiểm kê</a><a href="F37.html"><b>F37</b> Ghi nhận số lượng tồn kho thực tế</a><a href="F38.html"><b>F38</b> Đối chiếu tồn kho và xác định nguyên nhân chênh lệch</a><a href="F39.html"><b>F39</b> Phê duyệt kết quả và điều chỉnh tồn kho</a><a href="F40.html"><b>F40</b> Hiển thị và tra cứu danh sách món bán tại quầy</a><a href="F41.html"><b>F41</b> Tạo và cập nhật đơn hàng</a><a href="F42.html"><b>F42</b> Kiểm tra đơn nháp trước thanh toán</a><a href="F43.html"><b>F43</b> Quản lý và áp dụng chương trình giảm giá, tặng món</a><a href="F44.html"><b>F44</b> Thanh toán tiền mặt và phát hành hóa đơn</a><a href="F45.html"><b>F45</b> Tra cứu và in lại hóa đơn</a><a href="F46.html"><b>F46</b> Hủy đơn hàng và hoàn tiền</a><a href="F47.html"><b>F47</b> Xử lý sai sót và điều chỉnh hóa đơn</a><a href="F48.html"><b>F48</b> Đối soát tiền mặt và chốt ngày kinh doanh</a><a href="F49.html"><b>F49</b> Hiển thị và theo dõi danh sách đơn hàng tại bếp</a><a href="F50.html"><b>F50</b> Tiếp nhận đơn hàng và bắt đầu chế biến</a><a href="F51.html"><b>F51</b> Xác nhận hoàn thành đơn hàng</a><a href="F52.html"><b>F52</b> Báo cáo và xử lý sự cố trong quá trình chế biến</a><a href="F53.html"><b>F53</b> Tổng hợp doanh thu, chi phí và kết quả kinh doanh</a><a href="F54.html"><b>F54</b> Thống kê tình hình tiêu thụ món ăn</a><a href="F55.html"><b>F55</b> Báo cáo nhập, xuất và tồn kho nguyên liệu</a><a href="F56.html"><b>F56</b> Báo cáo hao hụt và tổn thất nguyên liệu</a><a href="F57.html"><b>F57</b> Cảnh báo nguyên liệu sắp hết và hết hàng</a><a href="F58.html"><b>F58</b> Cảnh báo nguyên liệu sắp hết hạn và đã hết hạn</a><a href="F59.html"><b>F59</b> Ước lượng nguy cơ dư thừa trước hạn và phát hiện tồn chậm</a><a href="F60.html"><b>F60</b> Phát hiện và cảnh báo chênh lệch tồn kho bất thường</a><a href="F61.html"><b>F61</b> Thống kê hỗ trợ đánh giá định lượng và nguồn cung cấp</a><a href="F62.html"><b>F62</b> Quản lý, cấu hình và theo dõi xử lý cảnh báo</a></div></div></nav></header><main><div class="crumb"><a style="float:right;font-weight:bold" href="F16.html">↖ Sơ đồ F16</a><a href="index.html">← Tổng quan</a> &nbsp; / &nbsp; <a href="M03.html">M03 · Quản lý nguyên liệu và lô nguyên liệu</a> &nbsp; / &nbsp; F16</div><small>F16 &nbsp; / &nbsp; UC DETAIL v0.6</small><h1>Quản lý đơn vị tính và quy đổi</h1><div class="lead"><p>Quản lý danh mục đơn vị đo và quy đổi về g/ml/cái. Phân biệt cấu hình hiển thị, hệ số chuẩn và hệ số riêng có căn cứ.</p>
+</div><div class="jump"><a href="#flow">Luồng chính · 15</a><a href="#alt">Thay thế · 18</a><a href="#err">Ngoại lệ · 13</a><a href="#ac">Nghiệm thu · 32</a><a href="#rules">Quy tắc · M03</a></div><div class="columns"><aside><small>ĐỐI TƯỢNG</small><p>Restaurant Manager quản lý đơn vị, lập hoặc duyệt quy đổi riêng. Warehouse Staff khai báo và gửi duyệt quy đổi. Warehouse Staff, Head Chef và Purchasing Staff tra cứu và dùng dữ liệu theo quyền nghiệp vụ.</p>
+<small>KÍCH HOẠT</small><p>Người dùng tạo hoặc tra đơn vị, lập và gửi bản quy đổi, mở quy đổi chờ duyệt hoặc cần áp dụng hệ số hiệu lực vào nghiệp vụ.</p>
+<small>TIỀN ĐIỀU KIỆN</small><p>Có phiên và quyền tương ứng. Tạo đơn vị không cần có nguyên liệu hoặc số dư kho. Khai báo quy đổi cần có nguyên liệu, đơn vị nguồn, đơn vị đích và đơn vị cơ sở. Áp dụng quy đổi cần hệ số chuẩn hoặc bản riêng đã duyệt và hiệu lực.</p>
+<a href="M03.html">← Về M03</a></aside><article><h2 id="flow">Luồng chính</h2><div class="step" id="s1"><b>1</b><div><p>Chọn nghiệp vụ. Quản lý danh mục đơn vị tiếp tục bước 2. Khai báo quy đổi riêng tiếp tục bước 8. Manager có thể mở bản đã gửi ở bước 12. Nghiệp vụ dùng hệ số chuẩn thực hiện theo <a class="ref" href="#A8">F16.A8</a>.</p>
+</div></div><div class="step" id="s2"><b>2</b><div><p>Manager mở danh sách và chọn <strong>Tạo đơn vị</strong>.</p>
+</div></div><div class="step" id="s3"><b>3</b><div><p>Hệ thống hiển thị mã, tên, ký hiệu, loại đơn vị và số chữ số thập phân dùng để hiển thị.</p>
+</div></div><div class="step" id="s4"><b>4</b><div><p>Manager nhập dữ liệu, chọn loại phù hợp và chọn <strong>Lưu</strong>.</p>
+</div></div><div class="step" id="s5"><b>5</b><div><p>Hệ thống kiểm tra quyền, trường bắt buộc, mã duy nhất và độ chính xác là số nguyên không âm trong giới hạn hệ thống hỗ trợ.</p>
+</div></div><div class="step" id="s6"><b>6</b><div><p>Hệ thống lưu đơn vị, ghi nhật ký và thông báo kết quả.</p>
+</div></div><div class="step" id="s7"><b>7</b><div><p>Hệ thống chỉ cho chọn g/ml/cái làm đơn vị cơ sở đúng loại; đơn vị mua/hiển thị khác có thể được chọn trong nghiệp vụ phù hợp; nếu khác đơn vị cơ sở, phải có quy đổi hợp lệ tại F16 trước khi xác nhận nghiệp vụ cần tính lượng. Sau đó kết thúc lượt tạo đơn vị.</p>
+</div></div><div class="step" id="s8"><b>8</b><div><p>Warehouse Staff chọn nguyên liệu và mở phần quy đổi riêng.</p>
+</div></div><div class="step" id="s9"><b>9</b><div><p>Hệ thống hiển thị đơn vị cơ sở và các quy đổi đã có. Người dùng chọn đơn vị nguồn, đơn vị đích, quy cách và nhập hệ số theo dạng <strong>1 đơn vị nguồn = k đơn vị đích</strong>, k &gt; 0; bổ sung căn cứ hoặc mô tả quy cách.</p>
+</div></div><div class="step" id="s10"><b>10</b><div><p>Người dùng chọn <strong>Lưu nháp</strong>, kiểm tra kết quả quy đổi mẫu rồi chọn <strong>Gửi duyệt</strong>.</p>
+</div></div><div class="step" id="s11"><b>11</b><div><p>Hệ thống kiểm tra quyền, dữ liệu, các quy đổi liên quan và xác nhận cùng cặp nguyên liệu–đơn vị nguồn–đơn vị đích–quy cách chưa có bản Chờ duyệt nào khác (nếu đã có thì từ chối theo <a class="ref" href="#E8">F16.E8</a>), sau đó lưu bản Chờ duyệt; nội dung này không được sửa trực tiếp trong lúc chờ.</p>
+</div></div><div class="step" id="s12"><b>12</b><div><p>Restaurant Manager mở bản chờ duyệt, xem nguyên liệu, quy cách, hệ số, căn cứ và ảnh hưởng đến nhu cầu mới.</p>
+</div></div><div class="step" id="s13"><b>13</b><div><p>Manager chọn <strong>Phê duyệt</strong>, nhập lý do và thời điểm áp dụng hiện tại hoặc tương lai. Duyệt là thao tác riêng dù Manager là người lập.</p>
+</div></div><div class="step" id="s14"><b>14</b><div><p>Hệ thống kiểm tra lại nội dung, quyền, thời điểm và các lịch quy đổi để bảo đảm chỉ có một kết quả hợp lệ về đơn vị cơ sở. Nếu hợp lệ, lưu quyết định và phiên bản cùng nhật ký.</p>
+</div></div><div class="step" id="s15"><b>15</b><div><p>Hệ thống thông báo kết quả. Khi đến thời điểm áp dụng, các nghiệp vụ mới sử dụng quy đổi này và lưu hệ số thực tế khi xác nhận.</p>
+</div></div><section class="end"><small>HẬU ĐIỀU KIỆN</small><ul>
+<li>Thành công: Đơn vị được lưu với mã, tên, ký hiệu, loại và độ chính xác hiển thị; có thể được chọn trong phạm vi phù hợp.</li>
+<li>Không tự tạo hệ số quy đổi, đổi đơn vị cơ sở của nguyên liệu hoặc chuyển số dư tồn.</li>
+<li>Đơn vị đã được tham chiếu và dữ liệu lịch sử được bảo vệ. Hủy hoặc bị từ chối trước khi lưu không thay đổi danh mục.</li>
+<li>Lưu nháp hoặc gửi duyệt: Quy đổi chưa được dùng để xác nhận nhập, xuất hoặc áp dụng công thức. Mỗi cặp nguyên liệu–đơn vị nguồn–đơn vị đích–quy cách có thể có nhiều bản Nháp đồng thời nhưng chỉ có tối đa một bản Chờ duyệt tại một thời điểm.</li>
+<li>Duyệt thành công: Lưu đúng nội dung, người duyệt, thời điểm và lịch áp dụng; chỉ sử dụng từ thời điểm có hiệu lực.</li>
+<li>Quy đổi lượng thành công: Trả số lượng theo đơn vị cơ sở cùng hệ số và nguồn quy đổi; bản thân phép tính không thay đổi tồn.</li>
+<li>Thay hệ số không sửa giao dịch, lô hoặc định lượng công thức đã duyệt. Bị từ chối không làm mất quy đổi cũ còn hiệu lực.</li>
+</ul>
+</section><div class="alt" id="alt"><h2>Luồng thay thế · 18</h2><details id="A1"><summary><b>A1</b> Xem đơn vị</summary><section><p>Người dùng tìm theo mã, tên, ký hiệu hoặc loại; mở chi tiết và các quy đổi được phép xem mà không sửa dữ liệu. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="A2"><summary><b>A2</b> Cập nhật tên hoặc mô tả hiển thị</summary><section><p>Manager sửa thông tin không làm thay đổi ý nghĩa đo lường của đơn vị; hệ thống kiểm tra và lưu lịch sử. Không đổi một đơn vị kg thành g bằng cách sửa tên hoặc ký hiệu. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="A3"><summary><b>A3</b> Điều chỉnh độ chính xác hiển thị</summary><section><p>Manager chọn mức mới. Hệ thống kiểm tra và lưu cấu hình trình bày; không làm tròn lại dữ liệu đã lưu. Lượng nhỏ khác 0 và phần chênh làm tròn vẫn phải được thể hiện riêng. Cấu hình hiển thị không được thay quy tắc làm tròn lên nhu cầu, làm tròn xuống lượng nhập hoặc tiền 3 chữ số thập phân. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="A4"><summary><b>A4</b> Sửa thuộc tính trước khi được tham chiếu</summary><section><p>Nếu đơn vị chưa được dùng ở nguyên liệu, quy đổi, công thức, ngưỡng hoặc chứng từ, Manager có thể sửa mã hay loại sau khi hệ thống kiểm tra. Nếu đã được sử dụng, xử lý theo <a class="ref" href="#E3">F16.E3</a>. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="A5"><summary><b>A5</b> Ngừng dùng hoặc xóa đơn vị chưa được sử dụng</summary><section><p>Các đơn vị cơ sở g/ml/cái và quy đổi chuẩn được bảo vệ, không ngừng dùng hoặc xóa. Với đơn vị mua/hiển thị khác, hệ thống kiểm tra không còn tham chiếu trước khi cho ngừng chọn. Chỉ xóa đơn vị chưa được sử dụng và không có lịch sử cần giữ; đơn vị đã tham chiếu được bảo toàn để các nghiệp vụ và dữ liệu cũ tiếp tục đọc được. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="A6"><summary><b>A6</b> Hủy trước khi lưu</summary><section><p>Giữ nguyên danh mục, bỏ nội dung chưa lưu. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="A7"><summary><b>A7</b> Đơn vị đóng gói</summary><section><p>Khi Manager tạo đơn vị “thùng” ở bước 4, hệ thống giữ đơn vị cơ sở của nguyên liệu, chẳng hạn cái đối với nước lon. Tiếp tục bước 5. Sau bước 6, muốn sử dụng quy cách 24 lon/thùng phải có quy đổi hiệu lực theo F16.</p>
+</section></details><details id="A8"><summary><b>A8</b> Dùng quy đổi chuẩn</summary><section><p>Khi dùng kg–g hoặc lít–ml, hệ thống lấy hệ số chuẩn và hiển thị chiều quy đổi. Không yêu cầu khai báo tỷ lệ tùy ý cho từng nguyên liệu; người dùng không được thay hệ số chuẩn. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="A9"><summary><b>A9</b> Từ chối quy đổi</summary><section><p>Manager ghi lý do và chọn <strong>Từ chối</strong>. Hệ thống lưu quyết định; người lập có thể sửa để gửi lại, vẫn giữ nội dung và lý do của lần xét duyệt trước. Kết thúc lần xét duyệt.</p>
+</section></details><details id="A10"><summary><b>A10</b> Rút bản Chờ duyệt</summary><section><p>Người có quyền rút bản nếu chưa có quyết định. Hệ thống chuyển về Nháp để sửa; nếu Manager đã xử lý, phải tải lại kết quả trước khi thao tác. Nếu rút thành công, quay lại bước 9. Nếu đã có quyết định, kết thúc lượt rút.</p>
+</section></details><details id="A11"><summary><b>A11</b> Thay hệ số đã duyệt</summary><section><p>Người có quyền tạo bản mới, ghi lý do và thực hiện lại luồng gửi duyệt. Manager xem ảnh hưởng và xác nhận lịch thay thế; bản cũ được giữ cho lịch sử. Không cho sửa tại chỗ một bản đã duyệt, kể cả bản chưa đến giờ áp dụng. Khi được duyệt, tiếp tục bước 8.</p>
+</section></details><details id="A12"><summary><b>A12</b> Xem kết quả lượng và giá</summary><section><p>2 bao × 5 kg/bao quy về 10.000 g. Nếu kiểm nhận có 1.000 g không đạt thì phần đạt là 9.000 g; không tự giảm 10%. Với 1.000.000 đồng nhà hàng phải chịu và cùng đơn giá, giá trị vào kho 900.000 đồng, hao hụt đầu vào 100.000 đồng; đơn giá thực nhận và đơn giá sử dụng được đều 100 đồng/g (hiển thị 100,000 theo quy tắc ba chữ số thập phân). Kết quả quy đổi tự nó không xác nhận đã cân, nhập hoặc tiêu hủy. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="A13"><summary><b>A13</b> Quy đổi khác loại đại lượng</summary><section><p>Người lập cung cấp hệ số và căn cứ riêng cho nguyên liệu, chẳng hạn khối lượng tương ứng của một đơn vị thể tích trong điều kiện xác định. Manager kiểm tra trước khi duyệt; thiếu căn cứ thì không được áp dụng bằng một giả định chung. Đủ căn cứ thì tiếp tục bước 10, nếu thiếu thì quay lại bước 2.</p>
+</section></details><details id="A14"><summary><b>A14</b> Có nhiều quy cách đóng gói</summary><section><p>Người lập khai báo rõ từng quy cách, ví dụ bao 5 kg và bao 10 kg. Người nhập hàng phải chọn đúng quy cách; hệ thống không tự áp hệ số chỉ từ tên “bao”. Tiếp tục bước 10 cho từng quy cách.</p>
+</section></details><details id="A15"><summary><b>A15</b> Xem lịch sử hoặc hủy nháp</summary><section><p>Người có quyền xem phiên bản, người duyệt và lịch áp dụng; hoặc hủy nội dung chưa gửi. Việc xem không thay quy đổi đang có hiệu lực. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="A16"><summary><b>A16</b> Manager tự lập quy đổi</summary><section><p>Manager tạo bản nháp, gửi duyệt và thực hiện bước duyệt riêng. Hệ thống lưu nội dung phiên bản, lý do, tài khoản và mã nhân viên lập/duyệt; không coi hai tài khoản cùng người là hai nhân viên khác nhau. Tiếp tục bước 15 sau khi duyệt.</p>
+</section></details><details id="A17"><summary><b>A17</b> Tính nhu cầu và số phần</summary><section><p>Khi tính số phần, hệ thống quy đổi và làm tròn theo mục 4. Ví dụ, 1.000 g cho 3 phần thành 334 g/phần; ba phần cần 1.002 g. Với 1.000 g còn nhận cho đơn mới, chỉ nhận tối đa 2 phần. Không làm tròn hệ số trước rồi dùng kết quả khác ở màn hình giữ hoặc xuất. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="A18"><summary><b>A18</b> Đối chiếu quy đổi với lượng đã giữ</summary><section><p>Khi xem lại một lượt giữ sau khi hệ số mới có hiệu lực, hệ thống hiển thị hệ số gốc và lượng đã giữ theo g/ml/cái, giữ nguyên chứng từ và định lượng đã duyệt. Kết thúc tra cứu. Nếu công thức thay đổi, kiểm lại khi tiếp nhận theo M02 đích <a class="ref" href="F14.html#A3">F14.A3</a>.</p>
+</section></details></div><div class="err" id="err"><h2>Ngoại lệ · 13</h2><details id="E1"><summary><b>E1</b> Dữ liệu không hợp lệ</summary><section><p>Từ chối mã trùng, thiếu trường bắt buộc, loại không được hỗ trợ hoặc độ chính xác ngoài phạm vi. Quay lại bước 3.</p>
+</section></details><details id="E2"><summary><b>E2</b> Cố thay hệ số chuẩn bằng sửa đơn vị</summary><section><p>Từ chối thay đổi làm sai ý nghĩa đơn vị, chẳng hạn coi kg và g là cùng độ lớn. Việc quy đổi tuân theo F16. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="E3"><summary><b>E3</b> Đơn vị đã được tham chiếu</summary><section><p>Không xóa, đổi mã hoặc loại đại lượng theo cách làm sai dữ liệu đang dùng. Hệ thống hiển thị các liên kết cần giữ; nếu cần một ý nghĩa khác, tạo đơn vị mới. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="E4"><summary><b>E4</b> Không có quyền hoặc dữ liệu đã thay đổi</summary><section><p>Từ chối thao tác vượt quyền; yêu cầu tải lại khi thông tin không còn là bản hiện tại. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="E5"><summary><b>E5</b> Lỗi lưu hoặc nhật ký</summary><section><p>Áp dụng quy tắc chung; không tự tạo lại đơn vị khi chưa xác định kết quả của lần gửi trước. Kết thúc thao tác với đơn vị.</p>
+</section></details><details id="E6"><summary><b>E6</b> Hệ số không hợp lệ</summary><section><p>Từ chối giá trị bằng 0, âm, không phải số hợp lệ hoặc độ chính xác không được hỗ trợ; yêu cầu sửa trước khi gửi duyệt. Quay lại bước 2.</p>
+</section></details><details id="E7"><summary><b>E7</b> Thiếu quy đổi hoặc chưa được duyệt</summary><section><p>Nghiệp vụ cần chuyển đổi không được xác nhận. Thông báo đơn vị và nguyên liệu đang thiếu quy đổi; không tự lấy hệ số 1 hoặc bản nháp để tính. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="E8"><summary><b>E8</b> Quy đổi trùng, mâu thuẫn, đã có bản Chờ duyệt khác hoặc lịch chồng nhau</summary><section><p>Từ chối gửi duyệt hoặc áp dụng và hiển thị cấu hình xung đột. Nếu cùng cặp nguyên liệu–đơn vị nguồn–đơn vị đích–quy cách đã có một bản Chờ duyệt khác, yêu cầu chờ Manager quyết định hoặc rút bản đang chờ theo <a class="ref" href="#A10">F16.A10</a> trước khi gửi bản mới. Nếu đi qua đơn vị trung gian, kết quả phải thống nhất; không chọn tùy ý giữa các đường cho kết quả khác nhau. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="E9"><summary><b>E9</b> Đặt hiệu lực về quá khứ hoặc sửa bản đã duyệt</summary><section><p>Từ chối; yêu cầu tạo bản mới và lịch hợp lệ. Dữ liệu đã ghi nhận không bị tính lại. Quay lại bước 1.</p>
+</section></details><details id="E10"><summary><b>E10</b> Phiếu nháp dùng hệ số cũ</summary><section><p>Tại lúc xác nhận nghiệp vụ, hệ thống thông báo hệ số đã thay đổi và yêu cầu xem lại lượng, giá trước khi xác nhận. Không tự sửa công thức đã duyệt theo hệ số mới. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="E11"><summary><b>E11</b> Không có quyền, nguyên liệu hoặc đơn vị không hợp lệ</summary><section><p>Từ chối thao tác. Quyền khai báo không bao gồm quyền duyệt; nguyên liệu ngừng sử dụng không được dùng để xác nhận nhập mới hoặc tiếp nhận đơn cần nguyên liệu đó dù quy đổi còn tồn tại. Kết thúc thao tác quy đổi.</p>
+</section></details><details id="E12"><summary><b>E12</b> Nội dung chờ duyệt đã thay đổi</summary><section><p>Yêu cầu tải lại, không phê duyệt một bản đã bị rút hoặc đã có quyết định khác. Kết thúc lượt duyệt.</p>
+</section></details><details id="E13"><summary><b>E13</b> Lỗi lưu hoặc nhật ký</summary><section><p>Nếu không lưu đầy đủ phiên bản và quyết định, không thông báo đã duyệt. Nếu chỉ nhật ký bổ sung bị lỗi sau khi nghiệp vụ đã lưu, áp dụng cơ chế dự phòng; không duyệt thêm một lần nữa. Kết thúc thao tác quy đổi.</p>
+</section></details></div></article></div><details id="ac"><summary>Tiêu chí nghiệm thu · 32</summary><section><table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>UC</th>
+<th>Điều kiện</th>
+<th>Kết quả mong đợi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-F16-01</td>
+<td>F16</td>
+<td>Có phiên và quyền tương ứng. Tạo đơn vị không cần có nguyên liệu hoặc số dư kho. Khai báo quy đổi cần có nguyên liệu, đơn vị nguồn, đơn vị đích và đơn vị cơ sở. Áp dụng quy đổi cần hệ số chuẩn hoặc bản riêng đã duyệt và hiệu lực.</td>
+<td>Thành công: Đơn vị được lưu với mã, tên, ký hiệu, loại và độ chính xác hiển thị; có thể được chọn trong phạm vi phù hợp. Không tự tạo hệ số quy đổi, đổi đơn vị cơ sở của nguyên liệu hoặc chuyển số dư tồn. Đơn vị đã được tham chiếu và dữ liệu lịch sử được bảo vệ. Hủy hoặc bị từ chối trước khi lưu không thay đổi danh mục. Lưu nháp hoặc gửi duyệt: Quy đổi chưa được dùng để xác nhận nhập, xuất hoặc áp dụng công thức. Duyệt thành công: Lưu đúng nội dung, người duyệt, thời điểm và lịch áp dụng; chỉ sử dụng từ thời điểm có hiệu lực. Quy đổi lượng thành công: Trả số lượng theo đơn vị cơ sở cùng hệ số và nguồn quy đổi; bản thân phép tính không thay đổi tồn. Thay hệ số không sửa giao dịch, lô hoặc định lượng công thức đã duyệt. Bị từ chối không làm mất quy đổi cũ còn hiệu lực.</td>
+</tr>
+<tr>
+<td>AC-F16-02</td>
+<td>F16</td>
+<td>A1 — Xem đơn vị:</td>
+<td>Người dùng tìm theo mã, tên, ký hiệu hoặc loại; mở chi tiết và các quy đổi được phép xem mà không sửa dữ liệu. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-03</td>
+<td>F16</td>
+<td>A2 — Cập nhật tên hoặc mô tả hiển thị:</td>
+<td>Manager sửa thông tin không làm thay đổi ý nghĩa đo lường của đơn vị; hệ thống kiểm tra và lưu lịch sử. Không đổi một đơn vị kg thành g bằng cách sửa tên hoặc ký hiệu. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-04</td>
+<td>F16</td>
+<td>A3 — Điều chỉnh độ chính xác hiển thị:</td>
+<td>Manager chọn mức mới. Hệ thống kiểm tra và lưu cấu hình trình bày; không làm tròn lại dữ liệu đã lưu. Lượng nhỏ khác 0 và phần chênh làm tròn vẫn phải được thể hiện riêng. Cấu hình hiển thị không được thay quy tắc làm tròn lên nhu cầu, làm tròn xuống lượng nhập hoặc tiền 3 chữ số thập phân. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-05</td>
+<td>F16</td>
+<td>A4 — Sửa thuộc tính trước khi được tham chiếu:</td>
+<td>Nếu đơn vị chưa được dùng ở nguyên liệu, quy đổi, công thức, ngưỡng hoặc chứng từ, Manager có thể sửa mã hay loại sau khi hệ thống kiểm tra. Nếu đã được sử dụng, xử lý theo F16.E3. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-06</td>
+<td>F16</td>
+<td>A5 — Ngừng dùng hoặc xóa đơn vị chưa được sử dụng:</td>
+<td>Các đơn vị cơ sở g/ml/cái và quy đổi chuẩn được bảo vệ, không ngừng dùng hoặc xóa. Với đơn vị mua/hiển thị khác, hệ thống kiểm tra không còn tham chiếu trước khi cho ngừng chọn. Chỉ xóa đơn vị chưa được sử dụng và không có lịch sử cần giữ; đơn vị đã tham chiếu được bảo toàn để các nghiệp vụ và dữ liệu cũ tiếp tục đọc được. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-07</td>
+<td>F16</td>
+<td>A6 — Hủy trước khi lưu:</td>
+<td>Giữ nguyên danh mục, bỏ nội dung chưa lưu. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-08</td>
+<td>F16</td>
+<td>A7 — Đơn vị đóng gói:</td>
+<td>Khi Manager tạo đơn vị “thùng” ở bước 4, hệ thống giữ đơn vị cơ sở của nguyên liệu, chẳng hạn cái đối với nước lon. Tiếp tục bước 5. Sau bước 6, muốn sử dụng quy cách 24 lon/thùng phải có quy đổi hiệu lực theo F16.</td>
+</tr>
+<tr>
+<td>AC-F16-09</td>
+<td>F16</td>
+<td>A8 — Dùng quy đổi chuẩn:</td>
+<td>Khi dùng kg–g hoặc lít–ml, hệ thống lấy hệ số chuẩn và hiển thị chiều quy đổi. Không yêu cầu khai báo tỷ lệ tùy ý cho từng nguyên liệu; người dùng không được thay hệ số chuẩn. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-10</td>
+<td>F16</td>
+<td>A9 — Từ chối quy đổi:</td>
+<td>Manager ghi lý do và chọn <strong>Từ chối</strong>. Hệ thống lưu quyết định; người lập có thể sửa để gửi lại, vẫn giữ nội dung và lý do của lần xét duyệt trước. Kết thúc lần xét duyệt.</td>
+</tr>
+<tr>
+<td>AC-F16-11</td>
+<td>F16</td>
+<td>A10 — Rút bản Chờ duyệt:</td>
+<td>Người có quyền rút bản nếu chưa có quyết định. Hệ thống chuyển về Nháp để sửa; nếu Manager đã xử lý, phải tải lại kết quả trước khi thao tác. Nếu rút thành công, quay lại bước 9. Nếu đã có quyết định, kết thúc lượt rút.</td>
+</tr>
+<tr>
+<td>AC-F16-12</td>
+<td>F16</td>
+<td>A11 — Thay hệ số đã duyệt:</td>
+<td>Người có quyền tạo bản mới, ghi lý do và thực hiện lại luồng gửi duyệt. Manager xem ảnh hưởng và xác nhận lịch thay thế; bản cũ được giữ cho lịch sử. Không cho sửa tại chỗ một bản đã duyệt, kể cả bản chưa đến giờ áp dụng. Khi được duyệt, tiếp tục bước 8.</td>
+</tr>
+<tr>
+<td>AC-F16-13</td>
+<td>F16</td>
+<td>A12 — Xem kết quả lượng và giá:</td>
+<td>2 bao × 5 kg/bao quy về 10.000 g. Nếu kiểm nhận có 1.000 g không đạt thì phần đạt là 9.000 g; không tự giảm 10%. Với 1.000.000 đồng nhà hàng phải chịu và cùng đơn giá, giá trị vào kho 900.000 đồng, hao hụt đầu vào 100.000 đồng; đơn giá thực nhận và đơn giá sử dụng được đều 100 đồng/g (hiển thị 100,000 theo quy tắc ba chữ số thập phân). Kết quả quy đổi tự nó không xác nhận đã cân, nhập hoặc tiêu hủy. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-14</td>
+<td>F16</td>
+<td>A13 — Quy đổi khác loại đại lượng:</td>
+<td>Người lập cung cấp hệ số và căn cứ riêng cho nguyên liệu, chẳng hạn khối lượng tương ứng của một đơn vị thể tích trong điều kiện xác định. Manager kiểm tra trước khi duyệt; thiếu căn cứ thì không được áp dụng bằng một giả định chung. Đủ căn cứ thì tiếp tục bước 10, nếu thiếu thì quay lại bước 2.</td>
+</tr>
+<tr>
+<td>AC-F16-15</td>
+<td>F16</td>
+<td>A14 — Có nhiều quy cách đóng gói:</td>
+<td>Người lập khai báo rõ từng quy cách, ví dụ bao 5 kg và bao 10 kg. Người nhập hàng phải chọn đúng quy cách; hệ thống không tự áp hệ số chỉ từ tên “bao”. Tiếp tục bước 10 cho từng quy cách.</td>
+</tr>
+<tr>
+<td>AC-F16-16</td>
+<td>F16</td>
+<td>A15 — Xem lịch sử hoặc hủy nháp:</td>
+<td>Người có quyền xem phiên bản, người duyệt và lịch áp dụng; hoặc hủy nội dung chưa gửi. Việc xem không thay quy đổi đang có hiệu lực. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-17</td>
+<td>F16</td>
+<td>A16 — Manager tự lập quy đổi:</td>
+<td>Manager tạo bản nháp, gửi duyệt và thực hiện bước duyệt riêng. Hệ thống lưu nội dung phiên bản, lý do, tài khoản và mã nhân viên lập/duyệt; không coi hai tài khoản cùng người là hai nhân viên khác nhau. Tiếp tục bước 15 sau khi duyệt.</td>
+</tr>
+<tr>
+<td>AC-F16-18</td>
+<td>F16</td>
+<td>A17 — Tính nhu cầu và số phần:</td>
+<td>Khi tính số phần, hệ thống quy đổi và làm tròn theo mục 4. Ví dụ, 1.000 g cho 3 phần thành 334 g/phần; ba phần cần 1.002 g. Với 1.000 g còn nhận cho đơn mới, chỉ nhận tối đa 2 phần. Không làm tròn hệ số trước rồi dùng kết quả khác ở màn hình giữ hoặc xuất. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-19</td>
+<td>F16</td>
+<td>A18 — Đối chiếu quy đổi với lượng đã giữ:</td>
+<td>Khi xem lại một lượt giữ sau khi hệ số mới có hiệu lực, hệ thống hiển thị hệ số gốc và lượng đã giữ theo g/ml/cái, giữ nguyên chứng từ và định lượng đã duyệt. Kết thúc tra cứu. Nếu công thức thay đổi, kiểm lại khi tiếp nhận theo M02 đích F14.A3.</td>
+</tr>
+<tr>
+<td>AC-F16-20</td>
+<td>F16</td>
+<td>E1 — Dữ liệu không hợp lệ:</td>
+<td>Từ chối mã trùng, thiếu trường bắt buộc, loại không được hỗ trợ hoặc độ chính xác ngoài phạm vi. Quay lại bước 3.</td>
+</tr>
+<tr>
+<td>AC-F16-21</td>
+<td>F16</td>
+<td>E2 — Cố thay hệ số chuẩn bằng sửa đơn vị:</td>
+<td>Từ chối thay đổi làm sai ý nghĩa đơn vị, chẳng hạn coi kg và g là cùng độ lớn. Việc quy đổi tuân theo F16. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-22</td>
+<td>F16</td>
+<td>E3 — Đơn vị đã được tham chiếu:</td>
+<td>Không xóa, đổi mã hoặc loại đại lượng theo cách làm sai dữ liệu đang dùng. Hệ thống hiển thị các liên kết cần giữ; nếu cần một ý nghĩa khác, tạo đơn vị mới. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-23</td>
+<td>F16</td>
+<td>E4 — Không có quyền hoặc dữ liệu đã thay đổi:</td>
+<td>Từ chối thao tác vượt quyền; yêu cầu tải lại khi thông tin không còn là bản hiện tại. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-24</td>
+<td>F16</td>
+<td>E5 — Lỗi lưu hoặc nhật ký:</td>
+<td>Áp dụng quy tắc chung; không tự tạo lại đơn vị khi chưa xác định kết quả của lần gửi trước. Kết thúc thao tác với đơn vị.</td>
+</tr>
+<tr>
+<td>AC-F16-25</td>
+<td>F16</td>
+<td>E6 — Hệ số không hợp lệ:</td>
+<td>Từ chối giá trị bằng 0, âm, không phải số hợp lệ hoặc độ chính xác không được hỗ trợ; yêu cầu sửa trước khi gửi duyệt. Quay lại bước 2.</td>
+</tr>
+<tr>
+<td>AC-F16-26</td>
+<td>F16</td>
+<td>E7 — Thiếu quy đổi hoặc chưa được duyệt:</td>
+<td>Nghiệp vụ cần chuyển đổi không được xác nhận. Thông báo đơn vị và nguyên liệu đang thiếu quy đổi; không tự lấy hệ số 1 hoặc bản nháp để tính. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-27</td>
+<td>F16</td>
+<td>E8 — Quy đổi trùng, mâu thuẫn, đã có bản Chờ duyệt khác hoặc lịch chồng nhau:</td>
+<td>Từ chối gửi duyệt hoặc áp dụng và hiển thị cấu hình xung đột; nếu cùng cặp nguyên liệu–đơn vị nguồn–đơn vị đích–quy cách đã có bản Chờ duyệt khác thì yêu cầu chờ Manager quyết định hoặc rút bản đang chờ theo F16.A10 trước khi gửi bản mới. Nếu đi qua đơn vị trung gian, kết quả phải thống nhất; không chọn tùy ý giữa các đường cho kết quả khác nhau. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-28</td>
+<td>F16</td>
+<td>E9 — Đặt hiệu lực về quá khứ hoặc sửa bản đã duyệt:</td>
+<td>Từ chối; yêu cầu tạo bản mới và lịch hợp lệ. Dữ liệu đã ghi nhận không bị tính lại. Quay lại bước 1.</td>
+</tr>
+<tr>
+<td>AC-F16-29</td>
+<td>F16</td>
+<td>E10 — Phiếu nháp dùng hệ số cũ:</td>
+<td>Tại lúc xác nhận nghiệp vụ, hệ thống thông báo hệ số đã thay đổi và yêu cầu xem lại lượng, giá trước khi xác nhận. Không tự sửa công thức đã duyệt theo hệ số mới. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-30</td>
+<td>F16</td>
+<td>E11 — Không có quyền, nguyên liệu hoặc đơn vị không hợp lệ:</td>
+<td>Từ chối thao tác. Quyền khai báo không bao gồm quyền duyệt; nguyên liệu ngừng sử dụng không được dùng để xác nhận nhập mới hoặc tiếp nhận đơn cần nguyên liệu đó dù quy đổi còn tồn tại. Kết thúc thao tác quy đổi.</td>
+</tr>
+<tr>
+<td>AC-F16-31</td>
+<td>F16</td>
+<td>E12 — Nội dung chờ duyệt đã thay đổi:</td>
+<td>Yêu cầu tải lại, không phê duyệt một bản đã bị rút hoặc đã có quyết định khác. Kết thúc lượt duyệt.</td>
+</tr>
+<tr>
+<td>AC-F16-32</td>
+<td>F16</td>
+<td>E13 — Lỗi lưu hoặc nhật ký:</td>
+<td>Nếu không lưu đầy đủ phiên bản và quyết định, không thông báo đã duyệt. Nếu chỉ nhật ký bổ sung bị lỗi sau khi nghiệp vụ đã lưu, áp dụng cơ chế dự phòng; không duyệt thêm một lần nữa. Kết thúc thao tác quy đổi.</td>
+</tr>
+</tbody></table>
+</section></details><details id="rules"><summary>Quy tắc chung · M03</summary><section><h3>1. Phạm vi và phân quyền</h3>
+<p>Áp dụng trong một nhà hàng và một kho bếp. M01 quy định quyền theo bảy vai trò cố định và mỗi tài khoản có một vai trò. M03 quản lý danh mục, hồ sơ lô, tồn, hạn chế và thứ tự FEFO. Giao dịch nhập, xuất và kiểm kê được ghi trong nghiệp vụ nguồn. Phiên thiết bị bếp báo sự cố theo M01 mục 8. Truy cập hỗ trợ của Admin chỉ đọc trong quyền tài khoản đích và tuân thủ nhật ký bắt buộc.</p>
+<table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Quyền trong M03</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Warehouse Staff — Nhân viên kho</td>
+<td>Tạo và cập nhật nguyên liệu theo quyền, quản lý nhóm, gửi duyệt quy đổi, khai báo lô khi nhập, khóa/cách ly và gửi kết quả kiểm tra, xem tồn và ngưỡng.</td>
+</tr>
+<tr>
+<td>Restaurant Manager — Quản lý nhà hàng</td>
+<td>Quản lý danh mục, quyết định trạng thái sử dụng và các trường được bảo vệ, quản lý đơn vị, duyệt quy đổi, đặt ngưỡng, giám sát lô và xác nhận mở khóa hoặc đính chính hạn.</td>
+</tr>
+<tr>
+<td>Head Chef — Bếp trưởng</td>
+<td>Xem nguyên liệu, nhóm, lượng khả dụng và thứ tự FEFO phục vụ chế biến. Báo hết, chênh lệch hoặc nghi ngờ chất lượng theo quyền. Head Chef sử dụng đơn vị và quy đổi đã duyệt khi lập công thức. Không mặc nhiên được sửa danh mục; không xem giá mua, chi phí hoặc lãi bằng tài khoản Head Chef.</td>
+</tr>
+<tr>
+<td>Purchasing Staff — Nhân viên mua hàng</td>
+<td>Xem nguyên liệu, nhóm, đơn vị, quy đổi được áp dụng, tồn kho, thông tin lô phục vụ mua hàng và danh sách cần bổ sung để chuẩn bị nhập hàng.</td>
+</tr>
+<tr>
+<td>Administrator — Quản trị viên</td>
+<td>Quản lý tài khoản tại <a class="ref" href="F03.html">F03</a>, tra cứu bộ quyền cố định tại <a class="ref" href="F05.html">F05</a>; không tùy chỉnh quyền hoặc thay Manager phê duyệt nghiệp vụ. Truy cập hỗ trợ chỉ đọc theo quyền tài khoản đích, ghi nhật ký cả Admin và tài khoản đích; không được tạo, sửa, xác nhận hoặc phê duyệt nghiệp vụ.</td>
+</tr>
+</tbody></table>
+<p>Manager có thể lập và tự duyệt khi đủ cả hai quyền. Duyệt là thao tác riêng có lý do, tài khoản, mã nhân viên, phiên bản nội dung và thời điểm. Quyền xem lượng và quyền xem tiền được kiểm tra riêng.</p>
+<h3>2. Danh mục và trạng thái nguyên liệu</h3>
+<ul>
+<li>Mỗi nguyên liệu có mã duy nhất, tên, nhóm, đơn vị cơ sở, thông tin bảo quản và yêu cầu theo dõi hạn sử dụng. Không có trường tỷ lệ hao hụt mặc định. Mã không được dùng lại cho nguyên liệu khác, kể cả khi nguyên liệu cũ đã ngừng sử dụng.</li>
+<li>Đơn vị cơ sở là đơn vị thống nhất để theo dõi số lượng của nguyên liệu, chẳng hạn g đối với khoai, ml đối với dầu và cái đối với trứng. Đơn vị nhập hàng và đơn vị trong công thức có thể khác nhưng phải có quy đổi hợp lệ.</li>
+<li>Nguyên liệu mới được lưu ở trạng thái <strong>Đang sử dụng</strong>, với tồn bằng 0. Khi triển khai, tồn chỉ bắt đầu từ các lần nhập hàng mới đã xác nhận; các điều chỉnh về sau phải có nguồn hợp lệ, không dùng để nhập tồn cũ.</li>
+<li>Warehouse Staff được sửa tên, nhóm và mô tả bảo quản theo quyền. Các thay đổi ảnh hưởng đến cách sử dụng gồm yêu cầu theo dõi hạn, đơn vị cơ sở và trạng thái do Manager quyết định.</li>
+<li>Không sửa mã hoặc đơn vị cơ sở nếu nguyên liệu đã được tham chiếu bởi công thức, quy đổi, ngưỡng tồn, chứng từ hoặc lô hàng. Nếu cần quản lý theo một đơn vị cơ sở khác, Manager tạo nguyên liệu mới và xử lý các liên kết theo đúng nghiệp vụ; không tự chuyển số dư giữa hai mã bằng cách sửa danh mục.</li>
+<li>Đổi tên hoặc nhóm không làm mất liên kết với công thức và giao dịch. Lịch sử vẫn giữ mã nguyên liệu, đơn vị, số lượng và thông tin đã ghi nhận khi phát sinh.</li>
+<li>Ngừng sử dụng không xóa nguyên liệu, công thức, lô hoặc giao dịch đã có.</li>
+</ul>
+<p><strong>Ngừng sử dụng nguyên liệu</strong></p>
+<ul>
+<li>Trước khi ngừng sử dụng, hiển thị tồn, lượng giữ, đơn bị ảnh hưởng, công thức, phiếu nhập chưa xác nhận và liên kết nhà cung cấp theo quyền. Manager nhập lý do, xác nhận; trạng thái nguyên liệu và các lượt giữ bị ảnh hưởng được cập nhật cùng lần xử lý, không để đơn tiếp tục coi nguồn đã giữ là hợp lệ. Tại điểm ghi, kiểm lại phạm vi ảnh hưởng theo dữ liệu hiện hành, kể cả liên kết nhà cung cấp vừa ghi theo <a class="ref" href="F15.html#A6">F15.A6</a>.</li>
+<li>Từ khi ngừng sử dụng, chặn thêm vào phiếu nhập mới, xác nhận nhập từ phiếu đã lập và giữ mới. Khi bếp tiếp nhận, nếu công thức hiệu lực của bất kỳ món nào còn cần nguyên liệu đó thì chặn toàn đơn, kể cả đơn đã thanh toán.</li>
+<li>Báo các công thức và món bị ảnh hưởng. Hệ thống chặn bán khi thiếu nguyên liệu bắt buộc, giữ nguyên lựa chọn bật/tắt của Manager, công thức và đơn đã xác nhận.</li>
+<li>Với đơn bếp đã tiếp nhận, giữ nguyên lượng xuất và chi phí. Tiêu hủy và điều chỉnh tồn cần chứng từ và quyền tương ứng.</li>
+<li>Khôi phục trạng thái do Manager thực hiện và ghi lý do. Khôi phục nguyên liệu không tự mở khóa lô, gia hạn sử dụng hoặc khôi phục món đã ngừng kinh doanh; từng điều kiện phải được kiểm tra riêng.</li>
+<li>Thay đổi yêu cầu theo dõi hạn không được xóa hạn đã lưu hoặc làm lô hết hạn trở lại khả dụng. Khi bật yêu cầu này, lô còn tồn nhưng thiếu hạn phải được xử lý thông tin tại <a class="ref" href="F21.html">F21</a> trước khi sử dụng; hệ thống không tự gán hạn.</li>
+</ul>
+<h3>3. Kiểm nhận và hồ sơ lô</h3>
+<ul>
+<li>Một lô thuộc một nguyên liệu và một dòng phiếu nhập. Mã nội bộ duy nhất, tách riêng mã lô của nhà cung cấp. Tách lô theo nguồn, hạn hoặc giá cần theo dõi. Các đợt nhận khác nhau giữ nguồn riêng.</li>
+<li>Chỉ ghi lô chính thức, giao dịch nhập và số dư cùng lần xác nhận phiếu. Phiếu nháp và hàng dự kiến chưa thuộc tồn. Hàng thiếu chưa nhận không có mã lô vật lý.</li>
+<li>Lượng đạt trước làm tròn bằng thực nhận trừ phần không đạt trong lượng đã nhận. Quy về g/ml/cái rồi làm tròn xuống từng lô. Lưu số đo và phần lẻ. Hàng không đạt chưa vào tồn giữ hồ sơ và khoản tiền thực tế phải chịu theo chứng từ nhập. Không áp tỷ lệ hao hụt mặc định.</li>
+<li>Kiểm kê so số đếm với tồn ghi nhận theo lô cùng mốc, kể cả phần giữ chưa xuất. Chỉ ghi điều chỉnh sau khi có căn cứ và Manager duyệt theo nghiệp vụ nguồn. Phần đã ghi giảm chỉ được tính một lần.</li>
+</ul>
+<h3>4. Đơn vị, quy đổi và làm tròn</h3>
+<ul>
+<li>Đơn vị cơ sở dùng <strong>g</strong> cho khối lượng, <strong>ml</strong> cho thể tích và <strong>cái</strong> cho nguyên liệu đếm được. Có thể nhập/hiển thị kg, lít, bao, gói, thùng hoặc tên đơn vị đếm tương đương; phải quy về đơn vị cơ sở trước khi tính và làm tròn. Không lấy 0,2002 kg làm tròn thành 1 kg.</li>
+<li>Quy đổi chuẩn 1 kg = 1.000 g, 1 lít = 1.000 ml không được sửa. Mỗi quy đổi riêng ghi rõ nguyên liệu, quy cách, chiều quy đổi và hệ số dương; không tự coi 1 lít = 1 kg. Quy đổi khác đại lượng phải có căn cứ riêng và Manager duyệt.</li>
+<li>Quy đổi riêng đi qua Nháp → Chờ duyệt → Đã duyệt hoặc Từ chối. Chỉ bản đã duyệt và đến thời điểm áp dụng mới được dùng. Mỗi nguyên liệu/quy cách có một kết quả về đơn vị cơ sở tại một thời điểm; bao 5 kg và bao 10 kg là hai quy cách khác nhau.</li>
+<li>Sửa quy đổi đã duyệt phải tạo phiên bản mới, duyệt lại và không đặt hiệu lực lùi. Giữ hệ số của chứng từ và công thức cũ; phiếu nháp phải xem lại khi hệ số thay đổi. Không tự sửa định lượng công thức đã duyệt hoặc lượt giữ nguyên liệu cũ.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Quy tắc</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Định lượng mỗi phần</td>
+<td>Quy về g/ml/cái, cộng các dòng cùng nguyên liệu trong một công thức, chia cho số phần chuẩn rồi làm tròn lên một lần.</td>
+</tr>
+<tr>
+<td>Nhu cầu toàn đơn</td>
+<td>Nhân định lượng mỗi phần đã làm tròn với số phần từng món, cộng theo nguyên liệu trên tất cả dòng món trước khi so với tồn.</td>
+</tr>
+<tr>
+<td>Lượng nhập sử dụng được</td>
+<td>Quy đổi và kiểm nhận từng lô, làm tròn xuống số nguyên g/ml/cái.</td>
+</tr>
+<tr>
+<td>Số phần tối đa</td>
+<td>Làm tròn xuống, lấy mức nhỏ nhất trong các nguyên liệu bắt buộc.</td>
+</tr>
+<tr>
+<td>Giá trị hàng dòng, đơn giá thực nhận, đơn giá sử dụng được, chi phí bình quân mỗi phần</td>
+<td>Giữ 3 chữ số thập phân; chữ số thứ tư từ 5 thì tăng chữ số thứ ba.</td>
+</tr>
+<tr>
+<td>Ngưỡng tồn tối thiểu</td>
+<td>Nhập số nguyên không âm theo g/ml/cái; nếu nhập kg/lít thì kết quả quy đổi phải là số nguyên, nếu không yêu cầu sửa.</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Làm tròn tiền theo số thập phân; với chứng từ điều chỉnh âm, làm tròn độ lớn rồi giữ dấu. Không lấy đơn giá đã làm tròn nhân ngược để thay giá trị nguồn. Lưu giá trị còn lại của lô để phân bổ đúng khi xuất hết; không để giá trị âm hoặc còn tiền trên lô đã xử lý hết chỉ vì sai số đơn giá.</li>
+<li>Tổng giá trị phân bổ phải bằng giá trị nguồn. Phần chênh tối thiểu 0,001 được phân bổ theo thứ tự dòng/lô ổn định trong giới hạn hợp lệ, có lưu dấu vết; không tự giảm giá trị hàng đạt yêu cầu vì lượng đã làm tròn xuống.</li>
+<li>Số đo kiểm tra phải giữ nguyên số gốc và đơn vị. Độ chính xác hiển thị không được thay quy tắc tính lượng; không hiển thị một số dương thành đã hết. Độ phân giải nhập đã chốt: g/ml tối đa 3 số lẻ, kg/lít tối đa 6 số lẻ; đếm trực tiếp theo cái dùng số nguyên. Vượt độ phân giải thì yêu cầu nhập lại. Giữ số gốc và phần lẻ, cộng cùng lô trước khi làm tròn; không tự bỏ qua chênh lệch nhỏ. Đây là độ phân giải nhập liệu, không khẳng định độ chính xác thiết bị.</li>
+</ul>
+<p><strong>Ví dụ:</strong> 1.000 g cho 3 phần → 334 g/phần → 3 phần cần 1.002 g. Có 1.000 g còn tự do thì chỉ nhận tối đa 2 phần. Kiểm nhận 4.000,8 g đạt yêu cầu → tăng tồn 4.000 g, lưu riêng 0,8 g do làm tròn; giá trị phần đạt yêu cầu vẫn giữ nguyên.</p>
+<h3>5. Số dư, giữ và mức tồn tối thiểu</h3>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tồn ghi nhận</td>
+<td>Số dư các lô từ giao dịch đã có hiệu lực, gồm lượng đã giữ, bị khóa hoặc hết hạn chưa ghi giảm. Không phải số vừa cân thực tế.</td>
+</tr>
+<tr>
+<td>Tồn đủ điều kiện sử dụng</td>
+<td>Phần tồn của nguyên liệu đang sử dụng, lô hợp lệ về hạn/chất lượng/thông tin và không bị chặn sử dụng hoặc khóa giao dịch kiểm kê.</td>
+</tr>
+<tr>
+<td>Đã giữ hợp lệ</td>
+<td>Lượng trên các lô đủ điều kiện dành cho đơn đã chốt tại M08 <a class="ref" href="F44.html">F44</a> mà bếp chưa tiếp nhận.</td>
+</tr>
+<tr>
+<td>Còn nhận cho đơn mới</td>
+<td>Tổng lượng đủ điều kiện trừ tổng giữ hợp lệ trên chính các lô đó, theo từng nguyên liệu tại cùng thời điểm. <a class="ref" href="F17.html">F17</a>, <a class="ref" href="F18.html">F18</a>, <a class="ref" href="F20.html">F20</a> và <a class="ref" href="F22.html">F22</a> dùng chung kết quả này.</td>
+</tr>
+<tr>
+<td>Giữ cần xử lý</td>
+<td>Cam kết cho đơn không còn đủ nguồn do khóa, hết hạn, giảm lượng hoặc thay đổi điều kiện; hiển thị riêng, không tính là nguồn đã được bảo đảm.</td>
+</tr>
+</tbody></table>
+<p><strong>Tồn ghi nhận cuối kỳ của lô = tồn đầu kỳ + nhập đạt − xuất sử dụng − các khoản ghi giảm khác ± điều chỉnh đã duyệt.</strong> Chỉ tính giao dịch có hiệu lực trong kỳ, mỗi lượng đúng một lần. Chi tiết lô phải khớp tổng theo nguyên liệu. Khi chưa đối soát được, báo <strong>Chưa đủ dữ liệu</strong>.</p>
+<ul>
+<li>Xem món hoặc lập đơn nháp chưa giữ hàng. Chỉ khi M08 <a class="ref" href="F44.html">F44</a> xác nhận thu tiền hoặc Không phải thu thành công, kiểm tra toàn bộ nhu cầu và giữ đồng bộ theo FEFO, ưu tiên hạn sớm nhất, sau đó lần nhận sớm hơn và mã lô ổn định. Giữ chưa trừ tồn hoặc ghi chi phí. Thanh toán tiền mặt chuyển đơn sang màn hình bếp, giữ nguyên số dư.</li>
+<li>Khi bếp <strong>Tiếp nhận</strong> toàn đơn, kể cả đồ uống, kiểm lại theo M02 đích <a class="ref" href="F14.html#A3">F14.A3</a>. Nếu đủ, điều chỉnh giữ, giải phóng phần dư và chuyển giữ thành xuất theo FEFO trong cùng lần xử lý. Lưu lô, lượng, giá trị và công thức thực dùng. Nếu thiếu, chặn tiếp nhận, giữ hồ sơ cam kết, báo sự cố về POS và không xuất một phần.</li>
+<li><strong>Hoàn thành</strong> không xuất lại. Hủy trước tiếp nhận giải phóng phần giữ tương ứng. Sau tiếp nhận, hủy hoặc hoàn tiền không tự tăng tồn.</li>
+<li>Giữ phải xét các món dùng chung nguyên liệu và các đơn khác. Yêu cầu đồng thời không được cùng dùng một lượng tự do; thiếu một nguyên liệu thì chưa xác nhận âm thầm một phần yêu cầu. Gửi lại cùng mã thao tác không giữ hoặc xuất thêm.</li>
+<li>Khi tính cho chính đơn đã giữ, được xét phần giữ của đơn đó còn hợp lệ cộng lượng tự do; không lấy phần giữ của đơn khác. Khi công thức hiệu lực thay đổi, kiểm tra và điều chỉnh giữ trước khi xuất, không tự dùng công thức cũ cho đủ hàng.</li>
+<li>Lô hết hạn, bị khóa hoặc nguyên liệu ngừng dùng làm mất điều kiện sử dụng ngay, kể cả đã giữ. Tồn không đổi chỉ vì bị khóa. Phần giữ bị ảnh hưởng chuyển sang cần xử lý; kiểm tra phương án FEFO khác nếu nguyên liệu vẫn đang sử dụng, chỉ ghi đã được bù khi phân bổ lại thành công và có lịch sử. Chưa bù đủ thì báo các đơn liên quan, không tự hủy/hoàn tiền.</li>
+<li>Khóa kiểm kê chặn giữ mới và xuất trong phạm vi. Lượt giữ cũ vẫn được bảo toàn để đối chiếu, hiển thị đang bị chặn; lượng đó vẫn được đếm vì chưa sử dụng. Không gộp phần giữ đang bị chặn vào lượng giữ hợp lệ rồi trừ khỏi tồn đủ điều kiện bằng 0 để tạo số âm.</li>
+<li>Một lô có nhiều lý do bị chặn chỉ bị loại khỏi tồn đủ điều kiện một lần. Nếu tổng giữ hợp lệ vượt tồn đủ điều kiện thì báo cần đối soát, không che lỗi bằng cách ép kết quả âm thành 0.</li>
+<li>Khi có đủ dữ liệu và nguyên liệu đang sử dụng, <a class="ref" href="F17.html">F17</a> cảnh báo nếu lượng còn nhận cho đơn mới ≤ ngưỡng đã đặt. Ngưỡng chưa thiết lập khác 0. Tính lại khi số dư, giữ, điều kiện sử dụng hoặc cấu hình đổi. Cảnh báo chỉ hỗ trợ quyết định nhập hàng, không tự đặt mua, xác nhận hết hàng thực tế hoặc tắt món.</li>
+<li>Tồn và lượt giữ phải được đọc tại cùng thời điểm. Phiếu nháp, hàng dự kiến nhập ngày mai và phần không đạt chưa từng nhập không thuộc tồn. Đóng trình duyệt, hết hạn phiên hoặc qua ngày không tự xóa tồn, hủy đơn hay giải phóng giữ.</li>
+</ul>
+<p>Khi có hoàn nguyên liệu thực tế đã xác nhận theo chứng từ nguồn, cộng lượng hoàn hợp lệ của đúng lô. Tra cứu nguồn theo <a class="ref" href="F20.html">F20</a>. Kết quả kiểm đếm chưa được duyệt giữ riêng với số dư ghi nhận.</p>
+<h3>6. Hạn, hạn chế và thứ tự FEFO</h3>
+<ul>
+<li><p>Dùng múi giờ Asia/Bangkok. Hạn chỉ ghi ngày được hiểu là hết hiệu lực từ đầu ngày kế tiếp. Nếu có thời điểm cụ thể hoặc điều kiện bảo quản yêu cầu hạn sớm hơn, dùng thời điểm phù hợp đó.</p>
+</li>
+<li><p>Ví dụ hạn ghi ngày 01/11/2026 thì mốc hết hiệu lực là 00:00 ngày 02/11/2026 theo múi giờ nhà hàng, trừ trường hợp có hạn cụ thể sớm hơn. Tại đúng mốc hết hiệu lực, lô không còn được chọn để chế biến.</p>
+</li>
+<li><p>Không đưa hàng đã hết hạn hoặc thiếu hạn bắt buộc vào tồn sử dụng được. Ngày nhận cũ không được dùng để bỏ qua hạn hiện tại. Hàng thực nhận đã xác minh không đạt do hết hạn vẫn được ghi hồ sơ kiểm nhận và chi phí theo hồ sơ xác nhận nhập; hồ sơ này không tạo lượng khả dụng. Thiếu thông tin để kết luận chất lượng thì tiếp tục kiểm tra, không tự coi là đạt hoặc đã tiêu hủy.</p>
+</li>
+<li><p>Ngưỡng sắp hết hạn lấy từ cấu hình cảnh báo sắp hết hạn hiện hành. Lô còn số lượng, chưa hết hạn và thời gian còn lại không vượt ngưỡng được đánh dấu sắp hết hạn. Chưa cấu hình ngưỡng thì hiển thị thời gian còn lại và tình trạng chưa cấu hình; không tự kết luận lô đã hết hạn.</p>
+</li>
+<li><p>Lô được phép không theo dõi hạn và không có hạn đã khai báo được xếp sau các lô có hạn hợp lệ. Nếu đã có thông tin hạn, vẫn kiểm tra hạn đó dù danh mục nguyên liệu không bắt buộc theo dõi.</p>
+</li>
+<li><p>Thứ tự FEFO cho từng nguyên liệu: <strong>hạn gần nhất → thời điểm nhận hàng sớm hơn → mã lô nội bộ theo thứ tự ổn định</strong>. Nhóm lô không có hạn hợp lệ để so sánh chỉ được đưa vào nếu được phép không theo dõi hạn; trong nhóm này, xét thời điểm nhận rồi mã lô.</p>
+</li>
+<li><p>Trước khi xếp thứ tự phải loại lô nháp, hết số lượng, hết hạn, thiếu hạn bắt buộc, bị khóa, cách ly hoặc không đủ điều kiện sử dụng. Nguyên liệu ngừng sử dụng không có lô khả dụng cho chế biến.</p>
+</li>
+<li><p><a class="ref" href="F22.html">F22</a> lấy số dư và các lượt giữ cùng thời điểm theo <a class="ref" href="F18.html">F18</a>. Đơn mới chỉ dùng lượng còn tự do sau giữ. Với đơn đã giữ, chỉ xét phần giữ của chính đơn còn hợp lệ cộng lượng tự do; không dùng phần giữ của đơn khác. <a class="ref" href="F22.html">F22</a> chỉ trả thứ tự và lượng, không tự tạo giữ hoặc trừ kho.</p>
+</li>
+<li><p>Khi POS chốt tại <a class="ref" href="F44.html">F44</a> (kể cả Không phải thu), kiểm tổng nhu cầu và giữ đồng bộ theo lô FEFO. Đơn nháp chưa giữ. Thanh toán chuyển đơn sang bếp. Bếp <strong>Tiếp nhận</strong> toàn đơn là mốc kiểm lại và chuyển giữ thành xuất theo FEFO. <strong>Hoàn thành</strong> không xuất lần nữa. Hủy trước tiếp nhận giải phóng giữ. Sau tiếp nhận, hủy hoặc hoàn tiền không tự hoàn kho.</p>
+</li>
+<li><p>Khi chốt <a class="ref" href="F44.html">F44</a> hoặc bếp tiếp nhận, kiểm tra lại hạn, điều kiện, số dư, lượt giữ và FEFO. Khi tiếp nhận, dùng công thức hiệu lực và chỉ xét giữ hợp lệ của chính đơn cộng nguồn tự do theo M02 đích <a class="ref" href="F14.html#A3">F14.A3</a>. Nếu đủ, thay đổi giữ và ghi xuất trong cùng lần xử lý. Nếu thiếu, giữ hồ sơ cam kết, báo POS và chặn toàn đơn, kể cả đơn đã thanh toán. Khi thiếu giá lô ưu tiên, giữ thứ tự và xử lý kết quả chi phí theo nghiệp vụ ước tính chi phí.</p>
+</li>
+<li><p>Lượng còn từ ngày trước giữ nguyên mã lô, hạn và lịch sử; không tạo lô mới hoặc gia hạn do sang ngày. Mở khóa cũng không làm thay đổi hạn.</p>
+</li>
+<li><p>Khóa, hết hạn, thay hạn, ngừng nguyên liệu hoặc giảm lượng phải đồng thời nhận diện các lượt giữ và đơn bị ảnh hưởng. Phần nguồn bị chặn không còn được tính là giữ hợp lệ; chuyển thành cần xử lý và thông báo. Không đợi xử lý phân bổ lại mới chặn sử dụng lô.</p>
+</li>
+<li><p>Có thể kiểm tra phương án FEFO từ các lô còn hợp lệ và lượng tự do. Chỉ khi điều chỉnh giữ thành công mới ghi đơn đã được bù đủ; giữ liên kết trước/sau. Thiếu nguồn thì tiếp tục đánh dấu cần xử lý, không tự hủy đơn, xuất một phần hoặc hoàn tiền.</p>
+</li>
+<li><p>Mở khóa/nhập thêm chỉ làm phát sinh nguồn có thể xét; không tự báo các đơn cũ đã được bù. Khóa kiểm kê giữ nguyên cam kết cũ để đếm và đối chiếu, chặn giữ mới/xuất trong phạm vi; khi hết khóa phải kiểm tra lại trước khi dùng.</p>
+</li>
+<li><p>Lô đã mở bao vẫn giữ mã cũ. Hạn chung ngắn hơn có căn cứ áp dụng cho cùng lô và các lượt giữ liên quan; không lấy hạn dài hơn của phần chưa mở để cho cả lô dùng tiếp.</p>
+</li>
+<li><p>Warehouse Staff khóa hoặc cách ly khi phát hiện vấn đề. Bếp báo qua phiên thiết bị bếp, Head Chef báo theo quyền cá nhân. Xác định được lô thì chặn lô theo vấn đề. Chưa biết lô thì xác định phạm vi tạm theo <a class="ref" href="F21.html#A11">F21.A11</a> và luồng báo chênh lệch ngoài kiểm kê. Khi báo hết, thông báo Warehouse Staff kiểm kê nhanh nguyên liệu theo M07 <a class="ref" href="F36.html#A12">F36.A12</a> và liên kết kết quả vào sự việc.</p>
+</li>
+<li><p>Mỗi hạn chế lưu lý do, người ghi nhận, thời điểm và báo cáo liên quan. Báo lại cùng sự việc không tạo nhiều hạn chế hoặc đề nghị điều chỉnh trùng; báo cáo mới có thông tin khác được liên kết để người xử lý xem xét.</p>
+</li>
+<li><p>Warehouse Staff cung cấp kết quả kiểm tra và đề nghị mở khóa. Manager xem lượng thực tế, việc xử lý chênh lệch, chất lượng, hạn và các lý do hạn chế khác trước khi quyết định.</p>
+</li>
+<li><p>Manager chỉ gỡ hạn chế đã được giải quyết; phải giữ các hạn chế còn hiệu lực. Từ chối mở khóa phải ghi lý do. Không có thao tác “bỏ qua hết hạn để dùng tiếp”.</p>
+</li>
+<li><p>Nếu hạn đã nhập sai hoặc cần bổ sung hạn cho lô cũ, Warehouse Staff gửi thông tin đối chiếu, giá trị đề nghị và căn cứ cho Manager. Manager xác nhận việc sửa thông tin có căn cứ; hệ thống giữ giá trị trước/sau, nguồn chứng minh, người quyết định và thời điểm, sau đó tính lại tình trạng. Đây là sửa dữ liệu sai hoặc thiếu, không phải tùy ý kéo dài hạn để tiêu thụ hàng.</p>
+</li>
+<li><p>Sửa thông tin hạn không ghi đè thông tin đã gắn với giao dịch lịch sử, không tự mở khóa chất lượng hoặc đổi số dư. Không đủ căn cứ thì giữ hạn chế và chuyển xử lý theo nghiệp vụ phù hợp.</p>
+</li>
+</ul>
+<h3>7. Lưu dữ liệu và xử lý lỗi</h3>
+<ul>
+<li>Thay đổi được ghi người thực hiện, thời điểm, nội dung trước/sau và lý do với thao tác cần lý do. Quyết định duyệt hệ số và nội dung phiên bản là dữ liệu nghiệp vụ bắt buộc, không chỉ là nhật ký bổ sung.</li>
+<li>Nếu dữ liệu đã bị người khác sửa trong lúc thao tác, yêu cầu tải lại và xem chênh lệch trước khi lưu; không ghi đè âm thầm. Yêu cầu gửi lại sau mất kết nối phải kiểm tra kết quả trước đó để tránh tạo trùng nguyên liệu, nhóm, đơn vị hoặc phiên bản quy đổi.</li>
+<li>Nếu chưa lưu được dữ liệu nghiệp vụ, báo lỗi và không thông báo hoàn tất. Nếu chưa xác định được kết quả, tra cứu theo mã thao tác trước khi thực hiện lại.</li>
+<li>Nếu nghiệp vụ đã lưu nhưng nhật ký bổ sung bị lỗi, thông báo kết quả đã lưu và ghi thông tin cần bổ sung ở nơi dự phòng. Chỉ báo đã lưu nhật ký khi được xác nhận. Nếu cả hai nơi đều lỗi, báo chưa lưu được nhật ký. Không phát lại nghiệp vụ đã thành công.</li>
+<li>Lỗi tải tồn kho không được hiển thị thành tồn bằng 0. Kết quả tồn và cảnh báo phải có thời điểm cập nhật; dữ liệu chưa đủ hoặc không đối soát được phải được đánh dấu để kiểm tra.</li>
+</ul>
+</section></details><footer>UC Detail v0.6 · use-case.10-module.m03.ver0.6.md<br>Kiến trúc v0.12 §4.1 &nbsp; · &nbsp; Một nhà hàng, một kho bếp &nbsp; · &nbsp; 27.12.2026</footer></main><script src="atlas.js"></script><script>if(self!==top)top.location.href=location.href;let back=document.querySelector(".crumb a");if(/^#[AE][0-9]+$/.test(location.hash))back.href+=location.hash</script></html>
