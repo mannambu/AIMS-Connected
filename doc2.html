@@ -1,0 +1,819 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIMS · lo-trinh-ba-phase.ver0.5.md</title><style>body{font:17px/1.6 system-ui;color:#192e43;max-width:1140px;margin:auto;padding:3vw}table{font-size:15px;border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #cad9e7;text-align:left;padding:10px;vertical-align:top}th,h2{background:#edf6fb;padding:12px}a{color:#09685c}code{overflow-wrap:anywhere}pre{white-space:pre-wrap}</style><nav><a href="index.html">← AIMS</a> · <a href="doc0.html">Kiến trúc</a> &nbsp; <a href="doc1.html">NFR</a> &nbsp; <a href="doc2.html">Lộ trình</a> &nbsp; <a href="doc3.html">Kế hoạch R9</a></nav><h1>Lộ trình phát triển AIMS — v0.5</h1>
+<p><strong>28/12/2026 · Một cửa hàng · Một kho bếp · 10 module · 62 chức năng</strong></p>
+<p><strong>Bản làm việc R9.</strong> Giữ nguyên ba quyết định và thứ tự đã duyệt tại v0.4. Dùng UC §3, kiến trúc v0.13, NFR v0.12 và lịch hai người cùng bộ Q1–Q6 sau R1–R7. Chốt cùng phiên bản trước khi triển khai.</p>
+<table>
+<thead>
+<tr>
+<th>Quyết định</th>
+<th>Nội dung đã chốt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RM-Q01-A</td>
+<td>Phân bổ 35 chức năng chính ở giai đoạn 1, 17 ở giai đoạn 2 và 10 ở giai đoạn 3. Mỗi chức năng có đúng một đợt chính.</td>
+</tr>
+<tr>
+<td>RM-Q02-A</td>
+<td>Sau giai đoạn 2, đánh giá điều kiện vận hành thử có kiểm soát tại một cửa hàng theo §4. Chỉ vận hành thử khi có bằng chứng đạt các điều kiện liên quan.</td>
+</tr>
+<tr>
+<td>RM-Q03-A</td>
+<td>Giữ nguyên thứ tự 11 đợt tại §2, từ 1.1 đến 1.4, tiếp theo 2.1 đến 2.4, cuối cùng 3.1 đến 3.3. Áp dụng phụ thuộc liên giai đoạn tại §2.1.</td>
+</tr>
+</tbody></table>
+<p>Việc phê duyệt lộ trình chưa xác nhận kết quả nghiệm thu hoặc cho phép mở bán thực tế.</p>
+<h2>1. Kết quả từng giai đoạn</h2>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th align="right">Số F chính</th>
+<th>Kết quả bàn giao dự kiến</th>
+<th>Mốc quyết định</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Lõi vận hành</td>
+<td align="right">35</td>
+<td>Theo được một đơn từ danh mục và lô nhập qua thu tại quầy đến xuất FEFO, hoàn thành và đối chiếu cuối ngày</td>
+<td>Diễn tập nội bộ với dữ liệu thử</td>
+</tr>
+<tr>
+<td>2 · Ngoại lệ và đối soát</td>
+<td align="right">17</td>
+<td>Xử lý được sự cố, thiếu hàng, làm lại, kiểm kê, sửa sai, nhập bù và chốt ngày có ngoại lệ</td>
+<td>Đánh giá khả năng vận hành thử có kiểm soát tại một cửa hàng theo §4</td>
+</tr>
+<tr>
+<td>3 · Báo cáo, phân tích và hoàn thiện</td>
+<td align="right">10</td>
+<td>Đối chiếu báo cáo với chứng từ, giải thích cảnh báo và gợi ý mua, hoàn tất kiểm chứng toàn hệ thống</td>
+<td>Nghiệm thu đủ 62 F và các yêu cầu chất lượng</td>
+</tr>
+</tbody></table>
+<p><strong>Cách đếm.</strong> Mỗi F có một đợt chính. Số F thể hiện phạm vi phân công, không đo khối lượng công việc hoặc số F đã nghiệm thu. Một đợt có thể làm trước phần phụ thuộc hoặc hoàn tất nhánh của F thuộc đợt khác. Chỉ đánh dấu hoàn thành từng F khi có bằng chứng cho toàn bộ tiêu chí tương ứng. Không tự đặt số tuần khi chưa có năng lực nhóm, lịch làm việc và môi trường chạy.</p>
+<h2>2. Thứ tự thực hiện và phụ thuộc</h2>
+<p>Trước khi lập trình, đối chiếu mô hình dữ liệu logic và UML của từng đợt với UC đích. Xác định nhóm ghi dữ liệu, quyền, phiên bản, ranh giới giao dịch, trường hợp gửi lại và cách truy vết. Ưu tiên làm rõ F44 và F50 cùng nhau để phần giữ có đường chuyển sang xuất. Các sơ đồ cũ về mẻ, giao đầu ca, giữ trước thu và ghi phục vụ không dùng làm thiết kế mặc định.</p>
+<table>
+<thead>
+<tr>
+<th>Đợt</th>
+<th>F chính</th>
+<th>Đầu vào cần có</th>
+<th>Kết quả cần kiểm trước khi chuyển tiếp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.1 · Truy cập</td>
+<td>F01–F06</td>
+<td>Bảy vai trò và quyền M01</td>
+<td>Phiên cá nhân, KDS và hỗ trợ tách biệt. Nhật ký, mã thao tác, giao dịch ngắn và kiểm phiên bản dùng được từ lần ghi đầu tiên.</td>
+</tr>
+<tr>
+<td>1.2 · Nguồn kho</td>
+<td>F15–F16, F18–F24, F27–F28</td>
+<td>1.1</td>
+<td>Tạo nguyên liệu, đơn vị và nhà cung cấp trước phiếu nhập. Sau F28 kiểm số dư, hạn và thứ tự FEFO. F24 là liên kết tham khảo.</td>
+</tr>
+<tr>
+<td>1.3 · Món bán</td>
+<td>F07–F12, F14</td>
+<td>1.2 cho công thức và khả dụng</td>
+<td>Tạo món, phê duyệt công thức, đặt giá rồi xác nhận trần ngày. Hai món dùng chung nguyên liệu phải kiểm tổng nhu cầu.</td>
+</tr>
+<tr>
+<td>1.4 · Một đơn trọn luồng</td>
+<td>F30–F31, F40–F45, F49–F51</td>
+<td>1.1–1.3</td>
+<td>Nháp không chiếm nguồn. Chốt tiền và giữ tại F44. F50 xuất một lần, F51 chỉ ghi tiến độ. Đối chiếu cơ bản tại F48.</td>
+</tr>
+<tr>
+<td>2.1 · Sửa nguồn và kiểm kê</td>
+<td>F29, F32–F39</td>
+<td>Lô, phiếu, giữ và xuất từ 1.2–1.4</td>
+<td>Phân biệt sửa nhập, hao hụt, hoàn vật lý, điều chỉnh ngoài phiên và trong phiên. Kiểm toàn kho hằng ngày và kiểm nhanh.</td>
+</tr>
+<tr>
+<td>2.2 · Cảnh báo vận hành</td>
+<td>F17, F57–F58, F62</td>
+<td>2.1 và nguồn tồn F18–F22</td>
+<td>Manager cấu hình ngưỡng, xem tồn và hạn. Chuẩn bị chính sách làm lại và hậu kiểm trước đợt 2.3.</td>
+</tr>
+<tr>
+<td>2.3 · Ngoại lệ quầy và bếp</td>
+<td>F46–F47, F52</td>
+<td>1.4, 2.1 và 2.2</td>
+<td>Hủy, hoàn, đổi món, sửa bill, xử lý hết nguồn, hỏng, không thể chế biến, sai món, làm lại và khách không nhận. Đối chiếu hồ sơ hậu kiểm qua F62.A1.</td>
+</tr>
+<tr>
+<td>2.4 · Đóng ngày</td>
+<td>F48</td>
+<td>Chứng từ và ngoại lệ của các đợt trước</td>
+<td>Đối soát tiền, giữ, nguồn kho, tiến độ và đơn giấy. Bản chốt cũ không bị ghi đè khi phát sinh bổ sung.</td>
+</tr>
+<tr>
+<td>3.1 · Chi phí và nhu cầu mua</td>
+<td>F13, F25–F26</td>
+<td>F17, F22, F28–F29, F31, F33–F34</td>
+<td>Đối chiếu mức giá, giá trị lô và lượng dùng ròng sau sửa sai. Người quản lý quyết định mua.</td>
+</tr>
+<tr>
+<td>3.2 · Báo cáo</td>
+<td>F53–F56</td>
+<td>2.4 và chứng từ nguồn từ 1–2</td>
+<td>Tách doanh thu, VAT, tiền mặt, làm tròn, số bán và chi phí. Kỳ thiếu dữ liệu phải thể hiện rõ.</td>
+</tr>
+<tr>
+<td>3.3 · Phân tích và nghiệm thu</td>
+<td>F59–F61</td>
+<td>Kết quả kiểm kê, nhập, xuất, hạn, lượng tiêu thụ và dữ liệu đã đối chiếu</td>
+<td>Nối kết quả đủ căn cứ với F62. Kiểm lại toàn bộ chức năng, thiết bị, tải và khôi phục.</td>
+</tr>
+</tbody></table>
+<h3>2.1. Các nhánh đi qua nhiều giai đoạn</h3>
+<p>Đợt chính tại §5 áp dụng mặc định cho luồng chính và các nhánh A/E của F. Các nhánh dưới đây có mốc tích hợp riêng. Nếu còn phụ thuộc chưa có thì chỉ nghiệm thu phạm vi đã kiểm, không bỏ qua điều kiện chặn.</p>
+<table>
+<thead>
+<tr>
+<th>Nghiệp vụ</th>
+<th>Làm sớm</th>
+<th>Hoàn thành và kiểm lại</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F08, F14, F18, F21, F30–F31</td>
+<td>Ngay 1.2–1.4 kiểm trần, lô, hạn, trạng thái, khóa, đủ toàn đơn và chống ghi trùng. Không chờ cảnh báo nền.</td>
+<td>2.1 chạy với phiên F36 thật, hủy trước tiếp nhận vẫn trả giữ. 2.3 kiểm F31.A5.</td>
+</tr>
+<tr>
+<td>F21.A10/A13, F30.A3/A6, F39.A10</td>
+<td>1.2 chặn nguồn và bảo vệ lượng. 1.4 Workflow tự bù, thử tranh nguồn và từ chối lệnh bù tay.</td>
+<td>2.1 đối soát sau kiểm kê, chạy lại AT-23 và NT-17.</td>
+</tr>
+<tr>
+<td>F31.A7/A8, F52.A9/A10, F46.A6</td>
+<td>1.4 giữ liên kết từng dòng xuất và phần món.</td>
+<td>2.3 kiểm cấp thay, giao một phần, làm lại, hủy và sửa kết luận. 2.4 kiểm F48.A5. 3.2 kiểm tính lại báo cáo.</td>
+</tr>
+<tr>
+<td>F44 và F46</td>
+<td>1.4 kiểm Không phải thu, tra kết quả khi mất phản hồi, chặn thu lại, bỏ Nháp theo F46.A1. Khi thiếu nguồn đã thu, chặn toàn đơn và lưu sự cố F52.A1. Có đường hủy và hoàn cơ bản theo đúng tiến độ.</td>
+<td>2.3 hoàn tất F44.A4–A5, F46.A5, sửa bill và làm lại. Đơn thay thế thất bại không đảo hủy và hoàn đã ghi.</td>
+</tr>
+<tr>
+<td>F48</td>
+<td>1.4 đối chiếu đơn, tiền, giữ, xuất và chốt ngày sạch. Chặn nguồn chưa rõ. Giữ ngày gốc, kiểm hai đơn 001 qua ngày.</td>
+<td>2.4 kiểm F48.A2–A4, ngoại lệ F47.A2 và nhập bù sau mất kết nối.</td>
+</tr>
+<tr>
+<td>F13, F25, F53–F56</td>
+<td>Lưu giá trị nhập, phân bổ xuất, chứng cứ nhà cung cấp, tiền và lịch sử đúng từ giai đoạn 1. Ghi điều chỉnh từ giai đoạn 2.</td>
+<td>Giai đoạn 3 mới tổng hợp các màn hình báo cáo. Không dùng giá hiện tại dựng lại giao dịch lịch sử.</td>
+</tr>
+<tr>
+<td>F62 · KT-Q01-A</td>
+<td>2.2 mở một màn hình. Inventory ghi cảnh báo tồn và hạn. Kitchen lưu ngưỡng làm lại và hậu kiểm theo mã lần xuất.</td>
+<td>2.3 kiểm lũy kế và phục hồi hậu kiểm. 3.3 Finance &amp; Reporting ghi đợt cảnh báo phân tích. Kiểm F62.A2, F62.A3 và F62.E2 trên từng nguồn, không cho xem tiền vượt quyền.</td>
+</tr>
+</tbody></table>
+<h2>3. Phân bổ theo module</h2>
+<table>
+<thead>
+<tr>
+<th>Module và UC Detail</th>
+<th>Phạm vi</th>
+<th align="right">GĐ 1</th>
+<th align="right">GĐ 2</th>
+<th align="right">GĐ 3</th>
+<th align="right">Tổng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M01 · Quản lý tài khoản và phân quyền</td>
+<td>F01–F06</td>
+<td align="right">6</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>M02 · Quản lý món ăn và công thức</td>
+<td>F07–F14</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>M03 · Quản lý nguyên liệu và lô nguyên liệu</td>
+<td>F15–F22</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>M04 · Quản lý nhà cung cấp và mua hàng</td>
+<td>F23–F26</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>M05 · Quản lý nhập kho</td>
+<td>F27–F29</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>M06 · Quản lý xuất kho và hao hụt</td>
+<td>F30–F35</td>
+<td align="right">2</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>M07 · Quản lý kiểm kê</td>
+<td>F36–F39</td>
+<td align="right">0</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>M08 · Quản lý bán hàng tại quầy (POS)</td>
+<td>F40–F48</td>
+<td align="right">6</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td>M09 · Quản lý hoạt động bếp (KDS)</td>
+<td>F49–F52</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>M10 · Báo cáo và cảnh báo</td>
+<td>F53–F62</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">7</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td><strong>F01–F62</strong></td>
+<td align="right"><strong>35</strong></td>
+<td align="right"><strong>17</strong></td>
+<td align="right"><strong>10</strong></td>
+<td align="right"><strong>62</strong></td>
+</tr>
+</tbody></table>
+<h2>4. Điều kiện bàn giao</h2>
+<p>Mã AT theo kiến trúc §18, mã NT theo NFR §11. Kiểm theo phạm vi có thể thực hiện ở mỗi mốc và chạy lại phần chịu ảnh hưởng. Bằng chứng gồm phiên bản, môi trường, dữ liệu, vai trò, thao tác, kết quả, chứng từ và kết luận. Chưa chạy hoặc thiếu chứng cứ không được ghi Đạt.</p>
+<h3>Giai đoạn 1 · Diễn tập nội bộ</h3>
+<ul>
+<li>Dùng lô 150 g và 350 g, món 100 g/phần, trần 3. Chọn 2 phần vẫn tự do 500 g. Thu thành công còn tự do 300 g, giữ 200 g, suất còn 1. Tiếp nhận còn tồn 300 g, giữ 0. Hoàn thành không xuất thêm. Hai quầy tranh suất cuối chỉ một giao dịch được chốt.</li>
+<li>Kiểm quyền, mất phản hồi, ghi dở, tải lại hàng chờ và tiền làm tròn. Tối thiểu đối chiếu AT-01–08, AT-12, AT-14–17 và NT-01–06, NT-09–11, NT-13 theo luồng đã có. Mốc p95 F42 ≤4 giây, F44 ≤5 giây. Màn hình bếp thấy đơn ≤10 giây và tồn cập nhật ≤20 giây. Kiểm thêm AT-20–23 theo luồng đã ghép và NT-17. Ghi lại nhánh còn phụ thuộc kiểm kê.</li>
+<li>Kiểm 4G, UPS, giám sát và phục hồi ngay từ luồng thu tiền. Chưa dùng doanh thu thật làm dữ liệu thử khi các luồng ngoại lệ và kiểm kê chưa được kiểm chứng.</li>
+</ul>
+<h3>Giai đoạn 2 · Đánh giá vận hành thử tại cửa hàng</h3>
+<ul>
+<li>Rà từng AT-01–26, nhất là AT-03, AT-09–11, AT-18–19. Kiểm NT-03–09, NT-12–19 theo phạm vi khả dụng. Tách phần báo cáo còn chờ giai đoạn 3. Cảnh báo F57–F58 trong 5 phút. Lô hết hạn bị chặn ngay. AT-24–26 và NT-18–19 phải có dữ liệu cấp thay, giao một phần và sửa trước/sau chốt.</li>
+<li>Kiểm cả hai thứ tự hủy và tiếp nhận. Làm lại sau hoàn thành tạo đơn 0đ có liên kết, không chiếm suất và chỉ xuất một lần. Đúng ngưỡng được tự xác nhận, vượt ngưỡng cần duyệt. Thử lỗi một nguồn F62 và khôi phục đúng một mục hậu kiểm.</li>
+<li>Chỉ đề xuất vận hành thử sau khi có bằng chứng bảo toàn tiền, kho, quyền, khả năng chốt ngày và phục hồi theo NFR. Dừng mở bán thử khi còn lỗi ghi trùng, mất nguồn, vượt quyền hoặc không đối soát được. Không tự mở bán thật theo lịch.</li>
+</ul>
+<h3>Giai đoạn 3 · Nghiệm thu đầy đủ</h3>
+<ul>
+<li>Đối chiếu toàn bộ 62 F, 788 tiêu chí UC, 26 tình huống AT, 19 bộ NT, 47 yêu cầu và 8 nhóm PAR. Kiểm lại đường bán hàng khi mở báo cáo và khi sao lưu lúc 14:00.</li>
+<li>Đối chiếu F53–F56 trong 2 phút và F59–F61 trong 15 phút kể từ khi đủ nguồn. F60 chỉ xét phiên toàn kho cuối ngày đã duyệt. Thiếu dữ liệu khác số 0 có căn cứ. Không quy chênh lệch cho nhà cung cấp khi chưa xác định được lô.</li>
+<li>Dùng bộ tải 5 thiết bị, 90 ngày, 9.000 đơn và 54.000 dòng theo PAR-01. Đây là dữ liệu thử riêng với sản lượng vận hành 100–200 phần/ngày. Kiểm bổ sung Edge và tablet theo PAR-07. Các chỉ tiêu theo tháng cần bằng chứng đủ kỳ.</li>
+</ul>
+<h3>Điều kiện vận hành xuyên suốt</h3>
+<p>Giữ nguyên NFR §§4–8. Chuyển 4G ≤5 phút khi đường dự phòng dùng được, UPS ≥15 phút ở tải thực. Sẵn sàng ≥99% trong giờ phục vụ theo tháng. Mục tiêu khôi phục quầy, bếp và tiền ≤4 giờ, phần khác ≤8 giờ. RPO giao dịch và nhật ký ≤24 giờ, ảnh ≤48 giờ.</p>
+<p>Sao lưu đầy đủ MongoDB replica set có oplog lúc 02:00 và 14:00, ảnh và manifest lúc 05:00 theo Asia/Bangkok. Kiểm checksum và bản sao mã hóa độc lập. Diễn tập khôi phục cô lập trước demo hoặc chuyển dữ liệu và hằng tháng khi vận hành. Chỉ mở ghi lại sau khi kiểm nguồn, quyền, phiên và đối soát. Giữ các yêu cầu giám sát, lưu trữ và bằng chứng theo NFR.</p>
+<h2>5. Danh mục công việc theo từng chức năng</h2>
+<p>Số AC là số tiêu chí trong UC Detail ở §3, gồm luồng chính và nhánh thay thế, ngoại lệ. Cột cuối chỉ nêu điểm cần chú ý khi tích hợp. Mỗi dòng giữ nguyên tên và mã trong bản đích. Tổng 788 AC. Đợt 1.1–1.4 lần lượt 93, 220, 51, 83 (447). Đợt 2.1–2.4 lần lượt 213, 27, 32, 9 (281). Đợt 3.1–3.3 lần lượt 24, 21, 15 (60).</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Module</th>
+<th>Chức năng</th>
+<th>Đợt chính</th>
+<th align="right">Số AC</th>
+<th>Điểm kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F01</td>
+<td>M01</td>
+<td>Đăng nhập</td>
+<td>1.1</td>
+<td align="right">13</td>
+<td>Mở đúng phiên và áp thời gian chờ, tách xác minh nhạy cảm</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>M01</td>
+<td>Đăng xuất</td>
+<td>1.1</td>
+<td align="right">7</td>
+<td>Thu hồi phiên đúng phạm vi, không mất giao dịch đang tra</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>M01</td>
+<td>Quản lý tài khoản nhân viên</td>
+<td>1.1</td>
+<td align="right">28</td>
+<td>A13 tự sửa liên hệ cho bảy vai trò, tách A2 và hỗ trợ Admin chỉ đọc</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>M01</td>
+<td>Quản lý vai trò</td>
+<td>1.1</td>
+<td align="right">13</td>
+<td>Giữ bảy vai trò cố định khi đổi thông tin</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>M01</td>
+<td>Tra cứu quyền theo vai trò</td>
+<td>1.1</td>
+<td align="right">13</td>
+<td>Tra cứu chỉ đọc, không cộng quyền giữa các tài khoản</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>M01</td>
+<td>Tra cứu nhật ký hoạt động</td>
+<td>1.1</td>
+<td align="right">19</td>
+<td>Truy từ mã thao tác đến sự kiện, tách người hỗ trợ và tài khoản đích</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>M02</td>
+<td>Quản lý thông tin món ăn và nhóm món</td>
+<td>1.3</td>
+<td align="right">7</td>
+<td>Tạo món và nhóm độc lập với trần ngày</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>M02</td>
+<td>Quản lý trạng thái kinh doanh món ăn</td>
+<td>1.3</td>
+<td align="right">8</td>
+<td>Sao chép trần phải xác nhận lại, không giảm dưới số đã chiếm</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>M02</td>
+<td>Tìm kiếm và tra cứu món ăn</td>
+<td>1.3</td>
+<td align="right">7</td>
+<td>Ẩn món tắt, phân biệt thiếu nguồn với hết suất</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>M02</td>
+<td>Tạo và cập nhật công thức định lượng</td>
+<td>1.3</td>
+<td align="right">7</td>
+<td>Quy đổi và cộng dòng trùng trước khi chia định lượng</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>M02</td>
+<td>Phê duyệt và quản lý phiên bản công thức</td>
+<td>1.3</td>
+<td align="right">8</td>
+<td>Dùng đúng phiên bản đã duyệt, lịch hiệu lực không chồng</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>M02</td>
+<td>Quản lý giá bán món ăn</td>
+<td>1.3</td>
+<td align="right">5</td>
+<td>Chốt giá lịch sử tại F44, đổi giá không sửa đơn cũ</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>M02</td>
+<td>Tính chi phí nguyên liệu và lãi sau nguyên liệu dự kiến</td>
+<td>3.1</td>
+<td align="right">7</td>
+<td>Đối chiếu lượng, giá trị FEFO và giá bán trước VAT theo quyền</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>M02</td>
+<td>Tự động xác định khả năng bán của món ăn</td>
+<td>1.3</td>
+<td align="right">9</td>
+<td>Xét đồng thời trần và nhu cầu chung toàn đơn, kiểm lại khi tiếp nhận</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>M03</td>
+<td>Quản lý thông tin và phân loại nguyên liệu</td>
+<td>1.2</td>
+<td align="right">36</td>
+<td>Trạng thái nguyên liệu chặn nguồn mới đúng thời điểm</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>M03</td>
+<td>Quản lý đơn vị tính và quy đổi</td>
+<td>1.2</td>
+<td align="right">32</td>
+<td>Giữ hệ số lịch sử, quy về g, ml hoặc cái</td>
+</tr>
+<tr>
+<td>F17</td>
+<td>M03</td>
+<td>Thiết lập mức tồn kho tối thiểu</td>
+<td>2.2</td>
+<td align="right">14</td>
+<td>Thiết lập ngưỡng có căn cứ để F57 phát hiện tồn thấp</td>
+</tr>
+<tr>
+<td>F18</td>
+<td>M03</td>
+<td>Theo dõi tồn kho nguyên liệu</td>
+<td>1.2</td>
+<td align="right">19</td>
+<td>Tách tồn sổ, đủ điều kiện và tự do sau giữ</td>
+</tr>
+<tr>
+<td>F19</td>
+<td>M03</td>
+<td>Quản lý thông tin lô nguyên liệu</td>
+<td>1.2</td>
+<td align="right">17</td>
+<td>Truy lô về đúng dòng nhập, không tạo lại khi qua ngày</td>
+</tr>
+<tr>
+<td>F20</td>
+<td>M03</td>
+<td>Theo dõi số lượng và lịch sử biến động từng lô</td>
+<td>1.2</td>
+<td align="right">16</td>
+<td>Truy biến động lô và số dư theo chứng từ</td>
+</tr>
+<tr>
+<td>F21</td>
+<td>M03</td>
+<td>Quản lý trạng thái và hạn sử dụng lô</td>
+<td>1.2</td>
+<td align="right">22</td>
+<td>Chặn lô mất điều kiện ngay tại lệnh, kiểm lại giữ bị ảnh hưởng, tự bù hoặc bảo vệ nguồn</td>
+</tr>
+<tr>
+<td>F22</td>
+<td>M03</td>
+<td>Xác định thứ tự sử dụng lô theo FEFO</td>
+<td>1.2</td>
+<td align="right">17</td>
+<td>Chọn hạn sớm, rồi thời điểm nhận và mã lô ổn định</td>
+</tr>
+<tr>
+<td>F23</td>
+<td>M04</td>
+<td>Quản lý thông tin nhà cung cấp</td>
+<td>1.2</td>
+<td align="right">10</td>
+<td>Chặn nhập mới từ nhà cung cấp ngừng hoạt động, giữ lịch sử</td>
+</tr>
+<tr>
+<td>F24</td>
+<td>M04</td>
+<td>Liên kết nguyên liệu với nhà cung cấp</td>
+<td>1.2</td>
+<td align="right">8</td>
+<td>Liên kết chỉ tham khảo, không bắt buộc để nhập</td>
+</tr>
+<tr>
+<td>F25</td>
+<td>M04</td>
+<td>Theo dõi lịch sử giá nhập nguyên liệu</td>
+<td>3.1</td>
+<td align="right">8</td>
+<td>Tra giá thực nhập theo đơn vị và nguồn đã sửa tại F29</td>
+</tr>
+<tr>
+<td>F26</td>
+<td>M04</td>
+<td>Thống kê và gợi ý nhu cầu nhập nguyên liệu</td>
+<td>3.1</td>
+<td align="right">9</td>
+<td>Gợi ý theo lượng dùng ròng và ngày đủ căn cứ, người dùng quyết định mua</td>
+</tr>
+<tr>
+<td>F27</td>
+<td>M05</td>
+<td>Lập và cập nhật phiếu nhập kho</td>
+<td>1.2</td>
+<td align="right">16</td>
+<td>Phiếu nháp không tăng tồn, kiểm người lập và nguồn nhập</td>
+</tr>
+<tr>
+<td>F28</td>
+<td>M05</td>
+<td>Kiểm nhận và xác nhận nhập kho</td>
+<td>1.2</td>
+<td align="right">27</td>
+<td>Nhập đạt, lô và giá trị ghi một lần, có căn cứ lượng không đạt</td>
+</tr>
+<tr>
+<td>F29</td>
+<td>M05</td>
+<td>Tra cứu lịch sử nhập kho và xử lý sai sót</td>
+<td>2.1</td>
+<td align="right">46</td>
+<td>Sửa nhà cung cấp hoặc giá theo đúng tác động, bảo toàn chứng từ gốc</td>
+</tr>
+<tr>
+<td>F30</td>
+<td>M06</td>
+<td>Tự động giữ và giải phóng nguyên liệu theo đơn hàng</td>
+<td>1.4</td>
+<td align="right">11</td>
+<td>F42 không giữ, F44 giữ đủ, hủy trước tiếp nhận trả đúng giữ, Manager đối soát tranh nguồn, không kích hoạt bù tay</td>
+</tr>
+<tr>
+<td>F31</td>
+<td>M06</td>
+<td>Tự động xuất kho theo định lượng và FEFO</td>
+<td>1.4</td>
+<td align="right">12</td>
+<td>F50 xuất toàn đơn một lần, lần làm lại có phiếu riêng, cấp thay chỉ phần hỏng chưa dùng còn thiếu</td>
+</tr>
+<tr>
+<td>F32</td>
+<td>M06</td>
+<td>Lập phiếu xuất kho ngoài hoạt động bán hàng</td>
+<td>2.1</td>
+<td align="right">6</td>
+<td>Phân biệt xuất nội bộ với xuất bán và kiểm quyền xác nhận</td>
+</tr>
+<tr>
+<td>F33</td>
+<td>M06</td>
+<td>Ghi nhận hao hụt, hư hỏng và tiêu hủy nguyên liệu</td>
+<td>2.1</td>
+<td align="right">12</td>
+<td>Hao hụt đã nằm trong xuất không trừ lần hai, hoàn có nguồn</td>
+</tr>
+<tr>
+<td>F34</td>
+<td>M06</td>
+<td>Xử lý sai lệch nguyên liệu và điều chỉnh lô ngoài kiểm kê</td>
+<td>2.1</td>
+<td align="right">27</td>
+<td>Sửa nhầm lô và sai lệch ngoài phiên, không sửa đè phiếu</td>
+</tr>
+<tr>
+<td>F35</td>
+<td>M06</td>
+<td>Tra cứu lịch sử xuất kho</td>
+<td>2.1</td>
+<td align="right">18</td>
+<td>Truy phiếu theo lô, mục đích và lần sử dụng</td>
+</tr>
+<tr>
+<td>F36</td>
+<td>M07</td>
+<td>Tạo và quản lý phiên kiểm kê</td>
+<td>2.1</td>
+<td align="right">21</td>
+<td>Kiểm toàn kho hằng ngày hoặc kiểm nhanh, khóa đúng phạm vi</td>
+</tr>
+<tr>
+<td>F37</td>
+<td>M07</td>
+<td>Ghi nhận số lượng tồn kho thực tế</td>
+<td>2.1</td>
+<td align="right">18</td>
+<td>Đếm cả hàng đã giữ và hàng bị hạn chế còn tồn</td>
+</tr>
+<tr>
+<td>F38</td>
+<td>M07</td>
+<td>Đối chiếu tồn kho và xác định nguyên nhân chênh lệch</td>
+<td>2.1</td>
+<td align="right">39</td>
+<td>Tách chênh lệch chưa rõ khỏi hao hụt đã xác minh</td>
+</tr>
+<tr>
+<td>F39</td>
+<td>M07</td>
+<td>Phê duyệt kết quả và điều chỉnh tồn kho</td>
+<td>2.1</td>
+<td align="right">26</td>
+<td>Duyệt, điều chỉnh và gỡ khóa đồng bộ, không phục hồi giữ đã trả, kiểm tranh nguồn khi thiếu</td>
+</tr>
+<tr>
+<td>F40</td>
+<td>M08</td>
+<td>Hiển thị và tra cứu danh sách món bán tại quầy</td>
+<td>1.4</td>
+<td align="right">4</td>
+<td>Phân biệt món ẩn, hết suất, chưa có trần và hết nguyên liệu</td>
+</tr>
+<tr>
+<td>F41</td>
+<td>M08</td>
+<td>Tạo và cập nhật đơn hàng</td>
+<td>1.4</td>
+<td align="right">5</td>
+<td>Thêm, bớt, tách Nháp trước thanh toán, không lưu đơn bỏ chưa phát sinh tiền</td>
+</tr>
+<tr>
+<td>F42</td>
+<td>M08</td>
+<td>Kiểm tra đơn nháp trước thanh toán</td>
+<td>1.4</td>
+<td align="right">7</td>
+<td>Kiểm toàn Nháp, chưa chiếm suất hoặc khóa giá</td>
+</tr>
+<tr>
+<td>F43</td>
+<td>M08</td>
+<td>Quản lý và áp dụng chương trình giảm giá, tặng món</td>
+<td>1.4</td>
+<td align="right">6</td>
+<td>Giảm dòng rồi cấp bill, phân bổ xuống phần và kiểm hàng tặng</td>
+</tr>
+<tr>
+<td>F44</td>
+<td>M08</td>
+<td>Thanh toán tiền mặt và phát hành hóa đơn</td>
+<td>1.4</td>
+<td align="right">9</td>
+<td>Chốt tiền, giữ, suất, bill, số phục vụ theo ngày và hàng chờ KDS đồng bộ, nhận diện đơn làm lại</td>
+</tr>
+<tr>
+<td>F45</td>
+<td>M08</td>
+<td>Tra cứu và in lại hóa đơn</td>
+<td>1.4</td>
+<td align="right">3</td>
+<td>In lại đúng bill, tổng có phần lẻ và số phục vụ gốc</td>
+</tr>
+<tr>
+<td>F46</td>
+<td>M08</td>
+<td>Hủy đơn hàng và hoàn tiền</td>
+<td>2.3</td>
+<td align="right">10</td>
+<td>Hủy đúng phần, hoàn đúng nguồn rồi lập đơn mới nếu đổi món, hủy phần chưa giao khi xác minh thiếu</td>
+</tr>
+<tr>
+<td>F47</td>
+<td>M08</td>
+<td>Xử lý sai sót và điều chỉnh hóa đơn</td>
+<td>2.3</td>
+<td align="right">7</td>
+<td>Một bill hiệu lực, kiểm chứng cứ và chênh lệch trên cả chuỗi</td>
+</tr>
+<tr>
+<td>F48</td>
+<td>M08</td>
+<td>Đối soát tiền mặt và chốt ngày kinh doanh</td>
+<td>2.4</td>
+<td align="right">9</td>
+<td>Kiểm điều kiện chốt, nhập bù giấy và lập bổ sung sau chốt, A5 chặn sự cố chưa giải quyết</td>
+</tr>
+<tr>
+<td>F49</td>
+<td>M09</td>
+<td>Hiển thị và theo dõi danh sách đơn hàng tại bếp</td>
+<td>1.4</td>
+<td align="right">8</td>
+<td>Chỉ hiện đơn đủ điều kiện, phân biệt cùng số khác ngày</td>
+</tr>
+<tr>
+<td>F50</td>
+<td>M09</td>
+<td>Tiếp nhận đơn hàng và bắt đầu chế biến</td>
+<td>1.4</td>
+<td align="right">11</td>
+<td>Tiếp nhận toàn đơn qua F31, thiếu một nguồn thì dừng cả đơn</td>
+</tr>
+<tr>
+<td>F51</td>
+<td>M09</td>
+<td>Xác nhận hoàn thành đơn hàng</td>
+<td>1.4</td>
+<td align="right">7</td>
+<td>Ghi tiến độ, không xuất lại hoặc suy khách đã nhận</td>
+</tr>
+<tr>
+<td>F52</td>
+<td>M09</td>
+<td>Báo cáo và xử lý sự cố trong quá trình chế biến</td>
+<td>2.3</td>
+<td align="right">15</td>
+<td>Bao phủ sáu loại sự cố, phân biệt làm lại trước và sau hoàn thành, tách tình trạng giao và đính chính theo phần</td>
+</tr>
+<tr>
+<td>F53</td>
+<td>M10</td>
+<td>Tổng hợp doanh thu, chi phí và kết quả kinh doanh</td>
+<td>3.2</td>
+<td align="right">6</td>
+<td>Tách doanh thu, tiền, VAT, làm tròn và chi phí chưa đủ</td>
+</tr>
+<tr>
+<td>F54</td>
+<td>M10</td>
+<td>Thống kê tình hình tiêu thụ món ăn</td>
+<td>3.2</td>
+<td align="right">5</td>
+<td>Tách bán, tặng, hủy và làm lại, nêu thời gian hết suất</td>
+</tr>
+<tr>
+<td>F55</td>
+<td>M10</td>
+<td>Báo cáo nhập, xuất và tồn kho nguyên liệu</td>
+<td>3.2</td>
+<td align="right">5</td>
+<td>Đối chiếu đầu kỳ, biến động và cuối kỳ theo lô</td>
+</tr>
+<tr>
+<td>F56</td>
+<td>M10</td>
+<td>Báo cáo hao hụt và tổn thất nguyên liệu</td>
+<td>3.2</td>
+<td align="right">5</td>
+<td>Truy hao hụt theo nguồn và tránh cộng hai lần</td>
+</tr>
+<tr>
+<td>F57</td>
+<td>M10</td>
+<td>Cảnh báo nguyên liệu sắp hết và hết hàng</td>
+<td>2.2</td>
+<td align="right">3</td>
+<td>Cảnh báo theo ngưỡng và mốc tồn, có liên kết kiểm nhanh</td>
+</tr>
+<tr>
+<td>F58</td>
+<td>M10</td>
+<td>Cảnh báo nguyên liệu sắp hết hạn và đã hết hạn</td>
+<td>2.2</td>
+<td align="right">4</td>
+<td>Cảnh báo theo hạn, không trì hoãn chặn lô hết hạn</td>
+</tr>
+<tr>
+<td>F59</td>
+<td>M10</td>
+<td>Ước lượng nguy cơ dư thừa trước hạn và phát hiện tồn chậm</td>
+<td>3.3</td>
+<td align="right">6</td>
+<td>Giữ mốc phân tích, giải thích tốc độ dùng và nguy cơ dư</td>
+</tr>
+<tr>
+<td>F60</td>
+<td>M10</td>
+<td>Phát hiện và cảnh báo chênh lệch tồn kho bất thường</td>
+<td>3.3</td>
+<td align="right">4</td>
+<td>Chỉ xét kiểm toàn kho cuối ngày đã duyệt, không nối qua ngày thiếu</td>
+</tr>
+<tr>
+<td>F61</td>
+<td>M10</td>
+<td>Thống kê hỗ trợ đánh giá định lượng và nguồn cung cấp</td>
+<td>3.3</td>
+<td align="right">5</td>
+<td>Đối chiếu công thức và nhà cung cấp đúng, không quy lỗi khi thiếu dấu vết</td>
+</tr>
+<tr>
+<td>F62</td>
+<td>M10</td>
+<td>Quản lý, cấu hình và theo dõi xử lý cảnh báo</td>
+<td>2.2</td>
+<td align="right">6</td>
+<td>Một màn hình, ba nhóm ghi, hậu kiểm không tạo thêm xuất</td>
+</tr>
+</tbody></table>
+<h2>6. Thay đổi và giới hạn</h2>
+<ul>
+<li>Đưa dữ liệu nhà cung cấp vào trước nhập kho. Chuyển thời điểm giữ đến F44, xuất tại F50. Loại đường giao đầu ca, mẻ chuẩn bị, phục vụ bàn và quan hệ phụ thuộc vào thực đơn ngày.</li>
+<li>Đưa F57, F58 và phần vận hành F62 lên trước nghiệm thu các báo cáo. Không đưa AI, thời tiết, POS ngoại tuyến, nhiều kho hoặc các nghiệp vụ nhà cung cấp đã loại trở lại phạm vi.</li>
+<li>Chưa có mã ứng dụng, lịch nhân sự hoặc kết quả đo được xác nhận trong đợt tài liệu này. Trước khi giao việc, gắn mã AC, AT và NT tương ứng vào từng đầu việc. Giữ nguyên tám nhóm kỹ thuật và các điều kiện nghiệp vụ đã chốt.</li>
+</ul>
+</html>

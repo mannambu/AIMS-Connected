@@ -1,0 +1,842 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIMS · ke-hoach-trien-khai-aims-2026-12-29-r9.md</title><style>body{font:17px/1.6 system-ui;color:#192e43;max-width:1140px;margin:auto;padding:3vw}table{font-size:15px;border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #cad9e7;text-align:left;padding:10px;vertical-align:top}th,h2{background:#edf6fb;padding:12px}a{color:#09685c}code{overflow-wrap:anywhere}pre{white-space:pre-wrap}</style><nav><a href="index.html">← AIMS</a> · <a href="doc0.html">Kiến trúc</a> &nbsp; <a href="doc1.html">NFR</a> &nbsp; <a href="doc2.html">Lộ trình</a> &nbsp; <a href="doc3.html">Kế hoạch R9</a></nav><h1>Kế hoạch triển khai AIMS cho nhóm hai người</h1>
+<p><strong>29/12/2026 – 30/04/2027 · Đề xuất lập ngày 28/12/2026 · Một nhà hàng, một kho bếp</strong></p>
+<p>Mục tiêu là bàn giao bản có thể cài lại, dữ liệu demo, hướng dẫn vận hành và bằng chứng nghiệm thu cho M01–M10, F01–F62. Giữ ba giai đoạn, 11 đợt và các nhánh làm sớm theo lộ trình v0.5, §2–5. Chỉ lịch và phân công dưới đây là đề xuất. Các việc kỹ thuật đều <strong>chưa chạy</strong>.</p>
+<p><strong>Khả thi có điều kiện, rủi ro cao.</strong> Hai người toàn thời gian có 1.264 giờ công sau nghỉ. Dự kiến dùng 810 giờ cho xây dựng và hồ sơ, 318 giờ cho tích hợp và kiểm chứng, còn 136 giờ đệm. Lần đầu khép kín một đơn vào <strong>24/02</strong>, đánh giá khả năng thử có kiểm soát <strong>02/04</strong>, dừng thêm tính năng <strong>15/04</strong>, diễn tập bản bàn giao <strong>23/04</strong>, giao <strong>29/04</strong>. Giữ 30/04 là hạn cuối, không xếp công việc bắt buộc ngày đó. Nếu thực tế chỉ có 32 giờ/tuần/người, thiếu khoảng 117 giờ ngay cả khi dùng hết đệm. Xem phương án xin quyết định ở §7.</p>
+<h2>1. Cơ sở giao việc</h2>
+<ul>
+<li><strong>Bản làm việc R9 ngày 28/12/2026.</strong> Kế thừa lịch ban đầu. Theo PROJECT, dùng trọn bộ UC dưới đây sau R1–R7. Trước T01 đối chiếu biên bản công bố với danh sách tệp. Nếu chưa chốt đồng bộ, chỉ chuẩn bị độc lập và báo rủi ro.</li>
+<li>Kiến trúc v0.13 và NFR v0.12 cùng UC đặt đích <strong>788 AC, 26 AT, 19 NT, 47 yêu cầu NFR, 8 nhóm PAR</strong>. Dùng chung dữ liệu và bằng chứng nhưng kết luận riêng từng tiêu chí.</li>
+<li>Mô hình logic, MongoDB vật lý, hợp đồng dữ liệu, validator, index và seed §0, §13, kết luận rà soát 26/12 và bộ JSON là đầu vào đã có. Phân biệt các pha thiết kế dữ liệu với ba giai đoạn xây dựng bên dưới.</li>
+<li>Loại khỏi kế hoạch năm chức năng nhà cung cấp cũ, đơn đặt mua, nhiều kho, giao đầu ca, tạo mẻ sơ chế mới và POS ngoại tuyến. Giữ riêng hồ sơ lịch sử nguyên liệu, mẻ và giao đầu ca khi UC yêu cầu tra cứu. Không tính hồ sơ cũ vào tồn mới.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>UC hiện hành</th>
+<th>Phạm vi</th>
+<th align="right">AC</th>
+<th>UC hiện hành</th>
+<th>Phạm vi</th>
+<th align="right">AC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M01 v0.20</td>
+<td>F01–F06</td>
+<td align="right">93</td>
+<td>M06 v0.8</td>
+<td>F30–F35</td>
+<td align="right">86</td>
+</tr>
+<tr>
+<td>M02 v0.5</td>
+<td>F07–F14</td>
+<td align="right">58</td>
+<td>M07 v0.5</td>
+<td>F36–F39</td>
+<td align="right">104</td>
+</tr>
+<tr>
+<td>M03 v0.7</td>
+<td>F15–F22</td>
+<td align="right">173</td>
+<td>M08 v0.8</td>
+<td>F40–F48</td>
+<td align="right">60</td>
+</tr>
+<tr>
+<td>M04 v0.5</td>
+<td>F23–F26</td>
+<td align="right">35</td>
+<td>M09 v0.5</td>
+<td>F49–F52</td>
+<td align="right">41</td>
+</tr>
+<tr>
+<td>M05 v0.6</td>
+<td>F27–F29</td>
+<td align="right">89</td>
+<td>M10 v0.4</td>
+<td>F53–F62</td>
+<td align="right">49</td>
+</tr>
+</tbody></table>
+<h3>Những điểm cần chốt trước khi giao từng đợt</h3>
+<table>
+<thead>
+<tr>
+<th>Mốc</th>
+<th>Căn cứ và cách xử lý</th>
+<th>Ảnh hưởng nếu chưa xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trước 11/01</td>
+<td>Người 1 áp dụng kết luận 26/12 và Phase 3B §13 thay ngoại lệ 3D-B cũ. F23 sửa hành chính cũng ghi SupplierGate. F28 và F29.A7 kiểm lại revision nhà cung cấp đã đối chiếu. Người 2 thử hai thứ tự ghi.</td>
+<td>Bản xem cũ có thể được xác nhận sai. Chặn nghiệm thu AT-20.</td>
+</tr>
+<tr>
+<td>Trước 18/01 · Q1 đã chốt</td>
+<td>Người 1 đặc tả lệnh nội bộ Workflow cho F21.A10/A13, F30.A3/A6, F39.A10 và kiểm lại tại F50. Người 2 thử gọi trực tiếp ở cả bảy vai trò, phiên bếp và hỗ trợ Admin.</td>
+<td>Từ chối bù thủ công. Phân biệt người báo, Manager đối soát và hệ thống tự bù trong nhật ký. Kiểm lại T08/T11.</td>
+</tr>
+<tr>
+<td>Trước 01/02, 15/03 và 12/04</td>
+<td>Người 2 đối chiếu F44, F58–F60, F62 với UC mới và bản MongoDB đã đồng bộ. Một số Activity/Sequence còn dẫn bản cũ hoặc chưa phản ánh đủ F60 bước 4. Người 1 rà số liệu kỳ vọng.</td>
+<td>Dùng UC hiện hành cho kiểm thử. Ghi sai khác vào phiếu việc, không sửa UML hay thay yêu cầu trong kế hoạch.</td>
+</tr>
+</tbody></table>
+<h2>2. Trách nhiệm và chuẩn bị trước khi phát triển</h2>
+<p>Giả định hai người đều làm được React, NestJS/TypeScript, MongoDB và kiểm thử. Người 1 mạnh về giao dịch, dữ liệu và vận hành. Người 2 mạnh về giao diện, nghiệp vụ quầy và kiểm thử xuyên hệ thống. Mỗi người làm từ giao diện đến lưu trữ của phần nhận, viết kiểm thử và hướng dẫn đi kèm. Người kia đọc thay đổi, chạy lại ca rủi ro và xác nhận bằng chứng. Phân người phụ trách không thay quyền ghi dữ liệu.</p>
+<table>
+<thead>
+<tr>
+<th>Đầu mối</th>
+<th>Owner và trách nhiệm mặc định</th>
+<th>Phối hợp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Người 1</td>
+<td>Identity &amp; Access, Inventory, Suppliers, Audit. Phụ trách MongoDB, khôi phục, giao dịch chung và phần kho trong Workflow.</td>
+<td>Rà số tiền, quyền đọc, nguồn xuất và tính nhất quán của thay đổi do Người 2 làm.</td>
+</tr>
+<tr>
+<td>Người 2</td>
+<td>Food Planning, Sales, Kitchen, Finance &amp; Reporting. Phụ trách khung web, kịch bản thiết bị và Workflow quầy → bếp → đối soát.</td>
+<td>Rà hợp đồng, quyền từ chối, thao tác lại và kết quả nhìn thấy của thay đổi do Người 1 làm.</td>
+</tr>
+<tr>
+<td>Cả hai</td>
+<td>Ứng dụng nguyên khối chia module. Application/Workflow điều phối, từng Owner ghi phần mình. Có thể chia theo luồng trong cùng Owner ở tuần nặng.</td>
+<td>Chốt trước dữ liệu vào/ra, quyền, phiên bản và lỗi. Mỗi giao dịch xuyên Owner có một người ghép, người kia thử cạnh tranh và đối chiếu từ chứng từ độc lập.</td>
+</tr>
+</tbody></table>
+<h3>Danh sách chuẩn bị 29–31/12, kiểm lại 04–08/01</h3>
+<ol>
+<li><strong>Người 2 chuẩn bị repo và môi trường.</strong> Xác định nơi quản lý Git cho mã ứng dụng vì thư mục gốc hiện chưa có Git. Giữ nguyên tài liệu và <code>data-q1-q6/</code>. Đề xuất một repo theo kiến trúc §16, <code>apps/web/src/</code> cho React, <code>apps/api/src/</code> gồm <code>application/</code>, <code>modules/</code> theo tám Owner, <code>infrastructure/</code> cho giao dịch, đồng hồ và dịch vụ ngoài, <code>shared/</code> cho kiểu dùng chung. Chọn phiên bản runtime, trình quản lý gói và thư viện tương thích, khóa phiên bản. Tách cấu hình dev, test, demo và vận hành. Chỉ lưu mẫu cấu hình trống, bí mật ở backend.</li>
+<li><strong>Cả hai thống nhất cách ghép.</strong> Đề xuất <code>main</code> luôn chạy được, nhánh ngắn <code>feat/Fxx-...</code> hoặc <code>fix/Fxx-...</code>, một thay đổi trọn luồng mỗi PR. Người còn lại duyệt sau khi kiểm kiểu, build, kiểm thử đơn vị, tích hợp và ca liên quan đạt. Ghép hằng ngày, một người đổi hợp đồng chung mỗi lần. Ghi AC, A/E, AT, NT, cách nâng dữ liệu và quay lui trên PR. Không khóa DTO, endpoint hay công cụ kiểm thử khi chưa đối chiếu hợp đồng.</li>
+<li><strong>Người 1 kiểm hạ tầng.</strong> Local dùng proxy, MongoDB replica set hỗ trợ transaction. Môi trường demo cloud một backend NestJS phục vụ React build và <code>/api</code> cùng origin qua HTTPS. Thử quyền truy cập oplog, full dump khi đang ghi và restore sang cụm cô lập ngay tuần 1. Kiểm hạn mức, vùng lưu bản sao độc lập, Cloudinary, Supabase Storage riêng tư, email giám sát, máy POS, KDS cảm ứng, 4G và UPS. Thiếu quyền host thì báo ngay, chưa cam kết nhà cung cấp hay chi phí.</li>
+<li><strong>Người 1 khởi tạo dữ liệu, Người 2 kiểm bằng môi trường sạch.</strong> Lập danh sách 183 tệp gồm 88 validator, 88 bộ index và 7 seed. Áp dụng theo phiên bản trên DB thử với <code>strict/error</code>, so metadata của 88 collection, 223 index phụ và 88 <code>_id_</code>. Thử BSON đúng/sai, thiếu trường, null, trùng khóa, Decimal128, ObjectId và thời gian UTC với ngày nghiệp vụ Asia/Bangkok. Kiểm tham chiếu, phép tính, hiệu lực và lịch sử ở service. Chạy lại trên dữ liệu đã có, báo chênh lệch trước khi thay đổi hoặc tạo lại index.</li>
+<li><strong>Seed có thể chạy lại.</strong> Nạp <code>roles</code>, <code>admin_group_gates</code>, rồi <code>employees</code> và <code>accounts</code> cùng transaction khi tạo Admin đầu tiên bằng đầu vào riêng của bên vận hành. Nạp <code>warehouse_gates</code>, <code>units_of_measure</code> (G, ML, PIECE, KG, L) và <code>remake_policy_gates</code>. Chạy hai lần không nhân bản hay đặt lại mật khẩu, trạng thái, revision. Manager khởi tạo tường minh ngưỡng hạn, chính sách làm lại và cấu hình phân tích qua F62 ở đợt tương ứng. Không tự seed ngưỡng hoặc tự dùng mặc định khi cấu hình hỏng.</li>
+<li><strong>Người 2 lập bộ dữ liệu và hướng dẫn chạy lại.</strong> Tách seed hệ thống khỏi mẫu giả lập có bảy vai trò, hai Admin, một nhân viên nhiều tài khoản, ca KDS, hai quầy tranh suất, hai lô khác hạn, món dùng chung nguyên liệu, đơn qua ngày, phiếu giấy và kỳ thiếu dữ liệu. Dùng đồng hồ kiểm soát được. Mở rộng thành bộ tải PAR-01 riêng. Không dùng doanh thu thật, dữ liệu cá nhân hay bí mật trong mẫu và log.</li>
+<li><strong>Hai người đổi máy chạy thử quy trình.</strong> README phải ghi lệnh thực tế sau khi chọn công cụ. Trình tự là cài theo tệp khóa → cấu hình DB test riêng → tạo schema/index và seed → nạp mẫu theo ca → chạy đơn vị → tích hợp trên replica set → khởi động API/web → chạy trình duyệt với từng vai trò → xuất kết quả → đặt lại riêng DB test. Chạy bộ ngắn trên PR, hồi quy sau ghép và trước demo. Tách phép đo tải, mất mạng và khôi phục khỏi bộ chạy nhanh. Tuần 1 cần tái lập được môi trường, ghi rồi hủy transaction mẫu, chạy lại bộ khởi động và lập danh sách điều kiện còn thiếu.</li>
+</ol>
+<h2>3. Lịch và điều kiện chuyển đợt</h2>
+<p>Ngày trong các bảng từ tháng 1 đến tháng 4 thuộc năm 2027. Từ 1.1 trở đi, đầu vào bắt buộc là kết quả kiểm được của đợt trước, cộng các nguồn ghi trong bảng. Kiểm theo phạm vi đã có, ghi rõ AC còn chờ nhánh liên giai đoạn. Chưa đạt điều kiện chặn thì xử lý trước khi chuyển việc phụ thuộc. Chỉ chuẩn bị dữ liệu, rà tài liệu và làm việc độc lập trong lúc chờ.</p>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Thời gian</th>
+<th>Điều kiện vào và mục tiêu</th>
+<th>Sản phẩm và điều kiện ra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chuẩn bị</td>
+<td>29–31/12/2026</td>
+<td>Có thiết kế, nơi lưu mã và quyền môi trường thử. Xác định cách dựng lại và kiểm thử.</td>
+<td>Khung chạy, DB thử, danh sách kiểm §2, mẫu PR và ma trận AC. Máy thứ hai dựng lại được, có bằng chứng transaction và khả năng sao lưu.</td>
+</tr>
+<tr>
+<td>1 · Lõi vận hành</td>
+<td>04/01–24/02</td>
+<td>Nền tảng dùng được. Nối quyền → nhập → khả dụng → bán → bếp → chốt ngày sạch.</td>
+<td>35 F chính, 447 AC phân bổ. Demo D1 theo §5, thử cạnh tranh, mất phản hồi và phục hồi. Dùng nội bộ.</td>
+</tr>
+<tr>
+<td>2 · Ngoại lệ và đối soát</td>
+<td>25/02–02/04</td>
+<td>Có lô, giữ, phiếu xuất, bill và ca từ D1. Xử lý sai lệch và sự cố mà vẫn chốt đúng.</td>
+<td>17 F chính, 281 AC phân bổ. Demo D2, biên bản đủ hoặc chưa đủ điều kiện thử có kiểm soát, nêu phần báo cáo còn chờ.</td>
+</tr>
+<tr>
+<td>3 · Báo cáo, phân tích và bàn giao</td>
+<td>05/04–30/04</td>
+<td>Có chứng từ đã kiểm, kỳ đủ và thiếu dữ liệu. Chứng minh báo cáo, cảnh báo và khả năng vận hành.</td>
+<td>10 F chính, 60 AC phân bổ. Demo D3, kiểm lại toàn bộ 62 F và NFR, hồ sơ theo §8. Giữ 30/04 dự phòng nghỉ.</td>
+</tr>
+</tbody></table>
+<h3>11 đợt chính và phạm vi kiểm</h3>
+<p>Trong mỗi dòng, giao <strong>toàn bộ AC-Fxx-…</strong> của các F liệt kê, gồm luồng chính, thay thế và ngoại lệ. Cột cuối là bộ kiểm tích hợp ưu tiên. Một F có đúng một đợt chính. Đánh dấu AC làm sớm bằng đợt thực hiện và đợt kiểm lại, không đếm hai lần.</p>
+<table>
+<thead>
+<tr>
+<th>Đợt</th>
+<th>Ngày làm</th>
+<th>F chính</th>
+<th align="right">AC</th>
+<th>Nguồn cần có → đầu ra kiểm được</th>
+<th>AT / NT trọng tâm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.1</td>
+<td>04–08/01</td>
+<td>F01–F06</td>
+<td align="right">93</td>
+<td>Seed, M01 → phiên, quyền, audit, mã thao tác, kiểm phiên bản và giao dịch dùng từ lần ghi đầu</td>
+<td>AT-12/14/16/21, NT-01/02/05 / AT-24 (quyền)</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>11–22/01</td>
+<td>F15–F16, F18–F24, F27–F28</td>
+<td align="right">220</td>
+<td>Quyền → nguyên liệu, đơn vị, nhà cung cấp → nhập, lô, lượng, giá trị, hạn và FEFO</td>
+<td>AT-04/05/06/20, NT-03/05/06 / AT-23 (nguồn)</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>25–29/01</td>
+<td>F07–F12, F14</td>
+<td align="right">51</td>
+<td>Lô đủ điều kiện → món, công thức duyệt, giá, trần ngày, kiểm nhu cầu chung</td>
+<td>AT-02/14/22, NT-03/06/11, kiểm cạnh tranh thật ở 1.4</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>01–24/02</td>
+<td>F30–F31, F40–F45, F49–F51</td>
+<td align="right">83</td>
+<td>1.1–1.3 → chốt và giữ, bếp xuất, hoàn thành, hủy cơ bản, chốt sạch</td>
+<td>D1, thêm AT-22 và NT-13 / AT-23, NT-17</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>25/02–12/03</td>
+<td>F29, F32–F39</td>
+<td align="right">213</td>
+<td>Phiếu nhập, giữ, xuất → sửa nguồn, xuất khác, hao hụt, hoàn, kiểm nhanh và toàn kho</td>
+<td>AT-03–07/13/20, NT-03/05/06/15 / AT-23, NT-17</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>15–18/03</td>
+<td>F17, F57–F58, F62</td>
+<td align="right">27</td>
+<td>F18–F22 và kiểm kê → cảnh báo kho, ngưỡng và hậu kiểm làm lại</td>
+<td>AT-04/19, NT-06/12/14</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>19–26/03</td>
+<td>F46–F47, F52</td>
+<td align="right">32</td>
+<td>Giữ, xuất, ngưỡng → hủy, hoàn, đổi món, sửa bill, sáu loại sự cố, làm lại</td>
+<td>AT-03/07/09/18/19, NT-03/05/13/14 / AT-24–25, NT-18</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>29/03–02/04</td>
+<td>F48</td>
+<td align="right">9</td>
+<td>Chứng từ 1–2 → đối soát, nhập bù, bản chốt và bổ sung</td>
+<td>AT-05/08/10/11/18, NT-04/08/09/16 / AT-26, NT-18</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td>05–06/04</td>
+<td>F13, F25–F26</td>
+<td align="right">24</td>
+<td>F17/22/28–29/31/33–34 → giá và chi phí theo lô, dùng ròng và gợi ý mua</td>
+<td>AT-13/20, NT-06/07</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>07–09/04</td>
+<td>F53–F56</td>
+<td align="right">21</td>
+<td>2.4 và lịch sử điều chỉnh → doanh thu, chi phí, tiêu thụ, nhập xuất tồn và hao hụt</td>
+<td>AT-10/11/17/18, NT-07/10/13 / AT-26, NT-19</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>12–29/04</td>
+<td>F59–F61</td>
+<td align="right">15</td>
+<td>Kỳ đã đối chiếu, hạn và phiên duyệt → phân tích, nối F62, hồi quy, nghiệm thu và giao bản</td>
+<td>AT-13, NT-12/15 rồi toàn bộ AT, NT, PAR</td>
+</tr>
+</tbody></table>
+<h2>4. Bảng giao việc từng tuần</h2>
+<p>Đơn vị giờ ở cột đầu là <strong>mỗi người</strong> theo thứ tự <strong>làm phần được giao / tích hợp và rà chéo / đệm sửa lỗi</strong>. Giờ làm phần được giao gồm cả kiểm thử đơn vị, chuẩn bị dữ liệu, tài liệu và công việc nền. Giờ tích hợp đã tính cho cả hai người trong ngân sách. Khi một tuần có hai đợt, chuyển sau khi kiểm xong đầu ra trước.</p>
+<table>
+<thead>
+<tr>
+<th>Tuần và ngày</th>
+<th>Việc Người 1</th>
+<th>Việc Người 2</th>
+<th>Phụ thuộc và điểm tích hợp</th>
+<th>Đầu ra kiểm được</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01 · 29/12–03/01 · 18/4/2</td>
+<td>Chỉ dùng data-q1-q6/ (183 JSON), không nạp chồng bộ cũ. Kiểm host, replica set, transaction, nạp thử validator/index/seed và phục hồi.</td>
+<td>Khung web/API, proxy, nhánh, kiểm tự động, README, danh sách AC, mẫu thử.</td>
+<td>Cùng dựng lại trên máy thứ hai. Rà trước hợp đồng F44 và F50. Nghỉ 01/01.</td>
+<td>Danh sách chênh DB, seed chạy hai lần, kết quả giao dịch mẫu, bộ kiểm khởi động.</td>
+</tr>
+<tr>
+<td>T02 · 04–10/01 · 30/8/2</td>
+<td>F01–F03 phiên, tài khoản, Admin cuối, kiểm phiên bản, transaction, operation và lưu audit.</td>
+<td>F04–F06, UI F01–F03, phiên hỗ trợ và KDS, thử bảy vai trò, cấu hình giám sát.</td>
+<td>Dùng chung guard và nhật ký. Đo bcrypt, kiểm collation và FCV.</td>
+<td>Truy thao tác từ F06, từ chối vượt quyền, hai lệnh khóa còn ít nhất một Admin.</td>
+</tr>
+<tr>
+<td>T03 · 11–17/01 · 30/6/4</td>
+<td>F15–F16 danh mục, đơn vị, quy đổi, lịch sử, truy vấn F15.A8.</td>
+<td>F23–F24, danh bạ, tham chiếu, quyền giá, SupplierGate và biểu mẫu nhập.</td>
+<td>Tạo đủ hai đầu trước liên kết, thử ngừng đồng thời. Hoàn tất danh sách thiết bị.</td>
+<td>Ngăn liên kết sai, giữ hệ số cũ, nhập có thể không có F24.</td>
+</tr>
+<tr>
+<td>T04 · 18–24/01 · 28/10/2</td>
+<td>F18–F22 số dư, hạn chế, FEFO, phần ghi lô và giá trị của F28.</td>
+<td>F27–F28 phiếu, kiểm nhận, đối chiếu revision nhà cung cấp và ghép Workflow nhập.</td>
+<td>Cùng kiểm 2 thứ tự F23/F28, lỗi giữa lần ghi, nhập lại cùng mã.</td>
+<td>Phiếu nháp không tăng tồn. Hai lô đạt truy được về dòng gốc. Lô cách ly loại khỏi khả dụng.</td>
+</tr>
+<tr>
+<td>T05 · 25–31/01 · 28/8/4</td>
+<td>F10–F11 quy đổi, duyệt và hiệu lực công thức, F14 cộng nhu cầu và đọc F22.</td>
+<td>F07–F09, F12, F14 trên web, ảnh, lịch ngừng, giá và trần Manager xác nhận.</td>
+<td>Ghép nhập → bán được. F14 chỉ đọc. Chốt dữ liệu D1 và công thức dùng chung.</td>
+<td>500 g không đáp ứng đơn cần 600 g dù từng món đủ. Tách hết suất, chưa đặt trần và chưa rõ nguồn.</td>
+</tr>
+<tr>
+<td>T06 · 01–07/02 · 16/6/2</td>
+<td>F30–F31 hợp đồng giữ → xuất, FEFO, kiểm khóa và giá lô.</td>
+<td>F40–F43 danh sách, nháp, giảm/tặng, kiểm đơn, F46.A1.</td>
+<td>Cả hai kiểm F42 với F14, lập bộ thử F44/F50 và ghi điểm tiếp tục trước nghỉ từ 04/02.</td>
+<td>Bỏ nháp sạch không ghi đơn, giữ hay suất. Có ca đơn nhiều dòng dùng chung.</td>
+</tr>
+<tr>
+<td>T07 · 08–14/02 · 0/0/0</td>
+<td>Nghỉ dự kiến.</td>
+<td>Nghỉ dự kiến.</td>
+<td>Không ghép mã, không tổ chức demo hay xếp trực bắt buộc.</td>
+<td>Giữ nguyên bản đã kiểm của T06.</td>
+</tr>
+<tr>
+<td>T08 · 15–21/02 · 28/10/2</td>
+<td>Ghép F30/F31 với F49–F51, nhận toàn đơn, xuất, sự cố F52.A1 và tra lần ghi.</td>
+<td>F44–F45 tiền, bill, suất, số phục vụ, hàng chờ, F44.E2, hủy và hoàn cơ bản F46.</td>
+<td>Cùng chạy từ F28 tới F51, hai quầy tranh suất, hết hạn giữa giữ và xuất. Bắt đầu đo trên cloud.</td>
+<td>Một lần chốt, một lần xuất. Mất phản hồi truy được. Thiếu nguồn không xuất dở.</td>
+</tr>
+<tr>
+<td>T09 · 22–28/02 · 26/12/2</td>
+<td>Đến 24/02 kiểm tồn, UPS, 4G, restore D1. Từ 25/02 làm F29 sửa nhập.</td>
+<td>F48 ngày sạch, qua ngày, đo POS/KDS, dẫn D1. Từ 25/02 làm F32, F35.</td>
+<td>22–24/02 mỗi người 14/9/1, 25–26/02 mỗi người 12/3/1. Dùng chứng từ D1 cho 2.1.</td>
+<td>Biên bản D1, bảng tiền–giữ–xuất, ca sửa nguồn và tra xuất đầu tiên.</td>
+</tr>
+<tr>
+<td>T10 · 01–07/03 · 30/8/2</td>
+<td>F29.A7/A22 và các nhánh còn lại, F34 sai lô, chênh ngoài phiên và cặp điều chỉnh.</td>
+<td>Hoàn thiện F32, F33, F35. F36 tạo phiên, phạm vi và khóa.</td>
+<td>Ghép sửa nguồn với giá trị lô và sổ biến động. Kiểm hủy trả giữ trong khóa.</td>
+<td>Truy nguồn gốc và bản sửa, không trừ hao hụt hai lần, khóa chặn nhập/giữ mới/xuất đúng phạm vi.</td>
+</tr>
+<tr>
+<td>T11 · 08–14/03 · 28/10/2</td>
+<td>F38–F39 đối chiếu, kiểm lại phiên bản, duyệt đồng bộ và xử lý giữ thiếu.</td>
+<td>F36–F37 đếm, gửi/trả, UI F38–F39 và mẫu kiểm nhanh, cuối ngày.</td>
+<td>Chạy lại F08/14/18/21/30/31 với F36 thật, kiểm F28 và F50 khi khóa.</td>
+<td>Đếm cả hàng giữ, duyệt chỉ gỡ khóa phiên. Thiếu sau đếm phải xử lý, không tự hủy đơn.</td>
+</tr>
+<tr>
+<td>T12 · 15–21/03 · 28/8/4</td>
+<td>F17, F57–F58, F62 phần kho. Ngày 19/03 bắt đầu F52 và liên kết kho.</td>
+<td>F62 màn hình chung, chính sách và hậu kiểm Kitchen. Ngày 19/03 bắt đầu F46.</td>
+<td>15–18/03 mỗi người 22/7/3, 19/03 dùng 6/1/1. Thử đổi ngưỡng đúng giờ, chạy lại job.</td>
+<td>Chặn lô ngay tại lệnh, cảnh báo ≤5 phút, Manager công bố chính sách trước làm lại.</td>
+</tr>
+<tr>
+<td>T13 · 22–28/03 · 28/10/2</td>
+<td>F52, F31.A5, xác minh và lũy kế ngưỡng, khôi phục F62.A1, sửa tiến độ Kitchen.</td>
+<td>F46–F47, F44.A4–A5, đổi món F46.A5, thay bill và hoàn theo nguồn.</td>
+<td>Chạy cả hai thứ tự F46/F50, trước và sau F51, đúng/vượt ngưỡng, lỗi một nguồn F62.</td>
+<td>Một bill hiệu lực, một xuất mỗi lần làm lại, đơn 0đ liên kết đúng, không chiếm suất mới.</td>
+</tr>
+<tr>
+<td>T14 · 29/03–04/04 · 24/12/4</td>
+<td>F48.A4 đối chiếu lô, bếp, giấy và khóa. Dẫn kiểm phục hồi và chuẩn bị D2.</td>
+<td>F48.A2–A4, F47.A2/A4, nghĩa vụ tiền, bản bổ sung và giao diện điều kiện chặn.</td>
+<td>Ghép từ D1 qua kiểm kê và ngoại lệ, lỗi nguồn khi chốt, chạy D2 ngày 02/04.</td>
+<td>Bản chốt gốc nguyên vẹn, nhập bù không nhân đôi. Biên bản đánh giá thử và danh sách điều kiện thiếu.</td>
+</tr>
+<tr>
+<td>T15 · 05–11/04 · 30/8/2</td>
+<td>F25–F26 đối chiếu giá và dùng ròng. Từ 07/04 làm F55–F56 theo lô và tổn thất.</td>
+<td>F13 giá vốn và lãi dự kiến. Từ 07/04 làm F53–F54 tiền, chi phí, tiêu thụ và dữ liệu tạm tính.</td>
+<td>05–06/04 mỗi người 12/3/1, 07–09/04 dùng 18/5/1. Đọc cùng kỳ đã có sửa, hoàn, nhập bù.</td>
+<td>Tái tính từ chứng từ, tách VAT, tiền và doanh thu. Đo độ trễ báo cáo và tải cùng POS.</td>
+</tr>
+<tr>
+<td>T16 · 12–18/04 · 23/7/2</td>
+<td>F59, F61, hạn, lượng dùng, nguồn cung, kết quả thiếu một phần.</td>
+<td>F60, F62 phần phân tích, chuỗi hai chiều và đính chính.</td>
+<td>Kiểm F62.A2/A3/E2 trên cả ba nguồn, chạy lại sau sửa. Dừng thêm tính năng 15/04, dự phòng nghỉ 16/04.</td>
+<td>Giải thích từng cảnh báo từ phiên nguồn. Bản ứng viên có bảng thiếu AC theo từng F.</td>
+</tr>
+<tr>
+<td>T17 · 19–25/04 · 2/24/14</td>
+<td>Đo tải, explain, lỗi ghi, backup 14 giờ, phục hồi, đối chiếu DB và sửa lỗi.</td>
+<td>Hồi quy 62 F, giao diện Edge/tablet, số liệu kỳ vọng, hoàn thiện dữ liệu D3 và sửa lỗi.</td>
+<td>Cùng tổng duyệt AT-01–26, NT-01–19, 47 NFR, PAR-01–08. Đổi người cài lại và chạy D3 ngày 23/04.</td>
+<td>Báo cáo đạt, lỗi, thiếu chứng cứ theo mã. Bản ứng viên, kết quả phục hồi và danh sách sửa ưu tiên.</td>
+</tr>
+<tr>
+<td>T18 · 26–30/04 · 8/8/16</td>
+<td>Sửa lỗi còn lại, thử nâng/hạ bản, hướng dẫn DB, giám sát và phục hồi.</td>
+<td>Chốt mẫu demo, sửa lỗi, hướng dẫn từng vai trò, ghi chú phiên bản và biên bản.</td>
+<td>26–27/04 sửa, 28/04 kiểm lại bản cuối, 29/04 bàn giao. Chừa 30/04 nghỉ.</td>
+<td>Người kia dựng được từ gói giao, chạy lại luồng chính và ngoại lệ. Giao kèm kết quả thực, rủi ro và việc còn mở.</td>
+</tr>
+</tbody></table>
+<h2>5. Tích hợp và chuẩn bị demo</h2>
+<h3>Điểm nối bắt buộc</h3>
+<p>Ưu tiên quy tắc chung và UC của §1. Đối chiếu kiến trúc, NFR và hợp đồng cùng phiên bản. Các sơ đồ chưa cập nhật không quyết định hành vi.</p>
+<table>
+<thead>
+<tr>
+<th>Điểm ghép và người dẫn</th>
+<th>Căn cứ</th>
+<th>Cùng kiểm tại mốc ghi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T04–05 · Người 1 dẫn, Người 2 rà</td>
+<td>F28, ghi nhập, F14, DC-INV-07/08/09</td>
+<td>Phiếu, lô, số dư, lượng, giá trị, hạn chế và hao hụt đầu vào cùng thành công. Chỉ lô hợp lệ vào FEFO. F28 cung cấp nguồn mới, không tự xác nhận đã bù giữ. Giữ giá, quy đổi và phiên bản lịch sử từ ngày đầu.</td>
+</tr>
+<tr>
+<td>T08 · Người 2 dẫn, Người 1 rà</td>
+<td>F44, thu tiền, lớp giữ kho, DC-SL-04/05, DC-INV-11</td>
+<td>Sau kiểm F42, xác nhận tiền hoặc Không phải thu hợp lệ. Một transaction ghi đơn, bill, phân bổ, giữ, suất, số phục vụ và hàng chờ. Không mở transaction khi đợi khách. Không giảm tồn sổ tại F44.</td>
+</tr>
+<tr>
+<td>T08–09 và T13 · Người 1 dẫn, Người 2 rà</td>
+<td>F50, tiếp nhận, lớp bếp, DC-KT-02, DC-INV-12</td>
+<td>F50 kiểm phiên, công thức hiệu lực, toàn đơn gồm đồ uống, cộng lại giữ hợp lệ của chính đơn đúng một lần. Qua F31, chuyển giữ thành xuất FEFO, trả giữ dư và ghi tiếp nhận đồng bộ. Thiếu nguồn dừng cả đơn, báo F52.A1 riêng. F51 chỉ ghi tiến độ.</td>
+</tr>
+<tr>
+<td>T09 và T14 · Người 2 dẫn, Người 1 rà</td>
+<td>F48, chốt, lớp đối soát, DC-SL-10/11</td>
+<td>Kiểm lại phiên bản ngày, tiền thực, đơn, tiến độ, giữ, xuất và khoản chặn. Tách chốt ngày với duyệt kiểm kê. Sau chốt thêm bản liên kết. Nhập bù phần đã làm không tạo lại phiếu bếp.</td>
+</tr>
+<tr>
+<td>T12–16 · Người 2 dẫn, Người 1 rà</td>
+<td>F60, phân tích, lớp báo cáo, DC-INV-04, DC-KT-07, DC-FR-06/07/08</td>
+<td>F62 một màn hình theo KT-Q01-A. Inventory ghi tồn/hạn, Kitchen ghi chính sách và hậu kiểm, Finance &amp; Reporting ghi cảnh báo phân tích. Hỏng một nguồn phải nhận ra phần thiếu, không cho xem tiền quá quyền hay lặp lần xuất.</td>
+</tr>
+</tbody></table>
+<h3>Sự cố lô theo Q1–Q6 và R1–R7</h3>
+<table>
+<thead>
+<tr>
+<th>Tuần và ca</th>
+<th>Người 1</th>
+<th>Người 2</th>
+<th>Điểm kiểm chéo và bằng chứng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T04, T06, T08, T11 · AT-23 / NT-17</td>
+<td>F21 chặn và bảo vệ nguồn, F30 tự xét lại khi nhập hoặc kiểm kê F39.</td>
+<td>F44 và F50 tranh cùng 300 g, đảo thứ tự, thử lỗi sau nhập 150 g.</td>
+<td>Người 2 rà. Không tự ưu tiên đơn, không giữ đôi, chỉ báo đủ sau ghi. D1 chạy với nhập, T11 thêm kiểm kê.</td>
+</tr>
+<tr>
+<td>T08 và T13 · AT-24</td>
+<td>F31 lưu dòng xuất và giới hạn cấp thay theo A7/A8.</td>
+<td>F52 kiểm phiên Head Chef, Kho cấp và gửi lại cùng mã.</td>
+<td>Người 1 rà. Xuất 300 g, dùng 120 g, hỏng 180 g, đã thay 80 g thì tối đa thêm 100 g nếu còn nhu cầu. Không ghi hao hụt lần hai.</td>
+</tr>
+<tr>
+<td>T13–14 · AT-25 / NT-18</td>
+<td>Kiểm nguồn, liên kết lần xuất cũ với lần làm lại, thử sửa đồng thời.</td>
+<td>F52.A9/A10, F46.A6 và F47. Staff/Manager xác nhận, chỉ Manager đính chính.</td>
+<td>Người 2 rà. Chưa rõ thì chặn. Đã giao thì ghi nhận để theo dõi. Chưa giao thì làm lại khi đủ nguồn, thiếu đã xác minh thì hủy đúng phần và mời chọn lại. Giữ lịch sử món gốc.</td>
+</tr>
+<tr>
+<td>T14–17 · AT-26 / NT-19</td>
+<td>F48.A5, kiểm trước/sau chốt và đo tải PAR-01/05.</td>
+<td>F53–56 tính lại theo nguồn, đối chiếu báo cáo và tiền.</td>
+<td>Người 1 rà. Chỉ năm loại nguồn POS được lập bổ sung. Thay đổi riêng kho không tạo bổ sung POS. D2 kiểm chốt, D3 kiểm kỳ và tải.</td>
+</tr>
+</tbody></table>
+<p>Trước D1 lưu hai thứ tự cạnh tranh. Trước D2 sao chép đơn giao một phần, chuẩn bị bản trước và sau đính chính. Trước D3 cố định số kỳ vọng rồi chạy lại C01–C12 theo kiến trúc, kể cả C11 từ chối sai quyền. T18 đổi người phục hồi và kiểm lại lỗi đã sửa.</p>
+<p><strong>Quy tắc kỹ thuật chung.</strong> Dùng cùng MongoDB session cho các tác động bắt buộc của một lệnh, transaction ngắn và kiểm <code>expectedRevision</code>. Chỉ lấy gate cần thiết theo thứ tự kho → nhà cung cấp tăng theo ID → hiệu lực món theo mã → món/ngày theo ngày và mã → ngày nghiệp vụ → hồ sơ theo ID ổn định. Gate Admin thuộc giao dịch riêng. Cùng <code>operationId</code> và nội dung trả kết quả cũ, khác nội dung thì từ chối. Đổi mã vẫn kiểm trùng theo nguồn. Khi chưa rõ commit, tra mã và chứng từ trước khi thử lại. Thử lỗi từng bước F28/F39/F44/F50/F48, bắt buộc không ghi dở.</p>
+<h3>Ba lần demo có biên bản</h3>
+<p>Mỗi lần dùng một bản đã định danh và dữ liệu mẫu có thể tạo lại. Trước demo, Người 1 sao lưu đầy đủ và phục hồi cô lập, Người 2 đối chiếu số kỳ vọng, vai trò, màn hình và thiết bị. Đổi người kiểm bằng chứng và chạy lại ca lỗi sau sửa. Mốc giữa các tuần là kiểm nội bộ trên từng phần.</p>
+<table>
+<thead>
+<tr>
+<th>Mốc và người chịu trách nhiệm</th>
+<th>Chuẩn bị riêng</th>
+<th>Luồng thành công và ngoại lệ phải trình diễn</th>
+<th>Điều kiện kết luận</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>D1 · 24/02</strong> Người 2 dẫn, Người 1 kiểm</td>
+<td>19/02 tạo lô 150 g hết hạn trước và 350 g hết hạn sau, món 100 g/phần, trần 3. 22–23/02 dựng hai quầy, KDS, hai ngày cùng số 001, phục hồi, thử tải và ngắt mạng.</td>
+<td>Nhập → duyệt món và trần → nháp 2 phần còn tự do 500 g → thu còn tự do 300 g, giữ 200 g, còn 1 suất → nhận xuất 150 + 50 g, tồn 300 g, giữ 0 → hoàn thành không xuất lại → chốt sạch. Chạy nhánh riêng tranh suất cuối, lô hết hạn, thiếu nguồn đã thu, hủy/hoàn cơ bản, mất phản hồi và nạp lại KDS.</td>
+<td>AT-01–08, 12, 14–17, 20–22 và NT-01–06, 09–11, 13 theo phần đã có. Đo 4G, UPS, tải và phục hồi. Ghi riêng ca cần F36, F39, F46–F48 đầy đủ hoặc báo cáo.</td>
+</tr>
+<tr>
+<td><strong>D2 · 02/04</strong> Người 1 dẫn, Người 2 kiểm</td>
+<td>29–31/03 sao chép dữ liệu thử D1 sang kỳ mới có kiểm nhanh, kiểm toàn kho, ngưỡng, bill thay, đơn giấy và hai lần làm lại. 01/04 phục hồi và diễn tập tranh chấp.</td>
+<td>Chạy lại D1 qua F36, F39. Hủy trước nhận trả giữ và suất ngày gốc, hủy sau nhận không tự tăng kho. Đổi món thất bại không đảo khoản hoàn. Trước F51 xuất làm lại lúc bắt đầu, sau F51 chỉ xuất khi nhận đơn làm lại 0đ. Kiểm đúng ngưỡng, vượt lũy kế, mất rồi phục hồi một mục hậu kiểm. Nhập bù, chốt, bổ sung sau chốt.</td>
+<td>Rà AT-01–26, NT-03–09, 12–16 theo phạm vi. Tách riêng phần NT-07/15 và AT-13 chờ giai đoạn 3. Chỉ đề nghị thử có kiểm soát khi tiền, kho, quyền, chốt, phục hồi đều có bằng chứng.</td>
+</tr>
+<tr>
+<td><strong>D3 · 23/04</strong> Người 2 dẫn, Người 1 kiểm</td>
+<td>19–22/04 chốt bộ 90 ngày có hoàn, thu muộn, sửa giá, tồn cách ly, ngày thiếu, kiểm nhanh và đính chính. Dựng bản sạch, sao lưu và phục hồi, đo tải kèm báo cáo.</td>
+<td>Chạy từ nhập đến F48 rồi truy số F13, F25–26, F53–56 về phiếu. Kiểm F59 giữ kết quả đủ căn cứ khi một nguyên liệu thiếu. F60 chỉ dùng phiên toàn kho cuối ngày đã duyệt, không bù chéo thiếu/thừa, giữ chênh dưới ngưỡng, ngắt chuỗi ngày thiếu, tính lại khi sửa. F61 không quy lỗi nhà cung cấp khi thiếu lô.</td>
+<td>Đối chiếu F62 và đầy đủ ma trận §6. Chạy lại phần chịu ảnh hưởng trên bản giao 28/04, kể cả khôi phục nếu bản hoặc dữ liệu đổi. Ghi rõ yêu cầu chưa đủ kỳ đo.</td>
+</tr>
+</tbody></table>
+<p><strong>Ca tiền bắt buộc xuyên D1–D3.</strong> B là tổng bill sau giảm và VAT, R là số tiền mặt cần thu, D = R − B. Bill 44.500đ thu 44.000đ, 44.501đ thu 45.000đ. Nếu đã thu đủ rồi hủy phần còn 34.500đ thì hoàn 11.000đ. Bill 432đ xác nhận Không phải thu do làm tròn vẫn ghi 400đ doanh thu, 32đ VAT và D = −432đ, không ghi thu giả. Phân biệt chưa biết tiền, khai báo 0đ và Manager xác minh 0đ. Tiền chưa rõ chặn chốt. F47.A2 chỉ gỡ khoản thiếu đúng quyết định. Tiền mặt ròng lấy từ thu gốc cộng thu bổ sung trừ thực hoàn.</p>
+<h2>6. Ma trận kiểm chứng và bằng chứng</h2>
+<p>Mỗi phiếu việc ghi F, nhánh A/E, AC, quyết định và mã AT/NT/NFR liên quan, vai trò, dữ liệu trước/sau, bước thực hiện, kết quả mong đợi/thực tế, phiên bản, môi trường, thời điểm, mã thao tác/chứng từ, liên kết bằng chứng, người chạy và người rà. Dùng bốn trạng thái <strong>Chưa chạy, Đạt, Không đạt, Chưa đủ điều kiện kết luận</strong>. Chỉ đóng F khi toàn bộ AC, kể cả nhánh kiểm lại, có kết quả đạt trên bản thích hợp. Không suy đạt từ thiết kế, số lượng JSON hay demo.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm kiểm và thời gian</th>
+<th>Người thực hiện / rà</th>
+<th>Tiêu chí và bằng chứng cần giữ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SEC-01–08, AUD-01–04 · T02 rồi từng đợt</td>
+<td>Người 1 / Người 2</td>
+<td>Bảy vai trò cố định, 0–7 tài khoản/nhân viên, một vai trò/tài khoản, không cộng hay cấp riêng, F05 chỉ đọc. F03.A13 tự sửa liên hệ. Staff/Manager tại quầy. Admin hỗ trợ chỉ đọc trong quyền đích, chặn nếu cả hai nơi ghi audit lỗi. KDS theo ca không xem tiền. Thử sai mật khẩu, mốc 5/30/15 phút, polling không kéo phiên, thu hồi, HTTPS/TLS, cookie HttpOnly/Secure/SameSite, CSRF, giới hạn tần suất HTTP, log không lộ bí mật.</td>
+</tr>
+<tr>
+<td>INT-01–10, MNT-01–04 · mỗi PR và T09/14/17</td>
+<td>Cả hai đổi vai</td>
+<td>Gọi trực tiếp sai quyền, nguồn đổi tại lần ghi, gửi lại cùng/khác mã, tranh chấp hai thứ tự, rollback, ảnh/audit/email chậm ngoài transaction. Lưu bảng đối chiếu lượng, giá trị, tiền và bằng chứng không trùng. Khởi động lại không reset cấu hình hoặc chạy chồng. Job 1 phút kích hoạt lịch chính sách làm lại và cấu hình F59/F60, F58 xét hiệu lực ngay khi đọc. Kiểm phụ thuộc trước mỗi bản phát hành, xử lý lỗi nghiêm trọng.</td>
+</tr>
+<tr>
+<td>MongoDB P2-VER-01 · T01–02, T04, T08–09, T15–17</td>
+<td>Người 1 / Người 2</td>
+<td>Trên host đích đo bcrypt cost, thử từ 12, kiểm collation không phân biệt hoa thường cho <code>roles.displayName</code> và FCV hỗ trợ 6 partial index có <code>$in</code>. Kiểm validator bằng BSON thật và dữ liệu restore. Lưu <code>explain(&quot;executionStats&quot;)</code> cho truy vấn dùng index tối ưu của cả 8 Owner dưới PAR-01, gồm F15.A8, FEFO, giữ, hàng chờ và <code>idx_csi_open_status</code>. Ghi index dùng, số khóa/bản ghi đã đọc và độ trễ. Đối chiếu 73 hợp đồng theo đợt và chạy AT-01–26. Chỉ đề nghị chỉnh index sau số đo và thử cạnh tranh.</td>
+</tr>
+<tr>
+<td>PER-01–05, PAR-01/05 · T08–09 đo sớm, T12–17 đo đủ</td>
+<td>Người 2 / Người 1</td>
+<td>5 thiết bị gồm 1 POS, 1 KDS, 3 máy nghiệp vụ, tối đa 2 máy mở báo cáo. 90 ngày, 9.000 đơn, 54.000 dòng có đủ liên kết. Mỗi lượt ≥20 phút, mỗi phút 2 F42 và 2 F44, bếp nhận/hoàn thành tương ứng, kho hoạt động, polling thử 3 giây. So cùng tải khi không/có báo cáo và khi dump 14 giờ. Ghi mẫu, mạng, thông lượng, lỗi, timeout và p95 từng thao tác từ trình duyệt.</td>
+</tr>
+<tr>
+<td>Ngưỡng PAR-01/05 · D1 đến D3</td>
+<td>Người 2 / Người 1</td>
+<td>p95 F42 ≤4 giây, F44 ≤5 giây, mở báo cáo ≤10 giây cho kỳ đến 30 ngày, ≤20 giây cho kỳ dài hơn đến 3 tháng. Lỗi kỹ thuật ≤2%, p95 POS tăng ≤35% khi có báo cáo và vẫn đạt ngưỡng, không giao dịch trùng/dở. Đo riêng độ trễ hiển thị KDS ≤10 giây, khả dụng ≤20 giây, F53–56 ≤2 phút, F57–58 ≤5 phút, F59–61 ≤15 phút từ khi đủ căn cứ. Hết hạn phải chặn ngay.</td>
+</tr>
+<tr>
+<td>AVL-01–06, PAR-02/03/04/08 · T02 chuẩn bị, T08–18 theo dõi</td>
+<td>Người 1 / Người 2</td>
+<td>Thử 4G thật ≤5 phút từ phát hiện khi 4G khả dụng, kiểm lại POS và bếp. UPS đủ POS, KDS, thiết bị mạng ≥15 phút ở tải thật và dự phòng công suất ≥20%. Không xác nhận offline. Theo dõi ngoài cửa hàng mỗi 5 phút, lỗi 2 lần liên tiếp báo ≤15 phút. Thử email lỗi, Manager tiếp nhận ≤30 phút trong giờ và ≤120 phút ngoài giờ. Lưu giờ phục vụ, gián đoạn và đối chiếu giao dịch.</td>
+</tr>
+<tr>
+<td>BAK-01–05, PAR-04/06 · T01 thử khả năng, trước mỗi demo và chuyển dữ liệu</td>
+<td>Người 1 / Người 2</td>
+<td>Full <code>mongodump --oplog --archive --gzip</code> 02:00 và 14:00 Asia/Bangkok, ảnh Cloudinary và manifest 05:00. Kiểm checksum, mã hóa, sao chép độc lập, đối chiếu audit dự phòng riêng. Cảnh báo sớm tuổi bản hợp lệ 18/36 giờ. RPO giao dịch và audit ≤24 giờ, ảnh ≤48 giờ. Restore toàn bộ cô lập bằng <code>mongorestore --archive --gzip --oplogReplay</code>. RTO quầy/bếp/tiền ≤4 giờ, phần khác ≤8 giờ.</td>
+</tr>
+<tr>
+<td>Kiểm sau khôi phục và lưu giữ · T09/14/17–18</td>
+<td>Người 2 / Người 1</td>
+<td>So index, lịch sử, ảnh, audit, khóa kiểm, đơn, giữ, xuất, giá trị và tiền. Diễn tập thu hồi phiên cũ kể cả KDS, kiểm quyền và đối soát trước mở ghi. Kiểm bằng dữ liệu giả lập mốc lưu chứng từ ≥5 năm, audit ≥12 tháng, bản sao 30 ngày, chặn dọn khi còn tham chiếu hoặc điều tra. Lên lịch diễn tập hàng tháng khi vận hành.</td>
+</tr>
+<tr>
+<td>UX-01–05, PAR-07 · T05/09/14/17</td>
+<td>Người 2 / Người 1</td>
+<td>Windows 11 Chrome 1366×768 cho POS/quản lý, KDS chạm 1920×1080. Cuối kỳ thêm Edge Windows 11 1920×1080 và tablet Android Chrome ngang 1280×800. Thử chạm, bàn phím, tiêu điểm, nhãn, nội dung dài, dữ liệu cũ, lỗi nhập và JPEG/PNG/WebP tối đa 2 MB, giả định dạng, thay ảnh lỗi. Ghi phiên bản, vùng hiển thị và kết quả riêng.</td>
+</tr>
+</tbody></table>
+<p><strong>Danh sách kiểm FCV.</strong> Sáu index có bộ lọc một phần dùng <code>$in</code> trong JSON là <code>idx_audit_non_success_occurred</code>, <code>idx_audit_storage_issue_occurred</code>, <code>idx_sres_open_lot</code>, <code>idx_sres_open_ing</code>, <code>idx_csi_open_status</code> và <code>idx_ko_queue_active</code>. Kiểm cả khả năng tạo và việc truy vấn dùng đúng điều kiện lọc. Riêng F15.A8 phải tìm tham chiếu ở mọi trạng thái trước khi đổi mã hoặc đơn vị cơ sở. Thử lại sau khi có công thức, giữ, xuất, kiểm kê và cấu hình phân tích. Không suy ra chưa từng có tham chiếu chỉ từ tập đang mở.</p>
+<p><strong>Bằng chứng theo tháng.</strong> Chuẩn bị ghi nhận từ T02, thử đường POS–KDS từ T08. Tổng hợp tháng 3 vào 01/04 nếu có đủ thời gian đo và giao dịch đối chiếu trên môi trường phù hợp. Sẵn sàng ≥99% trong giờ phục vụ tính theo tháng, kể cả bảo trì trùng giờ. Số liệu demo chỉ dùng đánh giá môi trường demo. Chưa được phép thử thực tế hoặc thiếu kỳ đo thì ghi chưa đủ điều kiện, bàn giao nhật ký cùng lịch đo tiếp. Không dùng vài buổi diễn tập để công nhận chỉ tiêu tháng.</p>
+<h2>7. Kiểm tra sức chứa và xử lý nguy cơ trễ</h2>
+<h3>Lịch làm việc giả định</h3>
+<p>Mỗi người làm 8 giờ/ngày, thứ Hai đến thứ Sáu, 40 giờ/tuần đầy đủ. Từ thứ Ba 29/12 đến thứ Sáu 30/04 có 123 ngày lịch, gồm 89 ngày trong tuần làm việc. Tạm trừ <strong>10 ngày/người</strong> gồm 01/01, 04–12/02 (7 ngày làm việc dự phòng Tết), 16/04 và 30/04. Đây là khoản dành cho nghỉ, chưa xác nhận lịch nghỉ thực tế của nhóm. Mỗi người còn <strong>79 ngày, 632 giờ</strong>. Chưa tính làm thêm, cuối tuần hoặc người hỗ trợ thứ ba. Xác nhận lại thời gian thực tế khi bắt đầu, điều chỉnh đệm tương ứng.</p>
+<table>
+<thead>
+<tr>
+<th>Khoảng</th>
+<th align="right">Ngày mỗi người</th>
+<th align="right">Giờ nhóm</th>
+<th align="right">Việc được giao</th>
+<th align="right">Tích hợp, rà chéo</th>
+<th align="right">Đệm</th>
+<th>Kiểm soát mốc</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chuẩn bị</td>
+<td align="right">3</td>
+<td align="right">48</td>
+<td align="right">36</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td>31/12 kiểm khả năng dựng lại</td>
+</tr>
+<tr>
+<td>Giai đoạn 1</td>
+<td align="right">31</td>
+<td align="right">496</td>
+<td align="right">348</td>
+<td align="right">114</td>
+<td align="right">34</td>
+<td>24/02 D1</td>
+</tr>
+<tr>
+<td>Giai đoạn 2</td>
+<td align="right">27</td>
+<td align="right">432</td>
+<td align="right">300</td>
+<td align="right">102</td>
+<td align="right">30</td>
+<td>02/04 D2</td>
+</tr>
+<tr>
+<td>Giai đoạn 3 đến 15/04</td>
+<td align="right">9</td>
+<td align="right">144</td>
+<td align="right">106</td>
+<td align="right">30</td>
+<td align="right">8</td>
+<td>15/04 đủ tính năng</td>
+</tr>
+<tr>
+<td>19–23/04</td>
+<td align="right">5</td>
+<td align="right">80</td>
+<td align="right">4</td>
+<td align="right">48</td>
+<td align="right">28</td>
+<td>23/04 D3</td>
+</tr>
+<tr>
+<td>26–30/04</td>
+<td align="right">4</td>
+<td align="right">64</td>
+<td align="right">16</td>
+<td align="right">16</td>
+<td align="right">32</td>
+<td>29/04 giao bản</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td align="right"><strong>79</strong></td>
+<td align="right"><strong>1.264</strong></td>
+<td align="right"><strong>810</strong></td>
+<td align="right"><strong>318</strong></td>
+<td align="right"><strong>136</strong></td>
+<td><strong>632 giờ/người</strong></td>
+</tr>
+</tbody></table>
+<p>Đệm chiếm 10,8% giờ sau nghỉ. Trước khi dừng thêm tính năng chỉ có 76 giờ đệm. Giữ 60 giờ cuối cho lỗi và bàn giao. Mỗi người có 405 giờ làm phần được giao, 159 giờ ghép và kiểm, 68 giờ đệm. Ví dụ T08, mỗi người có 28 giờ làm phần riêng, 10 giờ cùng tích hợp, 2 giờ phòng lỗi. Không xếp thêm một ngày demo bên ngoài quỹ giờ.</p>
+<h3>Ước lượng theo khối việc</h3>
+<p>Đây là trần phân bổ để kiểm tra bằng tiến độ thực, chưa có số liệu năng suất của nhóm. Trong 810 giờ, 36 giờ dành dựng nền và 20 giờ hoàn thiện gói cuối. Còn <strong>754 giờ</strong> làm luồng, giao diện và kiểm thử tại chỗ, trung bình 12,2 giờ/F. Giả định dùng lại được xác thực, bảng và biểu mẫu, toán tiền, truy vết, bộ mẫu và kiểm thử tham số hóa. Nếu phải xây lại các phần dùng chung theo từng F, lịch rất dễ vỡ.</p>
+<table>
+<thead>
+<tr>
+<th>Đợt</th>
+<th align="right">Xử lý nghiệp vụ, dữ liệu và API</th>
+<th align="right">Giao diện, mẫu và kiểm thử tại chỗ</th>
+<th align="right">Ghép và kiểm</th>
+<th align="right">Đệm</th>
+<th align="right">Tổng giờ nhóm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.1</td>
+<td align="right">34</td>
+<td align="right">26</td>
+<td align="right">16</td>
+<td align="right">4</td>
+<td align="right">80</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td align="right">66</td>
+<td align="right">50</td>
+<td align="right">32</td>
+<td align="right">12</td>
+<td align="right">160</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td align="right">30</td>
+<td align="right">26</td>
+<td align="right">16</td>
+<td align="right">8</td>
+<td align="right">80</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td align="right">70</td>
+<td align="right">46</td>
+<td align="right">50</td>
+<td align="right">10</td>
+<td align="right">176</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td align="right">80</td>
+<td align="right">60</td>
+<td align="right">42</td>
+<td align="right">10</td>
+<td align="right">192</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td align="right">24</td>
+<td align="right">20</td>
+<td align="right">14</td>
+<td align="right">6</td>
+<td align="right">64</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td align="right">40</td>
+<td align="right">28</td>
+<td align="right">22</td>
+<td align="right">6</td>
+<td align="right">96</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td align="right">28</td>
+<td align="right">20</td>
+<td align="right">24</td>
+<td align="right">8</td>
+<td align="right">80</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td align="right">14</td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td align="right">32</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td align="right">20</td>
+<td align="right">16</td>
+<td align="right">10</td>
+<td align="right">2</td>
+<td align="right">48</td>
+</tr>
+<tr>
+<td>3.3 đến 15/04</td>
+<td align="right">28</td>
+<td align="right">18</td>
+<td align="right">14</td>
+<td align="right">4</td>
+<td align="right">64</td>
+</tr>
+</tbody></table>
+<p><strong>Đường găng</strong> đi qua môi trường có transaction và quyền → F28 sinh số dư truy được về lô → F14 xác định khả dụng → F44/F30 giữ và ghi tiền → F50/F31 xuất → F51 và F48 sạch → F29/F36–39 → cấu hình F62 → F52/F46–47 → F48 có ngoại lệ → F13/F25–26 → F53–56 → F59–61 và F62 → hồi quy, phục hồi và bàn giao. Các đợt 3.1–3.3 theo thứ tự đã duyệt dù một số truy vấn có thể đọc nguồn độc lập. Nhánh song song có thể chặn nghiệm thu là host hỗ trợ oplog, thiết bị thật, giám sát đủ kỳ và tranh chấp nguồn khi tự bù.</p>
+<p><strong>Ước lượng riêng cho R9.</strong> Thêm 33 AC so với lịch gốc. Dự trù 24 giờ công trong 318 giờ kiểm, chia đều hai người. T04 và T06 mỗi tuần 2 giờ nhóm, T08 và T11 mỗi tuần 3, T13 và T14 mỗi tuần 4, T15 và T17 mỗi tuần 3. Trong đó một lượt kiểm tay phần tăng ở mức 15 phút/AC mất 8,25 giờ, còn 15,75 giờ cho tích hợp, đo và kiểm lại. Đây là giả định dùng chung dữ liệu với các ca cũ. Giờ xây dựng tính trong từng đợt, chưa đo. Nếu không tái dùng được, báo phần vượt theo từng người ngay tại T04, T08, T11 và T13 trước khi dùng đệm. Không tự dời phạm vi.</p>
+<h3>Tuần có nguy cơ quá tải</h3>
+<p>Không tuần nào được giao vượt giờ danh nghĩa. Các tuần dưới đây có thể vượt giờ ngay khi một ca phải sửa và chạy lại. Không coi giờ đệm chưa dùng của một tuần đã qua là giờ có thể cộng cho tuần sau.</p>
+<table>
+<thead>
+<tr>
+<th>Tuần</th>
+<th>Dấu hiệu và tác động</th>
+<th>Cách xử lý trong phạm vi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01–02</td>
+<td>93 AC, tám Owner cần nền chung. Host thiếu oplog làm mất bằng chứng phục hồi cho mọi demo.</td>
+<td>Người 1 báo kết quả thử host ngày 31/12, đề nghị môi trường tương thích nếu thiếu quyền. Người 2 giữ bộ thử cục bộ. Đo thời gian hoàn tất F01/F03 ngày 08/01 để hiệu chỉnh ước lượng.</td>
+</tr>
+<tr>
+<td>T03–04 và T09–11</td>
+<td>1.2 có 220 AC, 2.1 có 213 AC, cộng 433/788. F29 có 46 AC, F38 có 39. Sửa số dư muộn làm lại kiểm kho, báo cáo và chi phí.</td>
+<td>Chia theo chứng từ như §4. Người 2 nhận cả luồng nhập và đếm, Người 1 kiểm độc lập số dư. Ngày 22/01 và 12/03 so giờ thực tế với 160 và 192 giờ, kiểm phần còn thiếu trước chuyển đợt.</td>
+</tr>
+<tr>
+<td>T08–09, T13–14</td>
+<td>F44/F50 và F46/F52/F48 tranh chấp cùng đơn. Một người chậm 1 ngày ở T08 đã vượt 2 giờ đệm cá nhân tuần đó 6 giờ.</td>
+<td>Ghép mỗi ngày bằng cùng bộ chứng từ. Chuyển phần UI, tạo mẫu hoặc đối chiếu có thể tách cho người còn thời gian. Giữ một đầu mối sửa mỗi giao dịch. Ưu tiên lỗi tiền, kho, quyền, mất dữ liệu trước trang trí demo.</td>
+</tr>
+<tr>
+<td>T15–16</td>
+<td>Chỉ có 9 ngày cho 10 F chính và phần phân tích F62. T15 chỉ dư 4 giờ nhóm. Nếu T15 tăng 20% trên 60 giờ xây dựng thì cần thêm 12 giờ, vượt đệm tuần 8 giờ.</td>
+<td>Giữ lịch sử từ T04, T08 và bộ dữ liệu có điều chỉnh từ T14. Dùng chung truy vấn theo kỳ. Kiểm lại dự báo 02/04 và 09/04, không lấy giờ hồi quy để che việc chậm.</td>
+</tr>
+<tr>
+<td>T17–18</td>
+<td>Nếu kiểm tay 15 phút mỗi AC thì một lượt 788 AC đã tốn 197 giờ (thiếu 53 giờ), vượt cả 144 giờ hai tuần cuối.</td>
+<td>Kiểm theo đợt, tự động hóa và lưu kết quả từ đầu. T17 chạy lại bộ tự động, kiểm tay ca rủi ro và đối chiếu đủ ma trận. Nếu thiếu ca hay bằng chứng thì ghi rõ, không đánh dấu đạt.</td>
+</tr>
+</tbody></table>
+<p><strong>Cách dự báo.</strong> Cuối mỗi tuần, từng người ghi giờ thực tế theo nhóm việc, AC đã có chứng cứ, lỗi chặn và giờ còn cần cho từng phiếu. So tổng còn cần, kể cả kiểm lại và bàn giao, với số ngày còn làm được của từng người × 8. Báo ngay khi một người vượt quỹ còn lại, đợt găng chậm một ngày hoặc phải lấy phần đệm T17–18 cho tính năng. Trước hết cân lại việc giữa hai người, giảm công việc trình bày lặp và dùng lại mẫu kiểm, giữ nguyên tiêu chí.</p>
+<table>
+<thead>
+<tr>
+<th>Kịch bản</th>
+<th>Tác động định lượng</th>
+<th>Quyết định cần chủ dự án duyệt nếu xảy ra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40 giờ/tuần nhưng phần xây dựng 754 giờ phát sinh 15%</td>
+<td>Tăng khoảng 113 giờ, vượt 76 giờ đệm trước 15/04 khoảng 37 giờ, ăn vào thời gian ổn định bản.</td>
+<td>Chọn bổ sung thời gian hoặc chấp thuận đổi mốc bàn giao đầy đủ. Đánh giá lại sau T04 và T09 bằng số giờ thực.</td>
+</tr>
+<tr>
+<td>Hai người chỉ có 32 giờ/tuần theo tỷ lệ ngày có mặt</td>
+<td>79 × 6,4 × 2 = 1.011,2 giờ so với 1.128 giờ công việc và tích hợp. Thiếu 116,8 giờ, cần thêm ít nhất 10 ngày làm việc đôi ở nhịp này nếu không còn đệm.</td>
+<td>Ưu tiên gia hạn để giao đủ theo thứ tự. Nếu giữ hạn 30/04, xin duyệt giao theo hai lần ở ranh giới đợt đã đạt. Phải tính lại từ thời điểm biết thiếu giờ.</td>
+</tr>
+<tr>
+<td>Hạn cố định, thiếu giờ đến cuối giai đoạn 2</td>
+<td>Riêng dời 3.3 giải phóng tối đa 64 giờ trước ổn định, không bù đủ 116,8 giờ. Cả 3.1–3.3 có 144 giờ gồm 8 giờ đệm.</td>
+<td>Phương án dự phòng cần duyệt riêng là giao phần đạt đến 2.4 cùng hồ sơ kiểm tương ứng, dời F13, F25–26, F53–56, F59–61, phần phân tích F62 và nghiệm thu toàn bộ sang lần hai. Vẫn phải kiểm điều kiện thử và bảo toàn nguồn. Không gọi lần một là nghiệm thu 62 F.</td>
+</tr>
+</tbody></table>
+<p>Lịch chính <strong>không đổi thứ tự, không dời F</strong>. Khi chưa được duyệt phương án khác, tiếp tục thứ tự gốc và báo phần chưa thể cam kết. Quyết định vận hành thử sau D2 là quyết định riêng. Dừng đề nghị mở bán nếu có ghi trùng, mất nguồn, vượt quyền, không đối soát hoặc chưa chứng minh phục hồi.</p>
+<h2>8. Gói bàn giao và điều kiện ký</h2>
+<table>
+<thead>
+<tr>
+<th>Thời điểm</th>
+<th>Phụ trách và rà chéo</th>
+<th>Nội dung bàn giao và cách kiểm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>23/04</td>
+<td>Người 2 tổng hợp, Người 1 đối chiếu</td>
+<td>Ma trận F–AC–AT–NT–NFR–PAR, kết quả D1–D3, phiên bản, môi trường, dữ liệu mẫu, danh sách lỗi theo ảnh hưởng và quyết định còn chờ.</td>
+</tr>
+<tr>
+<td>26–27/04</td>
+<td>Người 1 đóng gói, Người 2 cài lại</td>
+<td>Mã nguồn gắn phiên bản, tệp khóa, cấu hình mẫu, hướng dẫn build/chạy, nâng dữ liệu, validator/index/seed có phiên bản, kiểm lại và quay về bản tương thích. Giao bí mật qua kênh riêng được phép.</td>
+</tr>
+<tr>
+<td>28/04</td>
+<td>Người 2 chuẩn bị, Người 1 chạy độc lập</td>
+<td>Hướng dẫn bảy vai trò, ca KDS, xử lý mất phản hồi, đơn giấy, hậu kiểm, báo cáo, bộ mẫu sạch, kịch bản demo và cách đặt lại. Chạy lại từ nhập → bán → bếp → chốt → báo cáo, kiểm ca thiếu nguồn và mất phản hồi.</td>
+</tr>
+<tr>
+<td>29/04</td>
+<td>Người 1 trình vận hành, Người 2 lập biên bản, cả hai xác nhận</td>
+<td>Hướng dẫn giám sát, sao lưu, khôi phục, thu hồi phiên, đối soát, phân quyền truy cập, mốc đo tiếp. Bàn giao bản đã thử, bằng chứng, hạn chế, người xử lý và hạn xử lý từng mục mở. Chủ dự án quyết định mức chấp nhận.</td>
+</tr>
+</tbody></table>
+<p>Chỉ đề nghị nghiệm thu đầy đủ khi không còn lỗi chặn và có bằng chứng đạt toàn bộ phạm vi. Nếu còn thiếu thiết bị, quyền, kỳ đo hoặc kết quả kiểm, vẫn giao đúng hiện trạng cùng danh sách chưa đạt và lịch kiểm lại. Bàn giao tài liệu hay phần mềm không tự cấp phép vận hành thực tế.</p>
+</html>

@@ -1,0 +1,604 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIMS · NFR-AIMS-doc-lap.md</title><style>body{font:17px/1.6 system-ui;color:#192e43;max-width:1140px;margin:auto;padding:3vw}table{font-size:15px;border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #cad9e7;text-align:left;padding:10px;vertical-align:top}th,h2{background:#edf6fb;padding:12px}a{color:#09685c}code{overflow-wrap:anywhere}pre{white-space:pre-wrap}</style><nav><a href="index.html">← AIMS</a> · <a href="doc0.html">Kiến trúc</a> &nbsp; <a href="doc1.html">NFR</a> &nbsp; <a href="doc2.html">Lộ trình</a> &nbsp; <a href="doc3.html">Kế hoạch R9</a></nav><h1>Yêu cầu phi chức năng AIMS — v0.12</h1>
+<p><strong>28/12/2026 · Một điểm bán · Một kho bếp · 10 module · F01–F62</strong><br><strong>Bản tra cứu độc lập · Q1–Q6 sau R1–R7.</strong> Tài liệu làm việc, chưa công bố và chưa kiểm chứng trên hệ thống.</p>
+<h2>1. Phạm vi và cách đọc</h2>
+<p>Nhà hàng khoảng 40 m², nấu tại chỗ, phục vụ khoảng 100–200 phần/ngày. Khách gọi món và thanh toán tiền mặt tại quầy. Quầy và bếp dùng chung dữ liệu của một cửa hàng. Không yêu cầu quản trị chuỗi, chuyển kho, mẻ sơ chế, POS ngoại tuyến hoặc dự báo bằng AI.</p>
+<p>Ưu tiên kiểm luồng từ thanh toán đến bếp và kho trước khi vận hành. Đối chiếu theo từng module ở mục 10 và theo tình huống ở mục 11. Áp dụng mã PAR-01–08 tại mục 4–8. Không suy kết quả nghiệm thu từ mô tả thiết kế.</p>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi vận hành</th>
+<th>Điều kiện cần kiểm</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Khách bỏ đơn trước khi trả tiền có giữ hàng không?</td>
+<td>Bỏ Nháp chưa phát sinh tiền không tạo chứng từ, lịch sử đơn, suất chiếm hoặc giữ kho.</td>
+<td>INT-01, AUD-01</td>
+</tr>
+<tr>
+<td>Hai quầy cùng thấy suất cuối thì sao?</td>
+<td>Chỉ một lần chốt thành công. Tiền đã nhận nhưng chưa rõ kết quả phải được đối soát.</td>
+<td>INT-02–03, AVL-04</td>
+</tr>
+<tr>
+<td>Bao lâu bếp thấy đơn?</td>
+<td>Tối đa 10 giây từ lúc chốt thành công trong điều kiện PAR-05. Xuất gốc khi tiếp nhận. Cấp thay và làm lại theo INT-06.</td>
+<td>INT-06, PER-04</td>
+</tr>
+<tr>
+<td>Mất mạng hoặc mất điện thì làm gì?</td>
+<td>Kiểm kết quả cũ, chuyển 4G khi có thể, dùng giấy theo quyết định của Manager khi cần.</td>
+<td>AVL-01–06, F48.A4</td>
+</tr>
+<tr>
+<td>Mất dữ liệu có thể phục hồi đến đâu?</td>
+<td>Mục tiêu mất tối đa 24 giờ dữ liệu giao dịch và nhật ký, 48 giờ với ảnh. Cần diễn tập phục hồi và đối soát.</td>
+<td>BAK-01–05, PAR-04</td>
+</tr>
+</tbody></table>
+<p>Giữ các ngưỡng đã duyệt, tám nhóm chịu trách nhiệm dữ liệu và điều phối Application/Workflow của kiến trúc v0.13. Mã nghiệp vụ dùng bảng 10 module. Các tham chiếu cũ trong lộ trình chưa chuyển đổi không quyết định lại luồng hiện hành. Mục 7 ghi riêng giả định tải và cách áp dụng ngưỡng cho các chức năng mới.</p>
+<h3>1.1. Giới hạn phạm vi xử lý trách nhiệm nhân viên</h3>
+<p>AIMS không quản lý bảng lương, kỷ luật, tiền phạt/bồi thường hoặc tự khấu trừ lương. Vẫn nhập tổng chi phí lương theo kỳ. Sai bill/tiền phải truy được chứng từ, chuỗi thay thế, chênh lệch, tài khoản/mã nhân viên lập/sửa/xác nhận, lý do và thời điểm. Nhà hàng xử lý trách nhiệm ngoài hệ thống và tuân thủ pháp luật; không mặc nhiên buộc người lập bill chịu khoản thiếu. Quy tắc doanh thu/phân bổ/chốt thuộc UC và Business Rule, không do NFR tự đặt.</p>
+<h3>1.2. Tiền bo ngoài phạm vi quản lý</h3>
+<p>Khi khách chủ động không nhận tiền thừa và để lại cho nhân viên, khoản đó được xem là tiền bo cho nhân viên, xử lý ngoài AIMS. Đây là giới hạn phạm vi, không phải yêu cầu chất lượng hoặc chức năng quản lý tiền bo.</p>
+<p>Bill hiển thị tổng B sau giảm và VAT. POS tính tiền thừa từ tiền khách đưa trừ số tiền mặt R theo M08 §3. Khoản làm tròn R − B được lưu riêng. Tiền bo tự nguyện không làm tăng doanh thu, VAT hoặc tạo khoản hoàn.</p>
+<p>Nhà hàng tự xử lý tiền bo. Tiền chưa xác minh, thu trùng và tiền phải hoàn khi sửa bill vẫn phải đối soát.</p>
+<h2>2. Bảo mật, quyền và phiên</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SEC-01</td>
+<td>Máy chủ kiểm quyền trên mỗi yêu cầu đọc/ghi, kể cả polling, URL trực tiếp và báo cáo. Kiểm ma trận bảy vai trò: mỗi tài khoản một vai trò, không cộng quyền từ tài khoản khác của cùng nhân viên; nhân viên có thể có <code>0..7</code> tài khoản (cho phép <code>0</code> theo F03.A11), tối đa một tài khoản cho mỗi vai trò; tên đăng nhập và cặp nhân viên–vai trò là duy nhất kể cả tài khoản bị khóa; F05 chỉ tra cứu quyền cố định. Admin quản lý tài khoản bảy vai trò nhưng không duyệt nghiệp vụ; luôn giữ tối thiểu một Administrator hoạt động kể cả khi khóa đồng thời (F03.A5/E4). Manager chỉ tra cứu/cập nhật hồ sơ và khóa/mở tài khoản năm vai trò nhân viên, không quản lý tài khoản Admin/Manager hoặc đặt lại mật khẩu người khác. Kiểm phạm vi cả khi đọc lẫn ghi. F03.A13 chỉ cho phép bảy vai trò tự sửa điện thoại và email trên hồ sơ lấy từ phiên cá nhân. Từ chối phiên hỗ trợ, thiết bị và yêu cầu đổi đích hoặc trường ngoài quyền. Chỉ Staff/Manager ở POS ghi tình trạng giao trong sự cố, chỉ Manager đính chính kết luận đã rõ. Từ chối bù thủ công và mọi ghi từ phiên hỗ trợ. F05 chỉ đọc.</td>
+</tr>
+<tr>
+<td>SEC-02</td>
+<td>Không trả giá mua, chi phí/lãi hoặc báo cáo vượt phạm vi qua dữ liệu phản hồi, dù giao diện đã ẩn. Head Chef/Chef không xem chi phí/lãi; Staff chỉ xem tiền cần xử lý POS; kiểm quyền báo cáo và chứng từ theo từng F hiện hành.</td>
+</tr>
+<tr>
+<td>SEC-03</td>
+<td>Mật khẩu 8–15 ký tự ASCII được phép, không khoảng trắng, có chữ hoa và ký hiệu đặc biệt. Lưu dạng băm; không lưu/trả/log mật khẩu rõ hoặc giá trị băm. Kiểm giới hạn biên và luồng tạo/đổi/đặt lại; không thêm khóa đăng nhập chung của Admin.</td>
+</tr>
+<tr>
+<td>SEC-04</td>
+<td>Sau ba lần sai liên tiếp, chờ 5 phút; sau đó sai lại thì chờ 5 phút tiếp. Yêu cầu trong lúc chờ không kéo dài thời gian; đặt lại mật khẩu không xóa chờ. Kiểm bằng thời gian máy chủ và yêu cầu đồng thời. Bộ đếm xác minh mật khẩu nhạy cảm tuân theo F01–F03, không nhập nhằng với bộ đếm đăng nhập. Áp dụng giới hạn tốc độ yêu cầu (rate limiting) ở tầng HTTP cho endpoint đăng nhập và xác minh mật khẩu nhạy cảm để hạn chế dò mật khẩu nhiều tài khoản từ cùng nguồn.</td>
+</tr>
+<tr>
+<td>SEC-05</td>
+<td>Phiên cá nhân hết hạn sau 30 phút không thao tác; tác vụ nền không kéo dài phiên. Phiên hỗ trợ chỉ xem, tối đa 15 phút và phụ thuộc phiên Admin; nhật ký có Admin lẫn tài khoản được xem. Mọi vai trò được tự đổi mật khẩu của chính tài khoản đang đăng nhập; Admin đặt lại cho người khác. Đổi mật khẩu/thu hồi phiên có hiệu lực ở máy chủ, không chỉ xóa màn hình client.</td>
+</tr>
+<tr>
+<td>SEC-06</td>
+<td>Manager kích hoạt và thu hồi phiên thiết bị bếp theo ca. Phiên chỉ đọc hàng chờ, tiếp nhận và hoàn thành toàn đơn, báo sự cố. Kiểm hết ca và thu hồi khi màn hình đang mở. Từ chối mọi thao tác POS, duyệt làm lại, sửa kho hoặc xem tiền. Ghi thiết bị và ca riêng với Manager kích hoạt. Không áp thời hạn phiên cá nhân cho thiết bị. KDS không xác nhận giao, cấp thay, hủy hoặc hoàn. Head Chef xác minh bằng tài khoản cá nhân, Warehouse Staff xác nhận giao nguyên liệu thay thế bằng phiên cá nhân.</td>
+</tr>
+<tr>
+<td>SEC-07</td>
+<td>Bắt buộc mã hóa đường truyền HTTPS/TLS (TLS 1.2+) cho toàn bộ kết nối giữa trình duyệt với ứng dụng cloud và giữa backend với MongoDB, Cloudinary, Supabase Storage. Cookie phiên dùng HttpOnly/Secure, chính sách SameSite/CSRF phù hợp; bí mật dịch vụ chỉ ở backend, không trong mã phía trình duyệt hay nhật ký. Kiểm yêu cầu giả mạo và phiên hết hạn. Chi tiết cấu hình theo quyết định kỹ thuật, không tự chọn thuật toán hay dịch vụ mới.</td>
+</tr>
+<tr>
+<td>SEC-08</td>
+<td>Kiểm đầu vào tại máy chủ, chống nội dung thực thi ngoài ý muốn khi hiển thị tên/ghi chú và chống truy vấn được tạo từ dữ liệu không tin cậy. Kiểm chuỗi độc hại ở danh mục, hồ sơ nhân viên, NCC và ghi chú POS; kết quả không vượt quyền hoặc thực thi nội dung đó.</td>
+</tr>
+</tbody></table>
+<h2>3. Toàn vẹn, cạnh tranh và độ chính xác</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INT-01</td>
+<td>F41–F42 chỉ kiểm Nháp. F44 chốt đơn, giá, công thức, bill, thu hoặc Không phải thu, phân bổ, VAT, doanh thu, suất bán, giữ theo lô, số phục vụ, hàng chờ và kết quả trong cùng lần ghi. F44.A5 miễn suất bán. F50 ghi tiếp nhận, chuyển giữ thành xuất FEFO và ghi chi phí cùng nhau. F28 ghi nhập, lô và giá trị cùng nhau. F39 ghi điều chỉnh, hoàn tất và gỡ khóa cùng nhau. F48 chốt đúng bản nguồn. Giả lập lỗi từng điểm ghi, mọi tác động bắt buộc của thao tác phải cùng thành công hoặc cùng không ghi. Tiền đã nhận ngoài hệ thống cần đối soát khi chưa rõ kết quả. Đổi nguồn phải ghi kèm bảo vệ. Nếu lần tự bù tiếp theo lỗi, giữ hạn chế và chứng từ nguồn đã commit. Bù cả nhóm hoặc không phân bổ. Cấp bổ sung phải ghi đủ liên kết, mức đã cấp, phiếu, lượng và giá trị cùng lần. F46 đồng bộ phần còn hiệu lực ở Kitchen kể cả sau nhận. Hết phần thì loại khỏi đơn mở dù còn mốc bếp.</td>
+</tr>
+<tr>
+<td>INT-02</td>
+<td>Chống trùng theo mã thao tác và định danh nghiệp vụ. Gửi lại, nhấn hai lần, hai thiết bị hoặc mã mới cho cùng sự việc không tạo thêm đơn, giữ, xuất, thu/hoàn, chi phí hoặc bản chốt. Kết quả chưa rõ phải tra nguồn trước thử lại. Bao gồm doanh thu/phân bổ, thu bổ sung và thay bill; khác operationId vẫn kiểm một thu gốc, một bill hiệu lực, không vượt khoản thiếu/nguồn hoàn. Tác vụ nền (quét hạn/cảnh báo, bổ sung audit, tính lại phân tích) phải chống trùng theo nguồn, tránh chạy chồng khi trùng lịch hoặc có nhiều bản sao ứng dụng, và quét bù an toàn sau khi khởi động lại mà không tái tạo giao dịch bán, kho hay tiền. Kiểm trùng theo cả dòng xuất thực và phần lượng, kể cả khác sự cố. Không ghi lại nhập, cấp thay hoặc hủy khi tiếp tục xử lý.</td>
+</tr>
+<tr>
+<td>INT-03</td>
+<td>Tại F44 kiểm lại trần F08, giá F12, định lượng/công thức F11, lô và khóa sau khi xem Nháp. Hai yêu cầu tranh cùng suất hoặc nguồn cuối chỉ một yêu cầu được chốt. F46 và F50 cùng xử lý một đơn phải áp dụng kết quả đã ghi trước. Kiểm thêm xung đột F36 với nhập, giữ, xuất; F48 với phát sinh mới; <code>SupplierGate</code> giữa ngừng/xóa nhà cung cấp F23 với nhập F28, đính chính F29 hoặc liên kết F24 (gồm phiếu Nháp đã lưu chặn xóa NCC); gate nhóm Administrator giữa hai lệnh F03.A5 khóa hai Administrator hoạt động cuối; và gate hiệu lực theo mã món giữa F08/F11/F12 với F44/F50 (đơn nhiều món lấy gate cùng thứ tự để tránh bế tắc; F50 vẫn giữ cam kết nếu món bị tắt sau khi đã chốt đơn). Từ chối ghi trên phiên bản cũ. Cho F21, F39, F46, F50 và F44 cạnh tranh. Kiểm cả trường hợp sửa giao đồng thời với cấp thay hoặc làm lại. Từ chối revision cũ trước khi có tác động. Ghi WarehouseGate trước kiểm lô chưa liên kết ở F51/F48. Hai sự cố khác mã cùng đơn phải ghi kiểm incidentRevision. Cả sửa hành chính F23 cũng ghi SupplierGate, F28/F29.A7 từ chối revision đã đổi.</td>
+</tr>
+<tr>
+<td>INT-04</td>
+<td>Theo F10, cộng các dòng cùng nguyên liệu sau quy đổi, chia số phần chuẩn rồi làm tròn lên một lần mỗi phần theo g, ml hoặc cái. Tại F28 trừ lượng không đạt rồi làm tròn xuống theo lô. Lưu số gốc, hệ số và phần lẻ. Không tự tính phần lẻ là hao hụt.</td>
+</tr>
+<tr>
+<td>INT-05</td>
+<td>Giữ độ chính xác thập phân 0,001 và làm tròn nửa lên khi phân bổ theo nguồn. Tổng phần bằng tổng chứng từ. Theo M08 §3, chỉ làm tròn tiền mặt R trên tổng bill B sau giảm và VAT, phần lẻ trên 500đ lên nghìn kế tiếp, từ 500đ trở xuống làm tròn xuống. Lưu B, R và D = R − B. Khi hủy phần hoặc thay bill, đối chiếu tiền ròng với R mới, chỉ ghi biến động D một lần. Không làm tròn từng dòng, không cộng D vào doanh thu món, VAT hay thiếu quỹ. Kiểm cả B bằng 0 và B dương nhưng R bằng 0.</td>
+</tr>
+<tr>
+<td>INT-06</td>
+<td>Truy được nguồn lô, lượng, giá trị, giá bán, công thức lúc giữ và lúc xuất. F44 giữ, F50 xuất toàn đơn đúng một lần, F51 chỉ cập nhật tiến độ. Hủy trước tiếp nhận trả đúng giữ và suất ngày gốc. Sau tiếp nhận không tự hoàn kho hoặc trả suất. F52.A5 trước hoàn thành dùng phiếu xuất riêng khi làm lại. Sau hoàn thành, F44.A5 tạo đơn 0đ liên kết, chỉ F50 ghi xuất qua F31.A5. Không cộng số bán, món tặng hoặc chiếm thêm suất. Mã lần làm lại chống xuất lặp. F31.A7/A8 chỉ cấp phần hỏng chưa dùng đo tách được, không vượt nhu cầu còn thiếu, lượng hỏng chưa thay và lượng dòng gốc còn giải trình được. Không trùng phần đã làm lại. F33.A2 chỉ phân loại trong xuất, Manager xác nhận trước chốt. Lưu lượng dùng, dùng được, hỏng, đã cấp, nhu cầu thực và liên kết phân loại từng sự kiện, kiểm được trước và sau sửa.</td>
+</tr>
+<tr>
+<td>INT-07</td>
+<td>Hồ sơ đã xác nhận không sửa đè/xóa lịch sử. Đính chính, thay bill và đối soát bổ sung giữ trước/sau, nguồn, lý do, người và thời điểm; tổng báo cáo không cộng cả bản bị thay và bản thay thế như hai giao dịch mới. Giữ chuỗi bill sai/thay thế, tiền gốc/bổ sung/hoàn và quyết định khoản không thu được; không mất bill hiệu lực nếu transaction thất bại. Hồ sơ sửa sai chưa tất toán có thể nhận bản bill đính chính tiếp mà không ép thu/hoàn theo bản sai trung gian; hủy đề nghị hoàn chưa chi không xóa nghĩa vụ giảm bill/phải hoàn đã xác nhận.</td>
+</tr>
+<tr>
+<td>INT-08</td>
+<td>Ngày nghiệp vụ theo Asia/Bangkok; lưu riêng ngày bán gốc, thời điểm thực tế và thời điểm nhập. Máy chủ quyết định hiệu lực phiên/hạn/cấu hình; không tin giờ client để gia hạn nguồn. Kiểm biên 00:00 và đúng thời điểm hết hạn. F44 cấp số từ 001 mỗi ngày, không dùng lại số đã hủy. Qua ngày vẫn phân biệt theo mã đơn và ngày gốc. Doanh thu theo thanh toán thực tế đã xác minh, thu bổ sung/hoàn theo mốc tiền, điều chỉnh không tiền theo chứng từ. Nhập bù không thay bằng giờ nhập.</td>
+</tr>
+<tr>
+<td>INT-09</td>
+<td>Tách tồn sổ, lượng đủ điều kiện, giữ hợp lệ và lượng tự do. Khi tiếp nhận chỉ cộng lại giữ hợp lệ của chính đơn một lần. Loại lô hết hạn, cách ly hoặc đang kiểm kê ngay tại lệnh. Nếu không đủ cho toàn đơn thì chặn tiếp nhận và chuyển F52.A1. F36 vẫn cho giải phóng giữ khi hủy trước tiếp nhận, không tự phục hồi giữ đã giải phóng lúc gỡ khóa. Tính lượng được cấp mới sau khi trừ thêm phần bảo vệ theo kiến trúc §6.1. Xét chung các đơn tranh nguồn, không lấy thứ tự quét làm ưu tiên. Tự xét ngay khi đổi điều kiện, không chờ F50. Thử lượng bảo vệ theo từng lô, chỉ Workflow xét đúng nhóm được loại phần bảo vệ của nhóm khỏi số phải trừ.</td>
+</tr>
+<tr>
+<td>INT-10</td>
+<td>Lỗi đọc hoặc dữ liệu thiếu không được thay bằng 0/đã khớp. Thiếu căn cứ nguồn giữ Chờ đối soát; ngoại lệ chênh lệch kiểm kê nhập bù chỉ áp dụng sau khi Manager kiểm thực tế, lưu chênh lệch/ghi chú và xác nhận riêng. Ngoại lệ phải hiển thị, không làm tồn hay chi phí giả khớp. Khoản không thu được do sai bill có quyết định Manager hợp lệ là ngoại lệ riêng, không giả đã thanh toán đủ; tiền chưa xác minh hoặc phải hoàn vẫn chặn. Thiếu căn cứ xác định phần món hoặc việc giao thì chờ xác minh. Không suy đã giao từ hoàn thành hoặc chưa giao từ hồ sơ trống. Kiểm F51 và F48 độc lập theo kiến trúc §17. Sau chốt chỉ bổ sung POS theo F48.A2 cho phiếu thu, phiếu hoàn, bill, sửa thu hoặc sửa tiến độ bếp thuộc F47.A4. Xác nhận hoặc đính chính giao lưu ở Kitchen, không phải sửa tiến độ. Nếu phát sinh hoàn, liên kết đúng phiếu hoàn thực tế một lần. Sửa phân loại hao hụt thuần túy giữ lịch sử Inventory, đánh dấu và tính lại báo cáo bị ảnh hưởng theo phiên bản, không ghi tiền và không tạo bản bổ sung POS.</td>
+</tr>
+</tbody></table>
+<h2>4. Sẵn sàng, phục hồi kết nối và hạ tầng</h2>
+<p>RTO là thời gian tối đa để khôi phục vận hành an toàn. RPO là khoảng dữ liệu tối đa có thể mất tính từ mốc khôi phục hợp lệ đến sự cố. Hai chỉ tiêu được đo riêng. Chuyển sang 4G chỉ xử lý lỗi đường truyền tại cửa hàng.</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AVL-01</td>
+<td>Toàn hệ thống hoạt động online cloud, không POS offline/hybrid, cơ sở dữ liệu giao dịch cục bộ hoặc hàng đợi offline tự đồng bộ. Khi không tới máy chủ, không tự xác nhận giao dịch. Đơn giấy do Manager cho phép là chứng cứ ngoài hệ thống.</td>
+</tr>
+<tr>
+<td>AVL-02</td>
+<td>Có đường mạng dự phòng 4G cho thiết bị POS, bếp và thiết bị cần vận hành. Thử mất đường chính/chuyển đường/khôi phục; đo thời gian gián đoạn. Áp dụng chuyển tay sang 4G ≤5 phút sau phát hiện theo PAR-02; tự chuyển là tùy chọn. Phải kiểm trên thiết bị thật.</td>
+</tr>
+<tr>
+<td>AVL-03</td>
+<td>Điện dự phòng phải xét POS, màn hình bếp và thiết bị mạng liên quan. Thử chuyển nguồn, khởi động lại và kết nối phiên; không mặc định chuyển nguồn không gián đoạn. Công suất dự phòng 20% và thời lượng tối thiểu 15 phút theo PAR-03; thiết bị nấu không thuộc nghiệm thu phần mềm.</td>
+</tr>
+<tr>
+<td>AVL-04</td>
+<td>Mất phản hồi trước hoặc sau commit phải hiển thị kết quả chưa xác minh, không báo thành công/thất bại chắc chắn sai. Sau nối lại, kiểm phiên và tra mã; không tự Tiếp nhận/Hoàn thành/thu lại. Thử cả mất mạng client và máy chủ lỗi.</td>
+</tr>
+<tr>
+<td>AVL-05</td>
+<td>Sự cố ảnh/audit dự phòng/tổng hợp không được giả là tất cả nghiệp vụ đã thất bại để phát lại. Phân biệt dữ liệu nghiệp vụ bắt buộc với phần phụ trợ; tuân thủ nhánh lỗi riêng và không báo đã lưu dự phòng nếu chưa có xác nhận. Gọi dịch vụ ngoài (Cloudinary, Supabase Storage, email vận hành) phải có giới hạn timeout rõ ràng và nằm ngoài transaction chính để lỗi hoặc chậm của dịch vụ phụ trợ không làm treo giao dịch POS/bếp vượt ngưỡng PAR-01.</td>
+</tr>
+<tr>
+<td>AVL-06</td>
+<td>Đo tỷ lệ sẵn sàng, thời gian lỗi và phục hồi trên môi trường được chọn; dùng giờ phục vụ, cách tính và cửa sổ bảo trì ở PAR-04 để nghiệm thu. 4G/điện dự phòng không bảo đảm dịch vụ cloud luôn hoạt động.</td>
+</tr>
+</tbody></table>
+<h3>4.1. PAR-02 — Chuyển sang mạng 4G</h3>
+<ul>
+<li>Duy trì đường 4G dự phòng cho ít nhất 1 POS và 1 màn hình bếp trên mạng nội bộ. Router tự chuyển nếu có khả năng là tiện ích thêm, không là điều kiện đạt. Khi AIMS lỗi dù cả hai đường có Internet, xử lý như sự cố cloud theo PAR-08.</li>
+<li>Manager trực ca hoặc Staff được phân công chuyển sang 4G <strong>≤5 phút kể từ khi phát hiện mất Internet chính</strong>, với điều kiện 4G hoạt động. Đo đến khi POS và bếp truy cập lại AIMS, kiểm được phiên và tải dữ liệu hiện hành. Ghi riêng thời gian phát hiện mất đường để không giấu độ trễ tổng.</li>
+<li>Thử chuyển đi/về, giữ phiên, tra kết quả theo operationId trước khi gửi lại yêu cầu mất phản hồi. Nếu cả hai đường đều không vào được AIMS, Manager quyết định dùng đơn giấy theo F48.A4; không tự xác nhận giao dịch offline.</li>
+</ul>
+<h3>4.2. PAR-03 — Điện dự phòng</h3>
+<ul>
+<li>UPS cấp điện cho 1 bộ POS, 1 màn hình bếp và các modem/router/switch/điểm phát nằm trên đường kết nối của hai thiết bị đó; thiết bị nấu không thuộc phạm vi thử phần mềm.</li>
+<li>Chọn công suất liên tục theo tổng tải đo và dự phòng thêm <strong>≥20% so với tải đo (W)</strong>. Khi cắt điện lưới, bộ tối thiểu hoạt động <strong>≥15 phút</strong> ở tải thật. Thử lúc POS/bếp đang thao tác, kiểm khởi động lại, phiên và kết nối. Nếu sự cố dự kiến dài hơn, Manager kích hoạt quy trình giấy có kiểm soát trước khi UPS cạn.</li>
+</ul>
+<h3>4.3. PAR-04 — Sẵn sàng, khôi phục và bảo trì</h3>
+<ul>
+<li><strong>Sẵn sàng.</strong> Dịch vụ cloud đạt <strong>≥99% theo tháng trong giờ phục vụ</strong> đã đăng ký. Kiểm từ ngoài nhà hàng theo PAR-08 và đối chiếu giao dịch thật; tỷ lệ là số phút dùng được đồng thời quầy, bếp và ghi nhận thanh toán chia tổng phút phục vụ. Tính cả bảo trì trùng giờ phục vụ. Mạng/điện tại nhà hàng đo theo PAR-02/03.</li>
+<li><strong>RTO.</strong> Từ khi mất khả năng xử lý đến khi phục hồi an toàn: quầy, bếp và thanh toán <strong>≤4 giờ</strong>; chức năng khác <strong>≤8 giờ</strong>. Phải kiểm phiên, đọc/ghi, nguồn và đối soát trước khi công nhận phục hồi.</li>
+<li><strong>RPO.</strong> Giao dịch và audit bắt buộc <strong>≤24 giờ</strong>; ảnh gốc/manifest <strong>≤48 giờ</strong>. Mốc RPO của MongoDB là thời điểm kết thúc nhất quán của <strong>bản dump đã hoàn tất, kiểm checksum và có bản sao độc lập</strong>, không phải giờ bắt đầu job hoặc thời điểm tệp xuất hiện. Nếu mốc gần nhất cách sự cố &gt;24 giờ, ghi <strong>Không đạt RPO</strong>, cảnh báo và đối soát khoảng mất dữ liệu; không che bằng dữ liệu giấy/giá trị 0.</li>
+<li><strong>Sao lưu MongoDB.</strong> Theo tài liệu MongoDB Database Tools, <code>--oplog</code> tạo dump nhất quán khi vẫn nhận ghi trên replica set và phải restore full có <code>--oplogReplay</code>. Dùng replica set hỗ trợ transaction và truy cập oplog; chạy <strong>full <code>mongodump --oplog --archive --gzip</code> lúc 02:00 và 14:00 mỗi ngày, giờ Asia/Bangkok</strong>, rồi kiểm tệp/checksum, chuyển bản sao mã hóa sang nơi lưu độc lập và ghi manifest gồm thời điểm bắt đầu/kết thúc, phiên bản công cụ, nguồn, kích thước, kết quả. Restore <strong>toàn bộ</strong> sang deployment cô lập bằng <code>mongorestore --archive --gzip --oplogReplay</code>, không giới hạn theo <code>--db</code>/collection. Chỉ chọn host cho phép thao tác này; nếu không hỗ trợ, phải đổi host/cách vận hành bằng quyết định có kiểm chứng trước khi tuyên bố đáp ứng. Bản dump không cho khôi phục tùy ý giữa hai mốc.</li>
+<li><strong>Khoảng lỗi và thử phục hồi.</strong> Job lỗi phải báo ngay theo PAR-08, tự thử lại một lần sau 30 phút nếu nguyên nhân cho phép và cho Manager chạy lại có kiểm soát; không ghi đè bản thành công gần nhất. Lần thử lại không thay mốc backup cho đến khi toàn bộ kiểm tra và sao chép thành công. Cảnh báo sớm khi bản sao hợp lệ gần nhất đã <strong>18 giờ</strong>; vượt <strong>24 giờ</strong> là sự cố RPO. Diễn tập restore đầy đủ vào deployment cô lập ít nhất trước demo/migration và mỗi tháng trong vận hành; kiểm chỉ mục, audit, đơn–giữ–xuất, tồn/giá trị, bill/tiền, ảnh liên kết và quyền truy cập. Lần dump mới chỉ được xem là mốc backup hợp lệ sau kiểm tệp/checksum/bản sao; kết quả diễn tập được theo dõi riêng, không giả mỗi bản đã restore thử.</li>
+<li><strong>Audit/ảnh ngoài MongoDB.</strong> Audit chính nằm trong MongoDB và theo cùng mốc dump; bản audit dự phòng ở Supabase Storage được sao chép/đối chiếu riêng, không thay mốc RPO của audit chính. Ảnh Cloudinary và manifest được sao lưu lúc 05:00 mỗi ngày, kiểm bản sao độc lập và đối chiếu tham chiếu; cảnh báo sớm khi bản hợp lệ gần nhất ≥36 giờ, quá 48 giờ là không đạt RPO ảnh.</li>
+<li><strong>Bảo trì.</strong> Giữ khung 03:00–04:00 thứ Hai, giờ Asia/Bangkok, khi có thay đổi cần bảo trì. Manager xác nhận ngoài giờ phục vụ và hết giao dịch trong ca; báo trước ≥24 giờ. Nếu trùng hoạt động, dời sang khung ngoài giờ được xác nhận.</li>
+</ul>
+<h2>5. Nhật ký, giám sát và khả năng truy vết</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AUD-01</td>
+<td>Truy được chuỗi chứng từ và lần xác nhận bằng mã thao tác, mã nguồn, tài khoản/vai trò hoặc thiết bị/ca, thời điểm, kết quả, lý do và nội dung thay đổi cần thiết. Bỏ Nháp chưa phát sinh tiền không tạo lịch sử đơn hoặc chứng từ hủy. Giữ nhật ký bảo mật theo M01 và chứng cứ giao dịch chưa rõ. Thử một giao dịch xuyên POS–bếp–kho–báo cáo và một đính chính. Sai bill phải truy người/tài khoản/mã nhân viên lập và xác nhận bill sai, người sửa, người xác nhận thay thế/không thu được, trước/sau, chứng cứ, ngày gốc và thời điểm. Từ một lô truy được sự kiện gốc, người báo, thiết bị/ca, lần tự xét, lượng trước/sau, phiếu cấp và lịch sử kết luận giao từng phần. Truy ngược được kể cả sau sửa sai.</td>
+</tr>
+<tr>
+<td>AUD-02</td>
+<td>Lịch sử bắt buộc thuộc transaction không được bỏ qua khi ghi lỗi. Audit phụ trợ lỗi sau commit không đảo hoặc phát lại nghiệp vụ; thông báo lỗi và lưu dự phòng khi được. Cả hai nơi audit lỗi phải báo đúng; phiên hỗ trợ không được mở/tiếp tục trả dữ liệu cần truy vết. Nếu không ghi được bằng chứng bắt buộc, không xác nhận cấp thay hoặc thay kết luận. Không chạy lại lệnh kho để sửa nhật ký phụ.</td>
+</tr>
+<tr>
+<td>AUD-03</td>
+<td>Phục hồi nhật ký bằng mã sự kiện chống trùng, giữ cùng eventId khi lưu dự phòng và phục hồi. Sự kiện lỗi nhật ký riêng dùng eventId khác cùng operationId. Giữ thời điểm gốc và thời điểm bổ sung; không phát lại nghiệp vụ để dựng log. Nhật ký không chứa mật khẩu, mã phiên hoặc bí mật dịch vụ; log kỹ thuật không ghi dữ liệu cá nhân không cần thiết (như số điện thoại hoặc email nhân viên ngoài phạm vi audit nghiệp vụ bắt buộc).</td>
+</tr>
+<tr>
+<td>AUD-04</td>
+<td>Giám sát lỗi máy chủ, thời gian phản hồi, xung đột giao dịch, hàng tác vụ nền, kết quả backup và trạng thái dịch vụ phụ trợ. Cảnh báo chỉ rõ mã sự cố và thành phần; gửi email vận hành tới Manager theo PAR-08 và kiểm ngưỡng, thời gian tiếp nhận. Không suy đã gửi thành công nếu dịch vụ email lỗi. Theo dõi số nhóm chờ, thời gian chờ gate, lỗi quét, lần thử lại và lần xử lý thành công gần nhất. Tách chờ khách khỏi lỗi kỹ thuật.</td>
+</tr>
+</tbody></table>
+<h3>5.1. PAR-08 — Giám sát và phản hồi</h3>
+<ul>
+<li><strong>Đầu mối.</strong> Restaurant Manager tiếp nhận, xử lý ban đầu và theo dõi đến khi đóng. Giám sát gửi email vận hành; cảnh báo nghiệp vụ F57–F62 vẫn hiển thị trên web. Không ghi đã gửi nếu email lỗi.</li>
+<li><strong>Phát hiện.</strong> Kiểm ứng dụng/database mỗi <strong>5 phút</strong>. Báo trong <strong>≤15 phút</strong> khi 2 lần kiểm liên tiếp thất bại; cũng báo khi tỷ lệ lỗi máy chủ &gt;2% hoặc p95 POS vượt PAR-01 trong cửa sổ 5 phút có ít nhất 20 lượt, job vượt PAR-05, backup lỗi/quá lịch, bản sao MongoDB hợp lệ ≥18 giờ, bản sao ảnh hợp lệ ≥36 giờ, hoặc RPO MongoDB &gt;24 giờ/ảnh &gt;48 giờ. Ghi mã sự cố, thành phần, thời điểm và lần thành công gần nhất.</li>
+<li><strong>Tiếp nhận.</strong> Manager xác nhận <strong>≤30 phút trong giờ phục vụ</strong>, <strong>≤120 phút ngoài giờ</strong>. Với lỗi nghiêm trọng, ghi lúc phát hiện, gửi, nhận và xử lý; không coi gửi email là đã tiếp nhận.</li>
+<li><strong>Backup.</strong> Lịch <code>mongodump</code> 02:00/14:00; sao lưu ảnh/manifest 05:00. Lỗi chạy/chuyển bản sao/checksum phải báo ngay sau phát hiện; nếu <strong>60 phút sau từng mốc dự kiến</strong> chưa có bản hợp lệ thì báo quá lịch. Manager xem trạng thái, cho chạy lại theo quyền được cấp và theo dõi đến khi có bản hợp lệ; nếu không khôi phục được, mốc MongoDB quá 24 giờ hoặc mốc ảnh quá 48 giờ, xử lý sự cố RPO. Giữ bản thành công cũ trong khi thử lại.</li>
+<li><strong>Máy chủ lỗi.</strong> Manager kiểm ứng dụng/database/triển khai, quay về bản tương thích đã kiểm nếu đúng quyền; lỗi hạ tầng/restore ngoài quyền thì liên hệ hỗ trợ cloud. Khi mất dữ liệu, restore sang deployment riêng, đối soát nguồn, thu hồi phiên cũ trước mở ghi và dùng F48.A4 nếu cần. Ghi thời gian gián đoạn, mốc phục hồi, phần cần đối soát và người xác nhận.</li>
+</ul>
+<h2>6. Sao lưu, khôi phục và vòng đời dữ liệu</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BAK-01</td>
+<td>Dùng full <code>mongodump --oplog --archive --gzip</code> trên replica set lúc 02:00/14:00 và tại mốc trước demo/migration; backup vẫn cho phép ghi nghiệp vụ. Kiểm checksum, mã hóa, bản sao độc lập, manifest và giữ 30 ngày theo PAR-04/06/08. Restore full với <code>mongorestore --archive --gzip --oplogReplay</code> vào deployment cô lập; không dùng tùy chọn giới hạn database/collection.</td>
+</tr>
+<tr>
+<td>BAK-02</td>
+<td>Restore thử vào deployment cô lập; kiểm đơn–suất–giữ–xuất, đơn làm lại và khóa kiểm kê, tồn/giá trị, tiền, chỉ mục và lịch sử. Chỉ backup có kiểm chứng mới được báo đã kiểm tra khôi phục. Sau restore thật thu hồi phiên cũ, đối soát nguồn trước tiếp tục.</td>
+</tr>
+<tr>
+<td>BAK-03</td>
+<td>Backup database không chứa tệp ảnh/audit ở dịch vụ khác; lưu riêng manifest/ảnh gốc và audit cần giữ. Không đưa dump hoặc bí mật vào repository công khai. Kiểm truy cập ảnh và truy vết audit sau restore.</td>
+</tr>
+<tr>
+<td>BAK-04</td>
+<td>Áp dụng RPO giao dịch/audit 24 giờ, ảnh 48 giờ; RTO luồng POS/bếp/tiền 4 giờ và chức năng còn lại 8 giờ. Phương án full <code>mongodump --oplog</code> hai lần/ngày, kiểm bản sao và diễn tập restore theo PAR-04/08. Bản dump không cho khôi phục tùy ý giữa các mốc; chỉ kết luận đạt RPO khi tuổi mốc hợp lệ ≤24 giờ và restore/đối soát được kiểm chứng.</td>
+</tr>
+<tr>
+<td>BAK-05</td>
+<td>Quy định quyền truy cập bản sao, bảo vệ dữ liệu cá nhân, thời hạn lưu/xóa và xử lý bản sao hết hạn ở PAR-06. Không tự xóa hồ sơ đã tham chiếu hoặc nhật ký để đạt dung lượng; áp dụng thời hạn và điều kiện giữ lâu hơn ở PAR-06; lịch xóa chỉ chạy khi chứng minh không còn tham chiếu/đối soát và đã kiểm quyền.</td>
+</tr>
+</tbody></table>
+<h3>6.1. PAR-06 — Thời hạn lưu, quyền truy cập và xóa</h3>
+<table>
+<thead>
+<tr>
+<th>Dữ liệu</th>
+<th>Thời hạn</th>
+<th>Xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hồ sơ nghiệp vụ đã xác nhận, chứng từ/phiên bản và bản chốt</td>
+<td><strong>≥5 năm</strong> từ mốc muộn nhất của xác nhận, đóng hồ sơ hoặc điều chỉnh; giữ lâu hơn khi còn đối soát/tham chiếu.</td>
+<td>Tra theo quyền UC; hồ sơ đã xác nhận đính chính bằng chứng từ mới, không xóa để đạt dung lượng.</td>
+</tr>
+<tr>
+<td>Audit hệ thống/nghiệp vụ F06 và bản dự phòng</td>
+<td><strong>≥12 tháng</strong> từ lúc phát sinh; bằng chứng gắn chứng từ giữ theo chứng từ.</td>
+<td>Tra chỉ đọc theo quyền; chỉ dọn nhật ký kỹ thuật đủ điều kiện, ghi vết việc dọn.</td>
+</tr>
+<tr>
+<td>Bản sao lưu vận hành MongoDB, audit và ảnh</td>
+<td><strong>30 ngày</strong> từ lúc tạo; giữ lâu hơn khi còn điều tra/phục hồi.</td>
+<td>Mã hóa, kiểm quyền truy cập/khôi phục và xóa theo lịch; bản sao độc lập với nơi chạy chính.</td>
+</tr>
+</tbody></table>
+<h2>7. Hiệu năng, tải và dữ liệu báo cáo</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PER-01</td>
+<td>Đo độ trễ p95, tỷ lệ lỗi và thông lượng riêng cho đăng nhập/tra cứu, kiểm Nháp F42, Tiếp nhận/Hoàn thành, chốt F44, xác nhận nhập/kiểm kê và chốt ngày. Ghi số người/thiết bị đồng thời, dữ liệu, mạng, môi trường và tỷ lệ đọc/ghi; đối chiếu ngưỡng PAR-01 trước kết luận đạt.</td>
+</tr>
+<tr>
+<td>PER-02</td>
+<td>Đo thời gian tải báo cáo và phân tích F53–F62 trên quy mô dữ liệu đã thống nhất. Tải phân tích không được làm giao dịch bán hàng sai/ghi một phần; mức suy giảm tối đa 35% và ngưỡng báo cáo/kiểm Nháp/thanh toán theo PAR-01.</td>
+</tr>
+<tr>
+<td>PER-03</td>
+<td>Danh sách/báo cáo là dữ liệu đọc, không tự điều chỉnh nguồn. Hiển thị kỳ, phạm vi, mốc dữ liệu và trạng thái thiếu/Tạm tính; dữ liệu nguồn đổi phải kiểm lại trước thao tác quyết định. Lợi nhuận chưa đủ chi phí không hiển thị như số đã đầy đủ.</td>
+</tr>
+<tr>
+<td>PER-04</td>
+<td>Màn hình bếp và khả dụng phải phản ánh nguồn máy chủ; dữ liệu cũ không được dùng để bỏ kiểm ở lúc ghi. Đo độ trễ từ giao dịch thành công tới màn hình khác và cảnh báo; so các ngưỡng PAR-05. Chu kỳ polling không thay phép đo từ commit đến hiển thị. Đo riêng từ lúc cách ly, hết hạn, ghi bảo vệ và bù thành công. Không dời mốc đầu tới lúc xử lý xong.</td>
+</tr>
+<tr>
+<td>PER-05</td>
+<td>Phân tích phải tái lập được từ dữ liệu nguồn, cấu hình, phiên bản thuật toán và thời điểm; không đổi thiếu dữ liệu thành tiêu thụ 0, không cộng hao hụt đã nằm trong phiếu xuất lần thứ hai hoặc dùng tỷ trọng tiền làm tỷ trọng lượng. Kiểm lại sau hoàn/đính chính và nhập bù ngày cũ. Đối chiếu F26 với F59 bằng cùng bộ chứng từ theo kiến trúc §17. Lưu căn cứ phân loại và phiên bản sau sửa.</td>
+</tr>
+</tbody></table>
+<h3>7.1. PAR-01 — Quy mô và thời gian phản hồi</h3>
+<ul>
+<li><strong>Tải vận hành dự kiến.</strong> Đếm phần, dòng món và đơn riêng. Mẫu minh họa 50–100 đơn/ngày nếu trung bình 2 phần/đơn tương ứng 100–200 phần/ngày. Đây là giả định để dựng dữ liệu, không giới hạn số đơn. Ghi phân bố thực khi có số liệu. Mô phỏng một POS, một KDS và thao tác kho hoặc quản lý khi cần.</li>
+<li><strong>Bộ thử tải đã duyệt.</strong> Giữ 5 thiết bị đồng thời gồm 1 POS, 1 KDS và 3 thiết bị nghiệp vụ. Dùng 90 ngày giả lập, 100 đơn/ngày, trung bình 6 dòng/đơn, tổng 9.000 đơn và 54.000 dòng có liên kết giữ, xuất, bếp, thu, bill và nhật ký. Đây là tải thử cao hơn dự kiến, không phải số thiết bị phải mua.</li>
+<li><strong>Tải cao điểm.</strong> Chạy ít nhất 20 phút với 2 lượt kiểm Nháp F42 và 2 lượt chốt F44 mỗi phút trên đơn đúng trạng thái. Bếp tiếp nhận và hoàn thành toàn đơn tương ứng, POS/bếp polling theo cấu hình kiểm 3 giây, kho thao tác và tối đa 2 thiết bị mở báo cáo đồng thời trong tổng 5 thiết bị. Ghi môi trường cloud/MongoDB, thông lượng và độ trễ mạng.</li>
+<li><strong>Thời gian chờ.</strong> Đo từ thao tác trên trình duyệt đến khi thấy kết quả, riêng từng thao tác. Xếp thời gian tăng dần và lấy mẫu thứ ⌈0,95 × số mẫu⌉ cho p95. Ghi số mẫu, số lỗi và thời gian chờ hết hạn riêng. Không tính thời gian khách quyết định hoặc đưa tiền. Kiểm Nháp F42 <strong>≤4 giây</strong>, chốt F44 gồm giữ, ghi tiền và đưa vào hàng chờ <strong>≤5 giây</strong> sau khi đã kiểm tiền thật. Mở báo cáo bán hàng/tài chính <strong>≤10 giây</strong> cho kỳ đến 30 ngày và <strong>≤20 giây</strong> cho kỳ dài hơn đến 3 tháng, với bộ lọc UC hỗ trợ.</li>
+<li><strong>Điều kiện đạt.</strong> Lỗi kỹ thuật ≤2% số lượt, trừ tình huống cố ý gây sự cố và từ chối nghiệp vụ đúng. Báo cáo chạy đồng thời làm p95 POS tăng tối đa 35% nhưng p95 cuối vẫn phải đạt ngưỡng trên. Lặp phép đo khi job <code>mongodump</code> 14:00 đang chạy để kiểm ảnh hưởng lên POS/bếp và ngưỡng PAR-01/05. Không có giao dịch trùng hoặc ghi một phần. So hai lần đo cùng bộ dữ liệu, thiết bị và nhịp thao tác. Mức tăng bằng (p95 có báo cáo / p95 không chạy báo cáo − 1) × 100%. Một giao dịch ghi trùng hoặc ghi dở cũng làm bộ thử không đạt dù tỷ lệ lỗi dưới 2%.</li>
+</ul>
+<h3>7.2. PAR-05 — Độ trễ hiển thị</h3>
+<p>Đo dưới tải PAR-01, kết nối bình thường và màn hình đang mở, từ lúc commit hoặc lúc đạt điều kiện thời gian đến khi người dùng thấy. Màn hình lỗi/quá ngưỡng phải hiện mốc tải thành công gần nhất và trạng thái dữ liệu chậm/chưa xác minh.</p>
+<table>
+<thead>
+<tr>
+<th>Dữ liệu</th>
+<th>Độ trễ tối đa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F44 → F49</td>
+<td><strong>≤10 giây</strong> cho đơn mới, gồm Không phải thu và Làm lại. Kiểm ngày, số phục vụ, món, số phần và ghi chú.</td>
+</tr>
+<tr>
+<td>Khả dụng tại quầy và kho</td>
+<td><strong>≤20 giây</strong> sau thay đổi trần, giữ, giải phóng, nhập, xuất hoặc khóa. F44 và F50 luôn kiểm ngay tại lệnh. Tính cả cách ly, bảo vệ, đổi nguồn và gỡ chặn. Không chờ màn hình cập nhật để từ chối lệnh sai.</td>
+</tr>
+<tr>
+<td>Báo cáo F53–F56</td>
+<td><strong>≤2 phút</strong> để tra được số liệu mới kèm mốc cập nhật.</td>
+</tr>
+<tr>
+<td>Cảnh báo tồn và hạn F57–F58 qua F62</td>
+<td><strong>≤5 phút</strong> để hiện trên web. Chặn lô ngay khi hết hạn tại F21, F22, F30 và F31 dù chưa hiện cảnh báo.</td>
+</tr>
+<tr>
+<td>Phân tích F59–F61</td>
+<td><strong>≤15 phút</strong> sau khi đủ nguồn và cấu hình. F60 tính từ lúc duyệt kết quả toàn kho cuối ngày.</td>
+</tr>
+</tbody></table>
+<p>Phân biệt thời gian mở báo cáo ở PAR-01 với độ trễ cập nhật dữ liệu. Các ngưỡng đã chốt ngày 13/12/2026 gồm p95 kiểm Nháp F42 ≤4 giây, cảnh báo F57 ≤5 phút và cập nhật phân tích F60–F61 ≤15 phút tính từ khi có đủ căn cứ. F62 nhận hậu kiểm làm lại theo chứng từ xuất, mỗi lần tự xác nhận có một mục để Manager rà cuối ca. Không chờ tổng hợp báo cáo để cho phép xuất.</p>
+<p><strong>Biến thể sự cố dưới tải PAR-01.</strong> Lặp bộ chuẩn cùng nhịp, xen kẽ lô gắn một đơn và nhiều đơn, cả trường hợp vừa đủ và thiếu. Ghi số đơn/phần/lô, thời điểm máy chủ, thời điểm hiển thị, p95 từng loại lệnh, thời gian chờ gate và số lần thử lại. So hai lần cùng dữ liệu có và không có báo cáo, lặp khi sao lưu. Đo riêng độ trễ tối đa PAR-05, không thay bằng p95. Đo cả lần xét lại và cấp thay để đánh giá chi phí, chưa đặt ngưỡng thời gian mới. Loại thử lỗi có chủ ý khỏi phép đo tải bình thường theo §7.1 và ghi kết quả riêng.</p>
+<h2>8. Dễ sử dụng, tương thích và dữ liệu nhập</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UX-01</td>
+<td>Nhãn và thông báo phân biệt Nháp/Đã ghi/Chờ đối soát/kết quả chưa rõ; chỉ rõ đối tượng, lý do và thao tác đúng quyền. Bảng chốt ngày tách chặn, cảnh báo và ngoại lệ đã xác nhận; không dùng thông báo “thành công” cho bản chỉ lưu nháp. POS phân biệt Tạm hết món, Hết suất hôm nay, Chưa thiết lập suất bán và chưa rõ khả dụng. Tách tổng bill, tiền mặt cần thu và tiền thừa. KDS chỉ hiện số và ngày đơn, món, lượng, ghi chú, hình thức phục vụ và tiến độ theo quyền, kèm nhãn và liên kết đơn gốc khi làm lại.</td>
+</tr>
+<tr>
+<td>UX-02</td>
+<td>Tiếng Việt thống nhất; số lượng luôn kèm đơn vị và tiền có đơn vị tiền tệ; ngày/giờ hiển thị rõ. Kiểm thông báo lỗi cạnh trường nhập, giữ nội dung đang sửa khi lỗi, không để cập nhật nền ghi đè biểu mẫu.</td>
+</tr>
+<tr>
+<td>UX-03</td>
+<td>Giao diện tương thích máy tính dùng quản lý/POS, tablet và màn hình bếp lớn. Dùng ma trận trình duyệt, hệ điều hành, độ phân giải và thiết bị nhập ở PAR-07; kiểm thao tác chạm, cuộn, bàn phím và nội dung dài theo từng mốc PAR-07.</td>
+</tr>
+<tr>
+<td>UX-04</td>
+<td>Không dùng màu làm dấu hiệu duy nhất; có nhãn trạng thái, thứ tự bàn phím và tiêu điểm nhìn thấy, thông báo lỗi đọc hiểu được. Không tuyên bố đạt tiêu chuẩn tiếp cận cụ thể ngoài các tiêu chí đã nêu khi chưa kiểm chứng.</td>
+</tr>
+<tr>
+<td>UX-05</td>
+<td>Ảnh món tùy chọn: JPEG/PNG/WebP, tối đa 2 MB/ảnh, kiểm nội dung thật ở backend. Thay ảnh không làm mất ảnh cũ nếu lưu thất bại; ảnh lỗi/không có dùng ảnh mặc định. Kiểm tệp giả định dạng, quá dung lượng, mất kết nối upload và tệp mồ côi theo quy trình kỹ thuật.</td>
+</tr>
+</tbody></table>
+<h3>8.1. PAR-07 — Thiết bị và trình duyệt</h3>
+<table>
+<thead>
+<tr>
+<th>Mốc</th>
+<th>Cấu hình nghiệm thu</th>
+<th>Luồng cần kiểm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quầy và bếp (Phase 1–2)</td>
+<td>Windows 11 + Chrome, POS/quản lý <strong>1366×768</strong> với bàn phím/chuột; bếp <strong>1920×1080</strong> trên màn hình cảm ứng 15,6–22 inch.</td>
+<td>Kiểm Nháp, chốt, tra kết quả, bảng thanh toán dài, cuộn, thao tác chạm Tiếp nhận/Hoàn thành và thông báo lỗi.</td>
+</tr>
+<tr>
+<td>Cuối Phase 3</td>
+<td>Kiểm thêm Edge trên Windows 11, độ phân giải <strong>1920×1080</strong> cho POS/quản lý và tablet Android Chrome <strong>1280×800</strong> ngang cho tra cứu đúng quyền.</td>
+<td>Tương thích trình duyệt, bố cục/nội dung dài, bàn phím/chạm, báo cáo và màn hình phụ.</td>
+</tr>
+</tbody></table>
+<p>Ghi phiên bản hệ điều hành, trình duyệt, vùng hiển thị thực và kết quả từng cấu hình. Edge và tablet thuộc mốc kiểm tương thích bổ sung, không yêu cầu nhà hàng trang bị cả hai ngay khi mở bán.</p>
+<h2>9. Bảo trì, cấu hình và kiểm thử</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu và tiêu chí kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MNT-01</td>
+<td>Giữ tám nhóm kỹ thuật phụ trách dữ liệu theo kiến trúc §4. Application/Workflow điều phối giao dịch xuyên nhóm, từng nhóm chỉ ghi dữ liệu của mình. F62 dùng một màn hình tổng hợp nhưng tách quyền ghi theo ba nhóm sở hữu Inventory, Kitchen và Finance &amp; Reporting (KT-Q01-A). Không suy ra mười dịch vụ từ mười module nghiệp vụ. NFR không chốt thêm lớp, endpoint, collection hoặc thay kiến trúc đã chọn. Kiểm phụ thuộc và đường ghi khi thiết kế/triển khai. Kitchen là nguồn lịch sử giao trong sự cố theo đề xuất §4.2. Không thêm Owner, vai trò hoặc đường ghi trực tiếp từ POS.</td>
+</tr>
+<tr>
+<td>MNT-02</td>
+<td>Cấu hình nghiệp vụ có người/phiên bản/hiệu lực theo quyền, không tự reset khi khởi động hoặc dùng giá trị ngầm khi thiếu/hỏng. F08.A4 chỉ sao chép mức trần ngày trước, cần Manager xác nhận mỗi ngày. F62 giữ phiên bản ngưỡng làm lại và cảnh báo. Mật khẩu, độ phân giải và quy tắc làm tròn không tự trở thành tùy chọn Manager được sửa.</td>
+</tr>
+<tr>
+<td>MNT-03</td>
+<td>Tách cấu hình và dữ liệu kiểm thử khỏi vận hành; không dùng thông tin thật/bí mật trong fixture hoặc log kiểm thử. Mỗi bản phát hành ghi phiên bản, thay đổi, yêu cầu cấu hình/migration và phương án phục hồi đã kiểm chứng; thực hiện kiểm tra lỗ hổng thư viện phụ thuộc (dependency audit) trước mỗi mốc phát hành và xử lý mức nghiêm trọng trước khi triển khai.</td>
+</tr>
+<tr>
+<td>MNT-04</td>
+<td>Tiêu chí kiểm thử truy được về F, nhánh, quyết định và mã NFR. Bao gồm quyền từ chối, thời gian biên, cạnh tranh, gửi lại, lỗi ghi, nguồn thay đổi và khôi phục; không chỉ kiểm luồng thành công. Giữ bộ dữ liệu tái lập theo phần món, lô, nguồn và thứ tự ghi. Kiểm kết quả khi dữ liệu cũ chưa có bằng chứng giao.</td>
+</tr>
+</tbody></table>
+<h2>10. Ma trận phạm vi</h2>
+<p>Mọi module áp dụng SEC, INT, AVL, AUD, BAK và MNT khi có thao tác tương ứng. Bảng sau chỉ rõ các điểm đặc thù, không giới hạn NFR vào POS.</p>
+<table>
+<thead>
+<tr>
+<th>Module và phạm vi</th>
+<th>Kết quả phải kiểm</th>
+<th>Mã NFR trọng tâm</th>
+<th>Bộ thử</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M01 · F01–F06 — Quản lý tài khoản và phân quyền</td>
+<td>Nhân viên <code>0..7</code> tài khoản, một vai trò mỗi tài khoản, giữ tối thiểu 1 Administrator hoạt động, F05 chỉ đọc, hỗ trợ có nhật ký và giới hạn phiên thiết bị.</td>
+<td>SEC-01–08, INT-03, AUD-02</td>
+<td>01, 02, 03, 05, 18</td>
+</tr>
+<tr>
+<td>M02 · F07–F14 — Quản lý món ăn và công thức</td>
+<td>Sao chép trần không chép suất đã chiếm. Không giảm dưới lượng đã chiếm. F08/F11/F12 cạnh tranh F44/F50 theo gate hiệu lực món. F14 kiểm nguyên liệu dùng chung trên toàn đơn.</td>
+<td>INT-03–04, MNT-02</td>
+<td>03, 06, 12, 17, 19</td>
+</tr>
+<tr>
+<td>M03 · F15–F22 — Quản lý nguyên liệu và lô nguyên liệu</td>
+<td>Hết hạn tại thời điểm ghi phải loại lô dù chưa có cảnh báo. Tồn tự do loại giữ hợp lệ.</td>
+<td>INT-08–10, PER-04</td>
+<td>03, 06, 10, 17, 19</td>
+</tr>
+<tr>
+<td>M04 · F23–F26 — Quản lý nhà cung cấp và mua hàng</td>
+<td>SupplierGate bảo vệ F23/F24 cạnh tranh F28/F29; phiếu Nháp chặn xóa NCC. F25 chỉ tính một lần theo nhà cung cấp đã đính chính. F26 không tự đặt hàng hoặc suy thiếu dữ liệu thành 0.</td>
+<td>SEC-02, INT-03, INT-07, PER-05</td>
+<td>01, 03, 07, 18</td>
+</tr>
+<tr>
+<td>M05 · F27–F29 — Quản lý nhập kho</td>
+<td>F28 ghi phiếu, lô và giá trị một lần và kiểm SupplierGate. F29.A7 sửa nhà cung cấp không tăng tồn. Kiểm giá đã sửa tại F29.A22.</td>
+<td>INT-01–04, AUD-01</td>
+<td>03, 05, 07, 17</td>
+</tr>
+<tr>
+<td>M06 · F30–F35 — Quản lý xuất kho và hao hụt</td>
+<td>F30 giữ tại chốt. F31 xuất theo FEFO. Phân loại hao hụt đã xuất không trừ lần hai. Trả vật lý có chứng từ.</td>
+<td>INT-01–03, INT-06, INT-09</td>
+<td>03, 06, 14, 17, 18</td>
+</tr>
+<tr>
+<td>M07 · F36–F39 — Quản lý kiểm kê</td>
+<td>Khóa đúng phạm vi F36. Vẫn đếm hàng giữ chưa xuất. Duyệt F39 không phục hồi giữ đã giải phóng.</td>
+<td>INT-01, INT-03, INT-09</td>
+<td>03, 06, 15, 17</td>
+</tr>
+<tr>
+<td>M08 · F40–F48 — Quản lý bán hàng tại quầy (POS)</td>
+<td>Chỉ F44 chốt. Kiểm biên làm tròn, hủy, hoàn, sửa bill, đổi món và chốt sau nhập bù.</td>
+<td>INT-01–08, AVL-04, UX-01</td>
+<td>03–05, 07–10, 13, 17–19</td>
+</tr>
+<tr>
+<td>M09 · F49–F52 — Quản lý hoạt động bếp (KDS)</td>
+<td>F50 chặn toàn đơn thiếu nguồn và giữ cam kết nếu món bị tắt sau chốt. F51 không xuất lại. F52.A5 nối phần gốc với đúng lần làm lại.</td>
+<td>SEC-06, INT-03, INT-06, PER-04</td>
+<td>01, 03, 06, 10, 14, 17–19</td>
+</tr>
+<tr>
+<td>M10 · F53–F62 — Báo cáo và cảnh báo</td>
+<td>F53 tách tiền và doanh thu. F54 tách phần làm lại. F60 chỉ dùng kiểm cuối ngày. F62 một màn hình tách ghi 3 nhóm sở hữu (KT-Q01-A) và chống trùng hậu kiểm.</td>
+<td>PER-02–05, INT-10, AUD-01, MNT-01</td>
+<td>07, 10, 13–15, 18, 19</td>
+</tr>
+</tbody></table>
+<p>Số ở cột cuối dùng tiền tố NT- của mục 11. Các bộ thử hạ tầng, giao diện và phát hành áp dụng chung theo phạm vi tác động.</p>
+<p>Truy vết NFR POS cũ: DEP-01 → AVL-01; NFR-01 → AVL-02; NFR-02 → AVL-03; NFR-03 → AVL-04; NFR-04 → INT-02/AVL-04; NFR-05 → SEC-05/06 và AVL-04; NFR-06 → AVL-01/04.</p>
+<h2>11. Kiểm chứng NFR</h2>
+<p>Mỗi lần chạy ghi phiên bản phần mềm/tài liệu, môi trường, dữ liệu, tải, bước thử, kết quả mong đợi/thực tế, bằng chứng và kết luận. Chưa chạy ghi <strong>Chưa chạy</strong>; thiếu môi trường hoặc bằng chứng ghi <strong>Chưa đủ điều kiện kết luận</strong>, không đánh dấu Đạt.</p>
+<table>
+<thead>
+<tr>
+<th>Bộ thử</th>
+<th>Nội dung bắt buộc</th>
+<th>Mã liên quan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NT-01</td>
+<td>Thử F03.A13 với bảy vai trò, từ chối sửa hộ, sửa họ tên, phiên hỗ trợ và thiết bị. Kiểm nhân viên <code>0..7</code> tài khoản, duy nhất tên đăng nhập/cặp nhân viên–vai trò kể cả khi bị khóa, chặn khóa Administrator hoạt động cuối (F03.A5/E4), xung đột với F03.A2, hồ sơ dùng chung, lịch sử F06.A9, dữ liệu tiền bị ẩn, phiên hỗ trợ/thiết bị và gọi trực tiếp thao tác cấm. Thử đúng và sai phiên ở F31.A7, F52.A9/A10. Từ chối bù bằng tay.</td>
+<td>SEC-01/02/05/06</td>
+</tr>
+<tr>
+<td>NT-02</td>
+<td>Sai mật khẩu ba lần, biên 5 phút/30 phút/15 phút, polling, reset/đổi mật khẩu và thu hồi. Kiểm rate limiting tầng HTTP cho đăng nhập/xác minh nhạy cảm, cookie HttpOnly/Secure/SameSite/CSRF và bắt buộc HTTPS/TLS trên kết nối triển khai.</td>
+<td>SEC-03–05, SEC-07</td>
+</tr>
+<tr>
+<td>NT-03</td>
+<td>Hai Nháp cùng đủ suất cuối, chỉ một F44 thành công. Kiểm hủy cạnh tranh tiếp nhận, kiểm kê cạnh tranh nhập hoặc giữ, hai lần thay bill, thu bổ sung và chốt ngày cạnh tranh F47.A2. Kiểm thêm <code>SupplierGate</code> (F23/F24 cạnh tranh F28/F29, Nháp chặn xóa NCC), hai lệnh F03.A5 khóa hai Administrator cuối, và F08/F11/F12 cạnh tranh F44/F50 (gồm đơn nhiều món cùng thứ tự gate). Tồn không âm. Không vượt trần, thu trùng hoặc mất bản đã ghi. Đảo thứ tự với F21, xác minh F46 trước không tái lập giữ, F50 trước chỉ xử lý theo xuất.</td>
+<td>INT-01–03</td>
+</tr>
+<tr>
+<td>NT-04</td>
+<td>Ngắt mạng trước gửi/sau commit, nhấn lại/mã khác, chuyển 4G và điện, tra kết quả Ngắt sau ghi cách ly và sau cấp thay, tra lại trước khi gửi lại.</td>
+<td>AVL-01–04, INT-02</td>
+</tr>
+<tr>
+<td>NT-05</td>
+<td>Lỗi tại từng bước transaction; audit chính lỗi, dự phòng lỗi và cả hai lỗi. Chèn lỗi bill/Payment/phân bổ/VAT/doanh thu và tạo bill thay thế; audit lỗi sau commit không thu/doanh thu lại. Kiểm timeout dịch vụ ngoài (Cloudinary, Supabase Storage, email) không làm treo giao dịch POS/bếp vượt PAR-01 và log kỹ thuật không lộ mật khẩu, bí mật hay thông tin cá nhân thừa. Thử lỗi giữa hai lần ghi ở §14.4 kiến trúc. Bảo vệ còn hiệu lực dù tự bù lỗi.</td>
+<td>INT-01, AVL-05, AUD-01–03</td>
+</tr>
+<tr>
+<td>NT-06</td>
+<td>Kiểm định lượng 5.000 g/50 phần và 1.000 g/3 phần lần lượt ra 100 g và 334 g. Hai lô khác hạn, lô ưu tiên hết hạn giữa F44 và F50. Chỉ dùng nguồn thay thế đủ điều kiện, nếu thiếu chặn cả đơn. Kiểm thêm khóa F36, hủy trước tiếp nhận và qua ngày. Cần 300 g, FEFO lấy 100 + 200 từ 100 + 250. Với 100 + 150 thì thiếu 50 g. Lô thiếu căn cứ phải hiện chưa rõ.</td>
+<td>INT-04, INT-06, INT-08–10</td>
+</tr>
+<tr>
+<td>NT-07</td>
+<td>Đối chiếu F25 với F29.A7/A22, F53–F56 với đơn đã hoàn tiền, sửa bill, nhập bù và khoản thu muộn. Không tính trùng chứng từ, không thay dữ liệu thiếu bằng 0. Lặp số liệu D8 và đổi phân loại sau chốt. Kiểm số bán, tiền và lượng độc lập.</td>
+<td>PER-03/05, INT-07/10</td>
+</tr>
+<tr>
+<td>NT-08</td>
+<td>Chốt với từng điều kiện chặn; ngoại lệ giấy hợp lệ chỉ chuyển đúng chênh lệch được cho phép thành cảnh báo. Kiểm ngoại lệ khoản không thu được F47.A2 độc lập: đúng quyết định không chặn khoản thiếu; tiền chưa xác minh/phải hoàn/giữ/kho chưa đủ vẫn chặn. F51 chặn khi còn phần chưa đạt. F48 chặn chờ phân loại sau cấp, không chặn ghi chú đơn thuần sau giao.</td>
+<td>UX-01, INT-10, F48.A4, F47.A2</td>
+</tr>
+<tr>
+<td>NT-09</td>
+<td>Khôi phục cô lập và đối chiếu đơn, giữ, xuất, tiền, ảnh, nhật ký và phiên. Đo tuổi bản hợp lệ, thời gian phục hồi và quyền đọc bản sao. Kiểm thời hạn lưu, chặn dọn bản còn tham chiếu.</td>
+<td>BAK-01–05, PAR-04/06</td>
+</tr>
+<tr>
+<td>NT-10</td>
+<td>Tải hỗn hợp theo dữ liệu và thiết bị PAR-01, báo cáo chạy cùng bán hàng, độ trễ hiển thị trên thiết bị mục tiêu; so ngưỡng PAR-01/05</td>
+<td>PER-01–04, UX-03, PAR-01/05</td>
+</tr>
+<tr>
+<td>NT-11</td>
+<td>Tệp ảnh không hợp lệ, lỗi upload/thay ảnh, nội dung dài, nhập sai đơn vị và giao diện lỗi</td>
+<td>UX-01–05, SEC-08</td>
+</tr>
+<tr>
+<td>NT-12</td>
+<td>Khởi động lại không reset cấu hình; tác vụ nền chống chạy chồng và quét bù an toàn khi khởi động lại; dữ liệu nguồn đổi không xác nhận bản cũ; kiểm dependency audit và truy vết bản phát hành. Cho hết hạn qua nửa đêm khi tác vụ dừng. Chặn ngay lúc dùng, quét lại không phân bổ trùng.</td>
+<td>MNT-01–04, INT-02/03</td>
+</tr>
+<tr>
+<td>NT-13</td>
+<td>Bỏ Nháp không có giao dịch. Chốt bill 44.500đ và 44.501đ lần lượt thu 44.000đ và 45.000đ. Hủy phần làm bill thứ hai còn 34.500đ thì hoàn 11.000đ nếu đã thu đủ. In lại đúng tổng lẻ. Đổi món theo F46.A5 không tái sử dụng khoản thu cũ. Sau hủy từng phần kiểm số tiền thực hoàn, nghĩa vụ còn lại và đơn thay thế thất bại.</td>
+<td>INT-02/05/07, UX-01</td>
+</tr>
+<tr>
+<td>NT-14</td>
+<td>Làm lại trước và sau hoàn thành. Kiểm đúng ngưỡng, lũy kế vượt ngưỡng và thiếu chứng cứ. Trường hợp sau hoàn thành chỉ có một đơn F44.A5 mỗi lần hợp lệ, một xuất F31.A5 khi tiếp nhận, không tăng số bán, tiền hoặc suất. Phục hồi hậu kiểm F62 không xuất lại. Thử 35.000đ mỗi lần, xuất gốc và làm lại là 70.000đ cho một phần bán. Cấp thay không tạo hậu kiểm làm lại.</td>
+<td>SEC-06, INT-02/06, AUD-01, PER-05</td>
+</tr>
+<tr>
+<td>NT-15</td>
+<td>Kiểm nhanh đã điều chỉnh thiếu, cuối ngày khớp thì F60 không báo thiếu ngày đó. Thử ngày thiếu kết quả, đính chính cùng kỳ và chuỗi đủ ngưỡng. Không nối qua ngày thiếu, không đếm hai lần hoặc tự kết luận lỗi nhà cung cấp. Duyệt giảm 800 g từ 2.000 g, giữ 1.500 g thì thiếu 300 g. Nếu đã trả giữ 400 g trước duyệt, còn 100 g tự do khi đủ điều kiện.</td>
+<td>INT-07/10, PER-05, MNT-02</td>
+</tr>
+<tr>
+<td>NT-16</td>
+<td>Đối chiếu nhật ký ngoài cửa hàng với giờ phục vụ, lỗi hai lần liên tiếp, email gửi lỗi, Manager tiếp nhận và bản sao quá lịch. Tách lỗi đường truyền nội bộ khỏi gián đoạn cloud.</td>
+<td>AVL-05/06, AUD-04, PAR-04/08</td>
+</tr>
+<tr>
+<td>NT-17</td>
+<td>AT-23 · Cách ly khi hai đơn tranh 300 g. Kiểm bảo vệ trước F44, đảo thứ tự quét, lỗi sau nhập 150 g rồi phục hồi. So số dư, P, lịch sử giữ, phần đã hủy và mã thao tác. Không cho một đơn tự thắng. Hai lô 100 + 250 g, nhóm thiếu 300 g. Đơn mới chỉ lấy tối đa 50 g. Thử client tự nhận quyền xét nhóm, phải từ chối.</td>
+<td>INT-01–03, INT-09/10, AUD-01, MNT-04</td>
+</tr>
+<tr>
+<td>NT-18</td>
+<td>AT-24–26 · Dùng một đơn giao một phần. Thử trường hợp chưa hỏi, chưa rõ, đã giao, chưa giao. Cho hai phiên sửa cùng bản, gửi lại cấp thay với mã mới. Chỉ một kết quả hợp lệ, không cấp trùng. Truy ngược từ số báo cáo về dòng xuất, phần, người, revision và chứng từ đính chính. Hủy A rồi B sau F50, thử cả sau F51, đối chiếu KDS và danh sách đơn mở. Thử lô đang nối, hai mã sự cố cùng phần, nhu cầu 60 g dưới trần 100 g, phân loại từng phần. So riêng sửa giao, đổi phân loại sau chốt và hoàn tiền thật theo INT-10.</td>
+<td>SEC-01/02/06, INT-02/06/07/10, AUD-01–03, PER-05</td>
+</tr>
+<tr>
+<td>NT-19</td>
+<td>AT-23–26 · Lặp biến thể §7 dưới tải PAR-01. Đo độ trễ PAR-05 từ từng mốc, kiểm p95 và tỷ lệ lỗi §7.1. Thử thêm nhóm lớn dần, lưu điểm bắt đầu chờ hoặc không đạt. Không nới ngưỡng vì nhiều đơn chung lô. Đo riêng thời gian chờ WarehouseGate của F51/F48 khi còn lô đang truy, kể cả khi đơn không liên quan.</td>
+<td>PER-01–05, AUD-04, INT-01/09, MNT-04</td>
+</tr>
+</tbody></table>
+<p>Khi thử mất kết nối, ghi riêng tiền đã trao ngoài hệ thống và kết quả ghi trên máy chủ. Đối chiếu F44.E2 và F48.A4 trước khi thử lại. Các bộ thử lịch sử liên quan đến mẻ sơ chế không dùng làm tiêu chí cho bản này.</p>
+</html>

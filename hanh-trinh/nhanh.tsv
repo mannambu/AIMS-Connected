@@ -1,756 +1,764 @@
 ﻿Mã	Tình huống	Nguồn	Dòng	Vị trí bàn giao	Mốc	Dẫn trực tiếp
-F01	Đăng nhập	use-case.01-module.m10.ver0.19.md	173	phiens2	Đăng nhập được?	indexs10, phiens1, phiens2, phiens3, quyens5
-F01.A1	Đăng nhập sau thời gian chờ	use-case.01-module.m10.ver0.19.md	203	phiens9	Sai 3 lần, chờ	phiens9
-F01.A2	Đã có phiên hợp lệ	use-case.01-module.m10.ver0.19.md	204	phiens3	Mở phiên	
-F01.A3	Đăng nhập sau khi đổi mật khẩu	use-case.01-module.m10.ver0.19.md	205	phiens2	Đăng nhập được?	
-F01.A4	Nhân viên chuyển sang nhiệm vụ khác	use-case.01-module.m10.ver0.19.md	207	phiens1	Chọn tài khoản	phiens1
-F01.A5	Đăng nhập sau khi Admin đặt lại mật khẩu	use-case.01-module.m10.ver0.19.md	208	phiens2	Đăng nhập được?	
-F01.E1	Thiếu thông tin, tại bước 3	use-case.01-module.m10.ver0.19.md	212	phiens2	Đăng nhập được?	
-F01.E2	Sai thông tin xác thực, tại bước 4	use-case.01-module.m10.ver0.19.md	213	phiens9	Sai 3 lần, chờ	phiens2, phiens9
-F01.E3	Chưa hết thời gian chờ, tại bước 3	use-case.01-module.m10.ver0.19.md	214	phiens9	Sai 3 lần, chờ	phiens9
-F01.E4	Tài khoản bị khóa, tại bước 4	use-case.01-module.m10.ver0.19.md	215	phiens2	Đăng nhập được?	
-F01.E5	Lỗi xử lý đăng nhập	use-case.01-module.m10.ver0.19.md	216	phiens2	Đăng nhập được?	
-F01.E6	Lỗi nhật ký tại bước 6	use-case.01-module.m10.ver0.19.md	217	phiens3	Mở phiên	phiens3
-F01.E7	Thiếu hoặc sai liên kết tài khoản, tại bước 5	use-case.01-module.m10.ver0.19.md	219	phiens2	Đăng nhập được?	phiens2
-F02	Đăng xuất	use-case.01-module.m10.ver0.19.md	221	phiens5	Đóng phiên	phiens5
-F02.A1	Có dữ liệu chưa lưu, tại bước 2	use-case.01-module.m10.ver0.19.md	251	phiens10	Chọn giữ hay bỏ	phiens10
-F02.A2	Phiên đã hết hạn, tại bước 3	use-case.01-module.m10.ver0.19.md	252	phiens5	Đóng phiên	
-F02.A3	Chỉ kết thúc hỗ trợ	use-case.01-module.m10.ver0.19.md	253	hotros5	Về phiên gốc	hotros5
-F02.A4	Đăng xuất khi đang hỗ trợ	use-case.01-module.m10.ver0.19.md	254	hotros5	Về phiên gốc	phiens5, hotros5
-F02.E1	Không thể xác nhận việc vô hiệu hóa phiên, tại bước 3	use-case.01-module.m10.ver0.19.md	258	phiens10	Chọn giữ hay bỏ	phiens10
-F02.E2	Không ghi được nhật ký, tại bước 4	use-case.01-module.m10.ver0.19.md	259	phiens5	Đóng phiên	
-F03	Quản lý tài khoản nhân viên	use-case.01-module.m10.ver0.19.md	261	quyens1	Chọn hồ sơ	indexs10, phiens6, quyens1, quyens2, quyens3, quyens4, quyens5
-F03.A1	Tra cứu tài khoản, thay cho bước 2	use-case.01-module.m10.ver0.19.md	305	quyens1	Chọn hồ sơ	
-F03.A2	Cập nhật hồ sơ, thay cho bước 2	use-case.01-module.m10.ver0.19.md	306	quyens6	Cập nhật hồ sơ	quyens6
-F03.A3	Admin đặt lại mật khẩu	use-case.01-module.m10.ver0.19.md	307	quyens6	Cập nhật hồ sơ	
-F03.A4	Cấp tài khoản cho vai trò khác	use-case.01-module.m10.ver0.19.md	308	quyens2	Chọn vai trò	
-F03.A5	Khóa tài khoản	use-case.01-module.m10.ver0.19.md	309	quyens6	Cập nhật hồ sơ	quyens6
-F03.A6	Xem quyền của tài khoản	use-case.01-module.m10.ver0.19.md	310	quyens2	Chọn vai trò	
-F03.A7	Hủy trước khi lưu hoặc xác nhận	use-case.01-module.m10.ver0.19.md	311	quyens1	Chọn hồ sơ	
-F03.A8	Người dùng đổi mật khẩu của chính mình	use-case.01-module.m10.ver0.19.md	312	quyens6	Cập nhật hồ sơ	
-F03.A9	Admin mở Truy cập hỗ trợ chỉ xem	use-case.01-module.m10.ver0.19.md	319	hotros2	Đủ quyền xem?	phiens8, hotros1, hotros2, hotros3, hotros4
-F03.A10	Kết thúc Truy cập hỗ trợ	use-case.01-module.m10.ver0.19.md	326	hotros5	Về phiên gốc	phiens8, hotros5
-F03.A11	Nhân viên chưa có hồ sơ	use-case.01-module.m10.ver0.19.md	328	quyens1	Chọn hồ sơ	phiens6, quyens1
-F03.A12	Mở khóa tài khoản	use-case.01-module.m10.ver0.19.md	329	quyens6	Cập nhật hồ sơ	quyens6
-F03.A13	Quản lý thông tin liên hệ cá nhân	use-case.01-module.m10.ver0.19.md	330	quyens6	Cập nhật hồ sơ	phiens4, quyens6
-F03.E1	Thiếu hoặc sai dữ liệu	use-case.01-module.m10.ver0.19.md	334	quyens3	Cặp đã có?	
-F03.E2	Trùng hồ sơ hoặc tài khoản	use-case.01-module.m10.ver0.19.md	335	quyens3	Cặp đã có?	quyens3, quyens10
-F03.E3	Vượt quyền	use-case.01-module.m10.ver0.19.md	336	quyens1	Chọn hồ sơ	
-F03.E4	Thao tác làm mất quản trị viên hoạt động cuối cùng	use-case.01-module.m10.ver0.19.md	337	quyens3	Cặp đã có?	quyens10
-F03.E5	Tài khoản không tồn tại hoặc ngoài phạm vi quản lý	use-case.01-module.m10.ver0.19.md	338	quyens1	Chọn hồ sơ	
-F03.E6	Không lưu được dữ liệu tài khoản	use-case.01-module.m10.ver0.19.md	339	quyens4	Lưu tài khoản	
-F03.E7	Đã lưu tài khoản nhưng không ghi được nhật ký	use-case.01-module.m10.ver0.19.md	340	quyens4	Lưu tài khoản	quyens4
-F03.E8	Mật khẩu không hợp lệ khi đổi hoặc đặt lại	use-case.01-module.m10.ver0.19.md	341	quyens6	Cập nhật hồ sơ	
-F03.E9	Không đủ điều kiện mở hỗ trợ	use-case.01-module.m10.ver0.19.md	342	hotros2	Đủ quyền xem?	hotros2
-F03.E10	Yêu cầu ghi trong phiên hỗ trợ, tại A9 bước 5 hoặc 6	use-case.01-module.m10.ver0.19.md	343	hotros8	Từ chối ghi	hotros8
-F03.E11	Không lưu được nhật ký cần thiết của hỗ trợ	use-case.01-module.m10.ver0.19.md	344	hotros7	Dừng hỗ trợ	hotros3, hotros7
-F03.E12	Phiên hoặc phạm vi xem thay đổi trong lúc hỗ trợ	use-case.01-module.m10.ver0.19.md	345	hotros4	Chỉ đọc dữ liệu	hotros4
-F03.E13	Yêu cầu đổi vai trò, tên đăng nhập hoặc thêm quyền cá nhân	use-case.01-module.m10.ver0.19.md	347	quyens9	Không cho sửa	quyens9
-F03.E14	Phiên hết hạn hoặc dữ liệu đã thay đổi	use-case.01-module.m10.ver0.19.md	348	quyens6	Cập nhật hồ sơ	
-F04	Quản lý vai trò	use-case.01-module.m10.ver0.19.md	350	quyens7	Lưu tên vai trò	quyens2, quyens7
-F04.A1	Tra cứu vai trò	use-case.01-module.m10.ver0.19.md	383	quyens2	Chọn vai trò	
-F04.A2	Phân biệt các vai trò tại quầy và bếp, sau bước 1	use-case.01-module.m10.ver0.19.md	384	quyens2	Chọn vai trò	
-F04.A3	Tra cứu quyền theo vai trò	use-case.01-module.m10.ver0.19.md	385	quyens2	Chọn vai trò	
-F04.A4	Hủy trước khi lưu	use-case.01-module.m10.ver0.19.md	386	quyens7	Lưu tên vai trò	
-F04.A5	Xem thông tin trước khi cấp tài khoản khác vai trò	use-case.01-module.m10.ver0.19.md	387	quyens2	Chọn vai trò	
-F04.E1	Thiếu dữ liệu hoặc trùng tên hiển thị	use-case.01-module.m10.ver0.19.md	391	quyens7	Lưu tên vai trò	
-F04.E2	Không có quyền hoặc phiên hết hạn	use-case.01-module.m10.ver0.19.md	392	quyens7	Lưu tên vai trò	
-F04.E3	Vai trò không hợp lệ hoặc danh mục thiếu	use-case.01-module.m10.ver0.19.md	393	quyens7	Lưu tên vai trò	
-F04.E4	Yêu cầu thay đổi danh mục cố định	use-case.01-module.m10.ver0.19.md	394	quyens7	Lưu tên vai trò	quyens7
-F04.E5	Dữ liệu đã được cập nhật	use-case.01-module.m10.ver0.19.md	395	quyens7	Lưu tên vai trò	
-F04.E6	Không lưu được thông tin	use-case.01-module.m10.ver0.19.md	396	quyens7	Lưu tên vai trò	
-F04.E7	Đã lưu nhưng nhật ký lỗi	use-case.01-module.m10.ver0.19.md	397	quyens7	Lưu tên vai trò	
-F05	Tra cứu quyền theo vai trò	use-case.01-module.m10.ver0.19.md	399	quyens2	Chọn vai trò	indexs10, phiens4, quyens2, quyens7
-F05.A1	Xem quyền từ tài khoản	use-case.01-module.m10.ver0.19.md	430	quyens2	Chọn vai trò	
-F05.A2	Xem vai trò khác	use-case.01-module.m10.ver0.19.md	431	quyens2	Chọn vai trò	
-F05.A3	Nhân viên thực sự kiêm nhiệm vai trò khác	use-case.01-module.m10.ver0.19.md	432	quyens2	Chọn vai trò	
-F05.A4	Restaurant Manager tra cứu	use-case.01-module.m10.ver0.19.md	433	quyens2	Chọn vai trò	
-F05.A5	Xem quyền tại quầy và bếp, tại bước 3	use-case.01-module.m10.ver0.19.md	435	phiens7	Kích hoạt ca	phiens7
-F05.E1	Không có quyền hoặc phiên hết hạn	use-case.01-module.m10.ver0.19.md	439	quyens2	Chọn vai trò	
-F05.E2	Vai trò hoặc tài khoản không hợp lệ	use-case.01-module.m10.ver0.19.md	440	quyens2	Chọn vai trò	
-F05.E3	Thiếu hoặc không tải được bộ quyền	use-case.01-module.m10.ver0.19.md	441	quyens2	Chọn vai trò	
-F05.E4	Yêu cầu thêm, bớt hoặc thay đổi quyền	use-case.01-module.m10.ver0.19.md	442	quyens9	Không cho sửa	quyens9
-F05.E5	Đối tượng hoặc phạm vi xem không còn hợp lệ	use-case.01-module.m10.ver0.19.md	443	quyens2	Chọn vai trò	
-F05.E6	Lỗi ghi nhận lượt tra cứu	use-case.01-module.m10.ver0.19.md	444	quyens2	Chọn vai trò	
-F06	Tra cứu nhật ký hoạt động	use-case.01-module.m10.ver0.19.md	446	hotros6	Lọc theo mã	quyens8, hotros6
-F06.A1	Thay đổi bộ lọc, sau bước 4	use-case.01-module.m10.ver0.19.md	479	hotros6	Lọc theo mã	
-F06.A2	Không có bản ghi phù hợp, tại bước 4	use-case.01-module.m10.ver0.19.md	480	hotros6	Lọc theo mã	
-F06.A3	Tra cứu lượt thao tác bị lỗi	use-case.01-module.m10.ver0.19.md	481	hotros6	Lọc theo mã	
-F06.A4	Chỉ xem danh sách	use-case.01-module.m10.ver0.19.md	482	hotros6	Lọc theo mã	
-F06.A5	Tra cứu thay đổi mật khẩu	use-case.01-module.m10.ver0.19.md	483	hotros6	Lọc theo mã	
-F06.A6	Tra cứu lượt hỗ trợ	use-case.01-module.m10.ver0.19.md	484	hotros6	Lọc theo mã	hotros6
-F06.A7	Tra cứu một nhân viên có nhiều tài khoản	use-case.01-module.m10.ver0.19.md	486	hotros6	Lọc theo mã	
-F06.A8	Kiểm tra Manager tự duyệt	use-case.01-module.m10.ver0.19.md	487	quyens8	Xem nhật ký	quyens8
-F06.A9	Tra cứu việc cấp tài khoản hoặc sửa liên hệ cá nhân	use-case.01-module.m10.ver0.19.md	488	quyens8	Xem nhật ký	
-F06.A10	Tra cứu kết thúc phiên	use-case.01-module.m10.ver0.19.md	489	hotros6	Lọc theo mã	
-F06.A11	Tra cứu thao tác trên thiết bị bếp, tại bước 2	use-case.01-module.m10.ver0.19.md	491	phiens7	Kích hoạt ca	phiens7, hotros6
-F06.A12	Truy vết nghiệp vụ kho và bếp trước chuyển đổi, tại bước 2	use-case.01-module.m10.ver0.19.md	493	hotros6	Lọc theo mã	
-F06.E1	Bộ lọc không hợp lệ, tại bước 3	use-case.01-module.m10.ver0.19.md	497	hotros6	Lọc theo mã	
-F06.E2	Truy cập ngoài phạm vi quyền	use-case.01-module.m10.ver0.19.md	498	hotros6	Lọc theo mã	
-F06.E3	Không tải được danh sách hoặc chi tiết	use-case.01-module.m10.ver0.19.md	499	hotros6	Lọc theo mã	
-F06.E4	Yêu cầu sửa hoặc xóa nhật ký qua chức năng tra cứu	use-case.01-module.m10.ver0.19.md	500	hotros8	Từ chối ghi	hotros8
-F06.E5	Không ghi được lỗi vào cả nơi lưu chính và dự phòng	use-case.01-module.m10.ver0.19.md	501	hotros6	Lọc theo mã	hotros7
-F07	Quản lý thông tin món ăn và nhóm món	use-case.10-module.m02.ver0.4.md	51	mons1	Lưu món nháp	indexs9, mons1
-F07.A1	Thiếu ảnh hoặc mô tả	use-case.10-module.m02.ver0.4.md	73	mons1	Lưu món nháp	
-F07.A2	Món có biến thể hoặc món thêm	use-case.10-module.m02.ver0.4.md	74	mons1	Lưu món nháp	mons1
-F07.A3	Hủy hoặc không đổi nội dung	use-case.10-module.m02.ver0.4.md	75	mons1	Lưu món nháp	
-F07.E1	Trùng mã, dữ liệu sai hoặc ảnh lỗi	use-case.10-module.m02.ver0.4.md	79	mons1	Lưu món nháp	
-F07.E2	Sai quyền, dữ liệu đã đổi hoặc mã đã có giao dịch bị sửa	use-case.10-module.m02.ver0.4.md	80	mons1	Lưu món nháp	
-F07.E3	Lỗi lưu hoặc chưa rõ kết quả	use-case.10-module.m02.ver0.4.md	81	mons1	Lưu món nháp	
-F08	Quản lý trạng thái kinh doanh món ăn	use-case.10-module.m02.ver0.4.md	83	mons4	Bật món	indexs9, mons4
-F08.A1	Thiếu nguyên liệu khi bật hoặc khôi phục	use-case.10-module.m02.ver0.4.md	105	mons9	Tạm hết món	mons9
-F08.A2	Lập, sửa hoặc hủy lịch ngừng chưa hiệu lực	use-case.10-module.m02.ver0.4.md	106	mons4	Bật món	mons4
-F08.A3	Món đang có đơn đã xác nhận	use-case.10-module.m02.ver0.4.md	107	bans5	Xét lại khi nhận	bans5
-F08.A4	Xác nhận hoặc đổi trần món/ngày	use-case.10-module.m02.ver0.4.md	108	mons6	Chốt trần bán	mons6, bans2, bans6
-F08.E1	Thiếu giá, công thức hoặc trạng thái nguồn không phù hợp	use-case.10-module.m02.ver0.4.md	112	mons7	Chờ công thức	mons7, mons8
-F08.E2	Lịch sai, lịch đã hiệu lực hoặc dữ liệu thay đổi	use-case.10-module.m02.ver0.4.md	113	mons4	Bật món	
-F08.E3	Sai quyền hoặc lỗi ghi	use-case.10-module.m02.ver0.4.md	114	mons4	Bật món	
-F09	Tìm kiếm và tra cứu món ăn	use-case.10-module.m02.ver0.4.md	116	bans1	Tìm món	indexs9, mons5, bans1
-F09.A1	Tìm theo tất cả hoặc ít nhất một nguyên liệu	use-case.10-module.m02.ver0.4.md	138	bans1	Tìm món	
-F09.A2	Xem lịch sử món, giá hoặc công thức	use-case.10-module.m02.ver0.4.md	139	bans1	Tìm món	
-F09.A3	Mở danh sách tại quầy hoặc không có kết quả	use-case.10-module.m02.ver0.4.md	140	bans1	Tìm món	bans1
-F09.E1	Bộ lọc sai hoặc dữ liệu thay đổi	use-case.10-module.m02.ver0.4.md	144	bans1	Tìm món	
-F09.E2	Sai quyền hoặc yêu cầu ghi từ lịch sử	use-case.10-module.m02.ver0.4.md	145	bans1	Tìm món	
-F09.E3	Lỗi tải hoặc dữ liệu lịch sử thiếu	use-case.10-module.m02.ver0.4.md	146	bans1	Tìm món	
-F10	Tạo và cập nhật công thức định lượng	use-case.10-module.m02.ver0.4.md	148	congthucs2	Nhập định lượng	indexs9, mons2, mons7, congthucs1, congthucs2, congthucs3
-F10.A1	Sửa bản bị từ chối hoặc lấy nội dung bản cũ	use-case.10-module.m02.ver0.4.md	170	congthucs1	Mở bản nháp	congthucs1, congthucs8
-F10.A2	Đang Chờ duyệt	use-case.10-module.m02.ver0.4.md	171	congthucs3	Gửi duyệt	congthucs3
-F10.A3	Món bán nguyên chiếc hoặc nguyên liệu lặp	use-case.10-module.m02.ver0.4.md	172	congthucs2	Nhập định lượng	congthucs2
-F10.E1	Thiếu dòng định lượng, sai định lượng, đơn vị hoặc quy đổi	use-case.10-module.m02.ver0.4.md	176	congthucs7	Chặn lưu	congthucs7
-F10.E2	Ghi đè bản đã gửi hoặc đã duyệt, món đã có bản Chờ duyệt khác, xung đột phiên bản hoặc sai quyền	use-case.10-module.m02.ver0.4.md	177	congthucs2	Nhập định lượng	
-F10.E3	Lỗi ghi	use-case.10-module.m02.ver0.4.md	178	congthucs2	Nhập định lượng	
-F11	Phê duyệt và quản lý phiên bản công thức	use-case.10-module.m02.ver0.4.md	180	congthucs4	Duyệt bản này?	indexs9, mons2, mons7, congthucs4, congthucs5, congthucs8
-F11.A1	Điều chỉnh lịch tương lai	use-case.10-module.m02.ver0.4.md	202	congthucs5	Lưu quyết định	congthucs5
-F11.A2	Tra cứu và so sánh phiên bản	use-case.10-module.m02.ver0.4.md	203	congthucs6	So sánh bản	congthucs6, gias1
-F11.A3	Chưa có lần chế biến hoặc thiếu căn cứ lịch sử	use-case.10-module.m02.ver0.4.md	204	congthucs6	So sánh bản	
-F11.E1	Sai quyền, bản chưa đủ điều kiện hoặc đã được xử lý	use-case.10-module.m02.ver0.4.md	208	congthucs4	Duyệt bản này?	
-F11.E2	Thiếu lý do hoặc căn cứ tính thay đổi	use-case.10-module.m02.ver0.4.md	209	congthucs8	Ghi lý do	congthucs4
-F11.E3	Lịch hồi tố, chồng lịch hoặc xung đột dữ liệu	use-case.10-module.m02.ver0.4.md	210	congthucs5	Lưu quyết định	congthucs9
-F11.E4	Lỗi ghi hoặc tải	use-case.10-module.m02.ver0.4.md	211	congthucs4	Duyệt bản này?	
-F12	Quản lý giá bán món ăn	use-case.10-module.m02.ver0.4.md	213	gias3	Đề xuất giá	indexs9, mons3, gias3, gias4
-F12.A1	Giá bằng 0 có xác nhận hoặc thiếu dữ liệu chi phí	use-case.10-module.m02.ver0.4.md	235	gias5	Xác nhận riêng	gias5, gias7
-F12.A2	Đơn đang nháp khi giá đổi	use-case.10-module.m02.ver0.4.md	236	gias6	Báo giá mới	gias4, gias6
-F12.E1	Giá âm, thiếu dữ liệu bắt buộc hoặc thiếu lý do khi dưới chi phí	use-case.10-module.m02.ver0.4.md	240	gias8	Từ chối lưu	mons8, gias8
-F12.E2	Sai quyền, xung đột hoặc lỗi lưu	use-case.10-module.m02.ver0.4.md	241	gias8	Từ chối lưu	gias8
-F13	Tính chi phí nguyên liệu và lãi sau nguyên liệu dự kiến	use-case.10-module.m02.ver0.4.md	243	gias2	Phân bổ thử	indexs9, mons3, gias1
-F13.A1	Nhiều lô hoặc thay số phần	use-case.10-module.m02.ver0.4.md	265	gias2	Phân bổ thử	gias2
-F13.A2	So sánh bản nháp, bản gửi, bản duyệt hoặc giá lịch sử	use-case.10-module.m02.ver0.4.md	266	gias1	Chọn căn cứ	congthucs6
-F13.A3	Không đủ lượng, thiếu giá lô hoặc giá bán bằng 0	use-case.10-module.m02.ver0.4.md	267	gias7	Báo thiếu nguồn	gias5, gias7
-F13.E1	Định lượng, mốc, giá hoặc phạm vi chọn không hợp lệ	use-case.10-module.m02.ver0.4.md	271	gias2	Phân bổ thử	
-F13.E2	Dữ liệu thay đổi hoặc lỗi khi đọc nguồn	use-case.10-module.m02.ver0.4.md	272	gias2	Phân bổ thử	
-F13.E3	Sai quyền	use-case.10-module.m02.ver0.4.md	273	gias2	Phân bổ thử	
-F14	Tự động xác định khả năng bán của món ăn	use-case.10-module.m02.ver0.4.md	275	bans3	Đủ nguyên liệu?	indexs3, indexs9, los5, gius1, mons5, congthucs5, bans2, bans3, bans4
-F14.A1	Món bật nhưng thiếu nguyên liệu hoặc lượng nguyên liệu khả dụng đã xác minh bằng 0	use-case.10-module.m02.ver0.4.md	297	bans7	Tạm hết món	mons9, bans7
-F14.A2	Kiểm nội bộ món chưa bật hoặc mốc tương lai	use-case.10-module.m02.ver0.4.md	298	bans3	Đủ nguyên liệu?	
-F14.A3	Bản công thức hoặc lô đã giữ đổi trước lúc tiếp nhận	use-case.10-module.m02.ver0.4.md	299	bans5	Xét lại khi nhận	xuats2, bans5
-F14.A4	Tồn đủ trở lại	use-case.10-module.m02.ver0.4.md	300	bans4	Trả khả dụng	bans7
-F14.E1	Thiếu công thức, quy đổi hoặc dữ liệu tồn và giữ	use-case.10-module.m02.ver0.4.md	304	bans8	Chưa xác định	bans8
-F14.E2	Dữ liệu đổi trong khi kiểm	use-case.10-module.m02.ver0.4.md	305	bans8	Chưa xác định	bans8
-F14.E3	Phạm vi đơn hoặc quyền không hợp lệ	use-case.10-module.m02.ver0.4.md	306	bans8	Chưa xác định	
-F15	Quản lý thông tin và phân loại nguyên liệu	use-case.10-module.m03.ver0.6.md	140	danhs2	Đúng vật tư?	danhs2, danhs6
-F15.A1	Nhập hàng theo kg, lít hoặc bao	use-case.10-module.m03.ver0.6.md	192	danhs3	Đổi được?	
-F15.A2	Thiếu nhóm hoặc đơn vị cần dùng	use-case.10-module.m03.ver0.6.md	193	danhs6	Bổ sung mã	
-F15.A3	Nguyên liệu không yêu cầu theo dõi hạn	use-case.10-module.m03.ver0.6.md	194	danhs2	Đúng vật tư?	
-F15.A4	Hủy tạo	use-case.10-module.m03.ver0.6.md	195	danhs2	Đúng vật tư?	
-F15.A5	Phát hiện sai lượng hoặc hao hụt	use-case.10-module.m03.ver0.6.md	196	lechs1	Ghi sự việc	
-F15.A6	Ngừng sử dụng nguyên liệu	use-case.10-module.m03.ver0.6.md	197	khoas2	Chặn nguồn	
-F15.A7	Khôi phục sử dụng	use-case.10-module.m03.ver0.6.md	198	khoas2	Chặn nguồn	
-F15.A8	Thay mã hoặc đơn vị cơ sở trước khi được sử dụng	use-case.10-module.m03.ver0.6.md	199	danhs2	Đúng vật tư?	
-F15.A9	Thay yêu cầu theo dõi hạn	use-case.10-module.m03.ver0.6.md	200	khoas2	Chặn nguồn	
-F15.A10	Chỉ xem hoặc hủy chỉnh sửa	use-case.10-module.m03.ver0.6.md	201	danhs2	Đúng vật tư?	
-F15.A11	Lượt giữ bị ảnh hưởng	use-case.10-module.m03.ver0.6.md	203	bus1	Giữ còn hợp lệ?	
-F15.A12	Gán vào nhóm đã có	use-case.10-module.m03.ver0.6.md	204	danhs2	Đúng vật tư?	
-F15.A13	Chuyển nhóm	use-case.10-module.m03.ver0.6.md	205	danhs2	Đúng vật tư?	
-F15.A14	Sửa thông tin nhóm	use-case.10-module.m03.ver0.6.md	206	danhs2	Đúng vật tư?	
-F15.A15	Ngừng dùng hoặc khôi phục nhóm	use-case.10-module.m03.ver0.6.md	207	danhs2	Đúng vật tư?	
-F15.A16	Xóa nhóm chưa được sử dụng	use-case.10-module.m03.ver0.6.md	208	danhs2	Đúng vật tư?	
-F15.A17	Lọc theo nhóm	use-case.10-module.m03.ver0.6.md	209	danhs2	Đúng vật tư?	
-F15.A18	Hủy trước khi lưu	use-case.10-module.m03.ver0.6.md	210	danhs2	Đúng vật tư?	
-F15.E1	Thiếu hoặc sai dữ liệu, tại bước 5	use-case.10-module.m03.ver0.6.md	214	danhs2	Đúng vật tư?	
-F15.E2	Mã đã tồn tại	use-case.10-module.m03.ver0.6.md	215	danhs2	Đúng vật tư?	
-F15.E3	Nhóm hoặc đơn vị không còn hợp lệ	use-case.10-module.m03.ver0.6.md	216	danhs2	Đúng vật tư?	
-F15.E4	Sửa trường vượt quyền hoặc gửi kèm số tồn	use-case.10-module.m03.ver0.6.md	217	danhs2	Đúng vật tư?	
-F15.E5	Lỗi lưu hoặc chưa xác định kết quả	use-case.10-module.m03.ver0.6.md	218	danhs2	Đúng vật tư?	
-F15.E6	Đã tạo nhưng nhật ký bổ sung lỗi	use-case.10-module.m03.ver0.6.md	219	danhs2	Đúng vật tư?	
-F15.E7	Dữ liệu không hợp lệ	use-case.10-module.m03.ver0.6.md	220	danhs2	Đúng vật tư?	
-F15.E8	Không có quyền	use-case.10-module.m03.ver0.6.md	221	danhs2	Đúng vật tư?	
-F15.E9	Đổi mã hoặc đơn vị cơ sở đã được tham chiếu	use-case.10-module.m03.ver0.6.md	222	danhs2	Đúng vật tư?	
-F15.E10	Trạng thái hoặc thông tin đã thay đổi	use-case.10-module.m03.ver0.6.md	223	danhs2	Đúng vật tư?	
-F15.E11	Nguyên liệu không tồn tại hoặc ngoài phạm vi	use-case.10-module.m03.ver0.6.md	224	danhs2	Đúng vật tư?	
-F15.E12	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.6.md	225	danhs2	Đúng vật tư?	
-F15.E13	Mã nhóm trùng hoặc tên rỗng	use-case.10-module.m03.ver0.6.md	226	danhs2	Đúng vật tư?	
-F15.E14	Gán vào nhóm đã ngừng dùng hoặc không tồn tại	use-case.10-module.m03.ver0.6.md	227	danhs2	Đúng vật tư?	
-F15.E15	Nhóm còn nguyên liệu hoặc có lịch sử cần giữ	use-case.10-module.m03.ver0.6.md	228	danhs2	Đúng vật tư?	
-F15.E16	Vượt quyền hoặc dữ liệu đã thay đổi	use-case.10-module.m03.ver0.6.md	229	danhs2	Đúng vật tư?	
-F15.E17	Lỗi xử lý hoặc ghi nhật ký	use-case.10-module.m03.ver0.6.md	230	danhs2	Đúng vật tư?	
-F16	Quản lý đơn vị tính và quy đổi	use-case.10-module.m03.ver0.6.md	232	danhs3	Đổi được?	nhans2, danhs3, congthucs2
-F16.A1	Xem đơn vị	use-case.10-module.m03.ver0.6.md	274	danhs3	Đổi được?	
-F16.A2	Cập nhật tên hoặc mô tả hiển thị	use-case.10-module.m03.ver0.6.md	275	danhs3	Đổi được?	
-F16.A3	Điều chỉnh độ chính xác hiển thị	use-case.10-module.m03.ver0.6.md	276	danhs3	Đổi được?	
-F16.A4	Sửa thuộc tính trước khi được tham chiếu	use-case.10-module.m03.ver0.6.md	277	danhs3	Đổi được?	
-F16.A5	Ngừng dùng hoặc xóa đơn vị chưa được sử dụng	use-case.10-module.m03.ver0.6.md	278	danhs3	Đổi được?	
-F16.A6	Hủy trước khi lưu	use-case.10-module.m03.ver0.6.md	279	danhs3	Đổi được?	
-F16.A7	Đơn vị đóng gói	use-case.10-module.m03.ver0.6.md	280	danhs3	Đổi được?	
-F16.A8	Dùng quy đổi chuẩn	use-case.10-module.m03.ver0.6.md	281	danhs3	Đổi được?	danhs3
-F16.A9	Từ chối quy đổi	use-case.10-module.m03.ver0.6.md	282	danhs7	Chờ quy đổi	danhs7
-F16.A10	Rút bản Chờ duyệt	use-case.10-module.m03.ver0.6.md	283	danhs7	Chờ quy đổi	
-F16.A11	Thay hệ số đã duyệt	use-case.10-module.m03.ver0.6.md	284	danhs7	Chờ quy đổi	
-F16.A12	Xem kết quả lượng và giá	use-case.10-module.m03.ver0.6.md	285	danhs3	Đổi được?	
-F16.A13	Quy đổi khác loại đại lượng	use-case.10-module.m03.ver0.6.md	286	danhs3	Đổi được?	
-F16.A14	Có nhiều quy cách đóng gói	use-case.10-module.m03.ver0.6.md	287	danhs3	Đổi được?	
-F16.A15	Xem lịch sử hoặc hủy nháp	use-case.10-module.m03.ver0.6.md	288	danhs3	Đổi được?	
-F16.A16	Manager tự lập quy đổi	use-case.10-module.m03.ver0.6.md	289	danhs7	Chờ quy đổi	
-F16.A17	Tính nhu cầu và số phần	use-case.10-module.m03.ver0.6.md	290	congthucs2	Nhập định lượng	
-F16.A18	Đối chiếu quy đổi với lượng đã giữ	use-case.10-module.m03.ver0.6.md	291	danhs3	Đổi được?	
-F16.E1	Dữ liệu không hợp lệ	use-case.10-module.m03.ver0.6.md	295	danhs3	Đổi được?	
-F16.E2	Cố thay hệ số chuẩn bằng sửa đơn vị	use-case.10-module.m03.ver0.6.md	296	danhs3	Đổi được?	
-F16.E3	Đơn vị đã được tham chiếu	use-case.10-module.m03.ver0.6.md	297	danhs3	Đổi được?	
-F16.E4	Không có quyền hoặc dữ liệu đã thay đổi	use-case.10-module.m03.ver0.6.md	298	danhs3	Đổi được?	
-F16.E5	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.6.md	299	danhs3	Đổi được?	
-F16.E6	Hệ số không hợp lệ	use-case.10-module.m03.ver0.6.md	300	danhs7	Chờ quy đổi	
-F16.E7	Thiếu quy đổi hoặc chưa được duyệt	use-case.10-module.m03.ver0.6.md	301	danhs7	Chờ quy đổi	danhs7, congthucs7
-F16.E8	Quy đổi trùng, mâu thuẫn, đã có bản Chờ duyệt khác hoặc lịch chồng nhau	use-case.10-module.m03.ver0.6.md	302	danhs7	Chờ quy đổi	
-F16.E9	Đặt hiệu lực về quá khứ hoặc sửa bản đã duyệt	use-case.10-module.m03.ver0.6.md	303	danhs7	Chờ quy đổi	
-F16.E10	Phiếu nháp dùng hệ số cũ	use-case.10-module.m03.ver0.6.md	304	danhs7	Chờ quy đổi	danhs3
-F16.E11	Không có quyền, nguyên liệu hoặc đơn vị không hợp lệ	use-case.10-module.m03.ver0.6.md	305	danhs7	Chờ quy đổi	
-F16.E12	Nội dung chờ duyệt đã thay đổi	use-case.10-module.m03.ver0.6.md	306	danhs7	Chờ quy đổi	
-F16.E13	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.6.md	307	danhs7	Chờ quy đổi	
-F17	Thiết lập mức tồn kho tối thiểu	use-case.10-module.m03.ver0.6.md	309	baos6	Rà bổ sung	los10, baos6
-F17.A1	Thay ngưỡng	use-case.10-module.m03.ver0.6.md	339	baos6	Rà bổ sung	
-F17.A2	Đặt ngưỡng bằng 0	use-case.10-module.m03.ver0.6.md	340	baos6	Rà bổ sung	
-F17.A3	Bỏ thiết lập ngưỡng	use-case.10-module.m03.ver0.6.md	341	baos6	Rà bổ sung	
-F17.A4	Xem danh sách cần bổ sung	use-case.10-module.m03.ver0.6.md	342	baos6	Rà bổ sung	
-F17.A5	Dữ liệu thay đổi	use-case.10-module.m03.ver0.6.md	343	baos6	Rà bổ sung	
-F17.A6	Hủy trước khi lưu	use-case.10-module.m03.ver0.6.md	344	baos6	Rà bổ sung	
-F17.A7	Ngưỡng cũ thiếu cơ sở đo	use-case.10-module.m03.ver0.6.md	346	baos6	Rà bổ sung	
-F17.E1	Ngưỡng âm hoặc không hợp lệ	use-case.10-module.m03.ver0.6.md	350	baos6	Rà bổ sung	
-F17.E2	Không có quyền thiết lập	use-case.10-module.m03.ver0.6.md	351	baos6	Rà bổ sung	
-F17.E3	Dữ liệu cấu hình đã thay đổi	use-case.10-module.m03.ver0.6.md	352	baos6	Rà bổ sung	
-F17.E4	Không lấy được lượng khả dụng	use-case.10-module.m03.ver0.6.md	353	baos6	Rà bổ sung	
-F17.E5	Nguyên liệu đã ngừng sử dụng	use-case.10-module.m03.ver0.6.md	354	baos6	Rà bổ sung	
-F17.E6	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.6.md	355	baos6	Rà bổ sung	
-F18	Theo dõi tồn kho nguyên liệu	use-case.10-module.m03.ver0.6.md	357	los1	Tra lô đã nhập	los1, gius2, bans3
-F18.A1	Làm mới hoặc đổi bộ lọc	use-case.10-module.m03.ver0.6.md	387	los1	Tra lô đã nhập	
-F18.A2	Chưa có giao dịch	use-case.10-module.m03.ver0.6.md	388	los1	Tra lô đã nhập	
-F18.A3	Xem hàng bị khóa hoặc hết hạn	use-case.10-module.m03.ver0.6.md	389	los2	Còn dùng được?	
-F18.A4	Nguyên liệu đã ngừng sử dụng	use-case.10-module.m03.ver0.6.md	390	los2	Còn dùng được?	
-F18.A5	Phát hiện chênh lệch	use-case.10-module.m03.ver0.6.md	391	los8	Xác minh lô	
-F18.A6	Bếp báo hết dù sổ còn	use-case.10-module.m03.ver0.6.md	392	los8	Xác minh lô	
-F18.A7	Còn tồn từ ngày trước	use-case.10-module.m03.ver0.6.md	393	los1	Tra lô đã nhập	
-F18.A8	Đã giữ cho đơn	use-case.10-module.m03.ver0.6.md	394	los3	Còn lượng tự do?	los3
-F18.A9	Xem cho chính đơn đã giữ	use-case.10-module.m03.ver0.6.md	395	los3	Còn lượng tự do?	los3
-F18.A10	Tra cứu tồn sơ chế trước chuyển đổi	use-case.10-module.m03.ver0.6.md	397	los1	Tra lô đã nhập	
-F18.E1	Không có quyền xem dữ liệu yêu cầu	use-case.10-module.m03.ver0.6.md	401	los1	Tra lô đã nhập	
-F18.E2	Không tải được số dư hoặc chi tiết	use-case.10-module.m03.ver0.6.md	402	los1	Tra lô đã nhập	
-F18.E3	Số dư âm hoặc tổng lô không khớp	use-case.10-module.m03.ver0.6.md	403	los8	Xác minh lô	los8
-F18.E4	Lô thiếu thông tin bắt buộc hoặc không đạt điều kiện sử dụng	use-case.10-module.m03.ver0.6.md	404	los2	Còn dùng được?	
-F18.E5	Gửi yêu cầu sửa số dư từ màn hình xem	use-case.10-module.m03.ver0.6.md	405	los1	Tra lô đã nhập	
-F18.E6	Lỗi ghi nhật ký tra cứu	use-case.10-module.m03.ver0.6.md	406	los1	Tra lô đã nhập	
-F18.E7	Tồn và giữ không khớp	use-case.10-module.m03.ver0.6.md	407	los8	Xác minh lô	los10
-F19	Quản lý thông tin lô nguyên liệu	use-case.10-module.m03.ver0.6.md	409	danhs4	Khai từng lô	nhans2, danhs4, los1
-F19.A1	Khai báo nhiều lô trong đợt nhận	use-case.10-module.m03.ver0.6.md	441	danhs4	Khai từng lô	
-F19.A2	Mua nguyên liệu đã qua xử lý	use-case.10-module.m03.ver0.6.md	442	danhs4	Khai từng lô	
-F19.A3	Không bắt buộc theo dõi hạn	use-case.10-module.m03.ver0.6.md	443	danhs4	Khai từng lô	
-F19.A4	Chỉ lưu nháp	use-case.10-module.m03.ver0.6.md	444	nhans2	Lập phiếu nháp	
-F19.A5	Sửa hoặc bỏ lô nháp	use-case.10-module.m03.ver0.6.md	445	nhans2	Lập phiếu nháp	
-F19.A6	Gửi lại yêu cầu xác nhận	use-case.10-module.m03.ver0.6.md	446	nhans4	Ghi lô và tiền	
-F19.A7	Toàn bộ lô thực nhận không đạt	use-case.10-module.m03.ver0.6.md	447	nhans6	Ghi nhận 0	
-F19.A8	Chỉ có thiếu hàng, không có lô đã nhận	use-case.10-module.m03.ver0.6.md	448	nhans6	Ghi nhận 0	
-F19.A9	Tra cứu hồ sơ lô đã ghi nhận	use-case.10-module.m03.ver0.6.md	449	los1	Tra lô đã nhập	
-F19.E1	Thiếu hoặc sai dữ liệu	use-case.10-module.m03.ver0.6.md	453	danhs4	Khai từng lô	
-F19.E2	Hạn không hợp lệ hoặc thiếu hạn bắt buộc	use-case.10-module.m03.ver0.6.md	454	danhs4	Khai từng lô	
-F19.E3	Trùng mã nội bộ hoặc tổng lượng lô không khớp	use-case.10-module.m03.ver0.6.md	455	danhs4	Khai từng lô	
-F19.E4	Nguyên liệu ngừng sử dụng, quy đổi thay đổi hoặc vượt quyền	use-case.10-module.m03.ver0.6.md	456	danhs4	Khai từng lô	
-F19.E5	Phiếu đã xác nhận hoặc bị thay đổi	use-case.10-module.m03.ver0.6.md	457	danhs4	Khai từng lô	
-F19.E6	Không ghi nhận đầy đủ phiếu, lô hoặc tồn	use-case.10-module.m03.ver0.6.md	458	nhans4	Ghi lô và tiền	
-F19.E7	Chỉ lỗi nhật ký sau khi nhập thành công	use-case.10-module.m03.ver0.6.md	459	nhans4	Ghi lô và tiền	
-F20	Theo dõi số lượng và lịch sử biến động từng lô	use-case.10-module.m03.ver0.6.md	461	los1	Tra lô đã nhập	los1, baos1
-F20.A1	Lọc biến động theo thời gian hoặc loại	use-case.10-module.m03.ver0.6.md	490	los1	Tra lô đã nhập	
-F20.A2	Lô có số dư bằng 0	use-case.10-module.m03.ver0.6.md	491	los1	Tra lô đã nhập	
-F20.A3	Lô bị khóa hoặc hết hạn còn số dư	use-case.10-module.m03.ver0.6.md	492	los1	Tra lô đã nhập	
-F20.A4	Có báo cáo kiểm tra chưa xử lý	use-case.10-module.m03.ver0.6.md	493	los8	Xác minh lô	
-F20.A5	Làm mới	use-case.10-module.m03.ver0.6.md	494	los1	Tra lô đã nhập	
-F20.A6	Xem giao dịch sửa sai hoặc hoàn nhập lịch sử	use-case.10-module.m03.ver0.6.md	495	baos1	Tra nguồn	
-F20.A7	Xem lượt giữ	use-case.10-module.m03.ver0.6.md	496	los3	Còn lượng tự do?	
-F20.A8	Lô toàn bộ không đạt lúc nhận	use-case.10-module.m03.ver0.6.md	497	los1	Tra lô đã nhập	
-F20.A9	Xem nguồn trước chuyển đổi	use-case.10-module.m03.ver0.6.md	499	baos1	Tra nguồn	
-F20.E1	Lô không tồn tại hoặc ngoài quyền	use-case.10-module.m03.ver0.6.md	503	los1	Tra lô đã nhập	
-F20.E2	Không tải được đầy đủ giao dịch	use-case.10-module.m03.ver0.6.md	504	los1	Tra lô đã nhập	
-F20.E3	Số dư âm hoặc không khớp sổ kho	use-case.10-module.m03.ver0.6.md	505	los8	Xác minh lô	los8
-F20.E4	Yêu cầu sửa trực tiếp số dư	use-case.10-module.m03.ver0.6.md	506	los1	Tra lô đã nhập	
-F20.E5	Lỗi nhật ký tra cứu	use-case.10-module.m03.ver0.6.md	507	los1	Tra lô đã nhập	
-F20.E6	Dữ liệu giữ không đầy đủ hoặc vượt nguồn	use-case.10-module.m03.ver0.6.md	508	los3	Còn lượng tự do?	
-F21	Quản lý trạng thái và hạn sử dụng lô	use-case.10-module.m03.ver0.6.md	510	los2	Còn dùng được?	indexs2, los2, huys1, baos7
-F21.A1	Kho khóa hoặc cách ly	use-case.10-module.m03.ver0.6.md	541	khoas2	Chặn nguồn	los6, khoas2
-F21.A2	Bếp báo hết hoặc có vấn đề	use-case.10-module.m03.ver0.6.md	542	khoas1	Báo bất thường	khoas1
-F21.A3	Gửi đề nghị mở khóa	use-case.10-module.m03.ver0.6.md	543	khoas3	Xin mở khóa	los6, khoas3
-F21.A4	Manager mở khóa	use-case.10-module.m03.ver0.6.md	544	khoas4	Được mở lại?	los6, khoas4
-F21.A5	Manager từ chối mở khóa	use-case.10-module.m03.ver0.6.md	545	khoas7	Giữ hạn chế	los6, khoas7
-F21.A6	Tự cập nhật theo thời gian hoặc số dư	use-case.10-module.m03.ver0.6.md	546	los2	Còn dùng được?	los9
-F21.A7	Bổ sung hoặc sửa hạn có căn cứ	use-case.10-module.m03.ver0.6.md	547	khoas3	Xin mở khóa	khoas3
-F21.A8	Nguyên liệu ngừng sử dụng	use-case.10-module.m03.ver0.6.md	548	khoas2	Chặn nguồn	
-F21.A9	Hạn chặt hơn do mở bao hoặc bảo quản	use-case.10-module.m03.ver0.6.md	549	los2	Còn dùng được?	los2
-F21.A10	Bù nguồn cho đơn bị ảnh hưởng	use-case.10-module.m03.ver0.6.md	551	bus3	Cập nhật giữ	nhans5, khoas5, xuats3, thieus4, bus1, bus2, bus3, bus6, bus7
-F21.A11	Hạn chế tạm khi chưa xác định lô	use-case.10-module.m03.ver0.6.md	553	khoas6	Xác minh món	khoas2, khoas6, thieus3, lechs9
-F21.A12	Có kết quả kiểm kê trên lô đang bị khóa	use-case.10-module.m03.ver0.6.md	555	khoas4	Được mở lại?	khoas4
-F21.E1	Không có quyền khóa, mở khóa hoặc xác nhận sửa hạn	use-case.10-module.m03.ver0.6.md	559	khoas7	Giữ hạn chế	
-F21.E2	Thiếu lý do hoặc chưa có kết quả kiểm tra	use-case.10-module.m03.ver0.6.md	560	khoas7	Giữ hạn chế	
-F21.E3	Hết hạn hoặc còn hạn chế chưa giải quyết	use-case.10-module.m03.ver0.6.md	561	khoas7	Giữ hạn chế	khoas7
-F21.E4	Thông tin hạn không hợp lệ hoặc thiếu căn cứ sửa	use-case.10-module.m03.ver0.6.md	562	los2	Còn dùng được?	
-F21.E5	Lô hoặc báo cáo đã thay đổi trong lúc xử lý	use-case.10-module.m03.ver0.6.md	563	khoas7	Giữ hạn chế	
-F21.E6	Không lưu được báo cáo hoặc trạng thái khóa	use-case.10-module.m03.ver0.6.md	564	los2	Còn dùng được?	
-F21.E7	Lỗi tải hoặc nhật ký	use-case.10-module.m03.ver0.6.md	565	los2	Còn dùng được?	
-F22	Xác định thứ tự sử dụng lô theo FEFO	use-case.10-module.m03.ver0.6.md	567	los4	Xếp lô FEFO	indexs2, los4, gius2, gias2, bans3
-F22.A1	Hai lô có cùng hạn	use-case.10-module.m03.ver0.6.md	596	los4	Xếp lô FEFO	los4
-F22.A2	Kiểm tra tương lai	use-case.10-module.m03.ver0.6.md	597	los2	Còn dùng được?	
-F22.A3	Không có lô đủ điều kiện	use-case.10-module.m03.ver0.6.md	599	los2	Còn dùng được?	
-F22.A4	Có cả lô có hạn và lô không theo dõi hạn	use-case.10-module.m03.ver0.6.md	600	los4	Xếp lô FEFO	los4
-F22.A5	Nhu cầu phải lấy từ nhiều lô	use-case.10-module.m03.ver0.6.md	601	los4	Xếp lô FEFO	
-F22.A6	Xem lý do loại lô	use-case.10-module.m03.ver0.6.md	602	los4	Xếp lô FEFO	
-F22.A7	Tính cho đơn đã giữ	use-case.10-module.m03.ver0.6.md	603	los3	Còn lượng tự do?	los3, xuats2
-F22.A8	Xác nhận đặt món đồng thời	use-case.10-module.m03.ver0.6.md	604	gius4	Chốt và giữ	
-F22.A9	Nguồn nhập thêm hoặc được mở khóa	use-case.10-module.m03.ver0.6.md	606	bus2	Đủ lô khác?	khoas5, bus2
-F22.E1	Nguyên liệu hoặc thời điểm không hợp lệ	use-case.10-module.m03.ver0.6.md	610	los4	Xếp lô FEFO	
-F22.E2	Dữ liệu không đủ hoặc không tải được	use-case.10-module.m03.ver0.6.md	611	los2	Còn dùng được?	
-F22.E3	Yêu cầu đưa lô bị chặn vào sử dụng	use-case.10-module.m03.ver0.6.md	612	los2	Còn dùng được?	
-F22.E4	Tình trạng hoặc lượng thay đổi trước khi xuất	use-case.10-module.m03.ver0.6.md	613	los4	Xếp lô FEFO	
-F22.E5	Lô ưu tiên thiếu giá khi tính chi phí	use-case.10-module.m03.ver0.6.md	614	xuats9	Chặn cả đơn	
-F22.E6	Không có quyền hoặc lỗi nhật ký	use-case.10-module.m03.ver0.6.md	615	los4	Xếp lô FEFO	
-F23	Quản lý thông tin nhà cung cấp	use-case.10-module.m04.ver0.4.md	30	danhs1	Nguồn còn mở?	nhans1, danhs1
-F23.A1	Tra cứu hoặc mở lịch sử nhập	use-case.10-module.m04.ver0.4.md	52	danhs1	Nguồn còn mở?	
-F23.A2	Thông tin gần trùng	use-case.10-module.m04.ver0.4.md	53	danhs1	Nguồn còn mở?	
-F23.A3	Ngừng hoặc khôi phục	use-case.10-module.m04.ver0.4.md	54	nhans8	Dừng nhập	nhans8, danhs1, suanhaps5
-F23.A4	Xóa hồ sơ tạo nhầm	use-case.10-module.m04.ver0.4.md	55	danhs1	Nguồn còn mở?	
-F23.A5	Hủy hoặc gửi lại	use-case.10-module.m04.ver0.4.md	56	danhs1	Nguồn còn mở?	
-F23.E1	Mã trùng, dữ liệu thiếu hoặc không hợp lệ	use-case.10-module.m04.ver0.4.md	60	danhs1	Nguồn còn mở?	
-F23.E2	Sai quyền hoặc phạm vi	use-case.10-module.m04.ver0.4.md	61	danhs1	Nguồn còn mở?	
-F23.E3	Hồ sơ đổi hoặc vừa có tham chiếu	use-case.10-module.m04.ver0.4.md	62	danhs1	Nguồn còn mở?	
-F23.E4	Lỗi tải hoặc lưu	use-case.10-module.m04.ver0.4.md	63	danhs1	Nguồn còn mở?	
-F24	Liên kết nguyên liệu với nhà cung cấp	use-case.10-module.m04.ver0.4.md	65	danhs2	Đúng vật tư?	danhs1
-F24.A1	Chỉ xem	use-case.10-module.m04.ver0.4.md	87	danhs2	Đúng vật tư?	
-F24.A2	Gỡ liên kết	use-case.10-module.m04.ver0.4.md	88	danhs2	Đúng vật tư?	
-F24.A3	Nguyên liệu chưa có trong danh mục	use-case.10-module.m04.ver0.4.md	89	danhs6	Bổ sung mã	danhs6
-F24.A4	Kho nhập khi chưa có liên kết	use-case.10-module.m04.ver0.4.md	90	nhans1	Nhận hàng	nhans1, danhs2
-F24.E1	Sai quyền hoặc danh mục ngừng khi thêm, sửa	use-case.10-module.m04.ver0.4.md	94	danhs2	Đúng vật tư?	
-F24.E2	Trùng cặp hoặc phiên bản đã đổi	use-case.10-module.m04.ver0.4.md	95	danhs2	Đúng vật tư?	
-F24.E3	Lỗi ghi hoặc chưa rõ kết quả	use-case.10-module.m04.ver0.4.md	96	danhs2	Đúng vật tư?	
-F25	Theo dõi lịch sử giá nhập nguyên liệu	use-case.10-module.m04.ver0.4.md	98	danhs5	Xem lịch sử	danhs5, suanhaps1
-F25.A1	So sánh các lần nhập	use-case.10-module.m04.ver0.4.md	121	danhs5	Xem lịch sử	
-F25.A2	Lượng bằng 0 hoặc giá gốc bằng 0	use-case.10-module.m04.ver0.4.md	122	danhs5	Xem lịch sử	
-F25.A3	Phiếu đã đảo hoặc đã sửa nhà cung cấp	use-case.10-module.m04.ver0.4.md	123	danhs5	Xem lịch sử	
-F25.A4	Cần sửa giá đã xác nhận	use-case.10-module.m04.ver0.4.md	124	suanhaps6	Sửa giá trị	
-F25.A5	Chưa có phiếu phù hợp	use-case.10-module.m04.ver0.4.md	125	danhs5	Xem lịch sử	
-F25.E1	Thiếu giá hoặc quy đổi lịch sử	use-case.10-module.m04.ver0.4.md	129	danhs5	Xem lịch sử	
-F25.E2	Không có quyền hoặc lỗi tải	use-case.10-module.m04.ver0.4.md	130	danhs5	Xem lịch sử	
-F26	Thống kê và gợi ý nhu cầu nhập nguyên liệu	use-case.10-module.m04.ver0.4.md	132	baos6	Rà bổ sung	danhs5, baos6
-F26.A1	Khả dụng thấp hơn hoặc bằng ngưỡng đã thiết lập	use-case.10-module.m04.ver0.4.md	155	baos6	Rà bổ sung	
-F26.A2	Không bán hoặc không sử dụng có xác minh	use-case.10-module.m04.ver0.4.md	156	baos6	Rà bổ sung	
-F26.A3	Nguồn gần hết hạn, bị khóa hoặc có hàng dự kiến giao	use-case.10-module.m04.ver0.4.md	157	baos6	Rà bổ sung	
-F26.A4	Ví dụ khoai tây	use-case.10-module.m04.ver0.4.md	158	baos6	Rà bổ sung	
-F26.E1	Thiếu dữ liệu hoặc không có ngày đầy đủ	use-case.10-module.m04.ver0.4.md	162	baos6	Rà bổ sung	
-F26.E2	Số ngày hoặc dự phòng sai, hoặc nguồn số liệu thay đổi	use-case.10-module.m04.ver0.4.md	163	baos6	Rà bổ sung	
-F26.E3	Sai quyền hoặc lỗi tải	use-case.10-module.m04.ver0.4.md	164	baos6	Rà bổ sung	
-F27	Lập và cập nhật phiếu nhập kho	use-case.10-module.m05.ver0.5.md	160	nhans2	Lập phiếu nháp	indexs1, nhans1, nhans2, danhs4
-F27.A1	Sửa phiếu Nháp	use-case.10-module.m05.ver0.5.md	190	nhans2	Lập phiếu nháp	
-F27.A2	Nhận nhiều đợt	use-case.10-module.m05.ver0.5.md	191	nhans1	Nhận hàng	
-F27.A3	Khác giá hoặc quy cách của cùng nguyên liệu	use-case.10-module.m05.ver0.5.md	192	nhans2	Lập phiếu nháp	
-F27.A4	Có chiết khấu toàn phiếu	use-case.10-module.m05.ver0.5.md	193	nhans2	Lập phiếu nháp	
-F27.A5	Hàng không đạt hoặc thiếu	use-case.10-module.m05.ver0.5.md	194	nhans6	Ghi nhận 0	
-F27.A6	Hủy phiếu Nháp đã lưu	use-case.10-module.m05.ver0.5.md	195	nhans2	Lập phiếu nháp	
-F27.A7	Giá trị hàng bằng 0	use-case.10-module.m05.ver0.5.md	196	nhans2	Lập phiếu nháp	
-F27.A8	Toàn bộ không đạt hoặc đợt giao thiếu toàn bộ đã xác minh	use-case.10-module.m05.ver0.5.md	197	nhans6	Ghi nhận 0	
-F27.A9	Phần lẻ khi kiểm nhận	use-case.10-module.m05.ver0.5.md	198	nhans2	Lập phiếu nháp	
-F27.E1	Thiếu hoặc sai dữ liệu	use-case.10-module.m05.ver0.5.md	202	nhans9	Giữ nháp	
-F27.E2	Tổng lô không khớp hoặc quy cách không rõ	use-case.10-module.m05.ver0.5.md	203	nhans9	Giữ nháp	
-F27.E3	Nhà cung cấp hoặc nguyên liệu ngừng sử dụng	use-case.10-module.m05.ver0.5.md	204	nhans8	Dừng nhập	nhans8
-F27.E4	Không có quyền hoặc phiếu đã đổi trạng thái	use-case.10-module.m05.ver0.5.md	205	nhans9	Giữ nháp	
-F27.E5	Trùng mã phiếu hoặc dấu hiệu giao hàng được ghi hai lần	use-case.10-module.m05.ver0.5.md	206	nhans9	Giữ nháp	
-F27.E6	Lỗi lưu hoặc nhật ký	use-case.10-module.m05.ver0.5.md	207	nhans9	Giữ nháp	
-F28	Kiểm nhận và xác nhận nhập kho	use-case.10-module.m05.ver0.5.md	209	nhans3	Đủ căn cứ?	indexs1, nhans3, nhans4
-F28.A1	Cần sửa trước khi nhận chính thức	use-case.10-module.m05.ver0.5.md	242	nhans9	Giữ nháp	
-F28.A2	Gửi lại hoặc người khác vừa xác nhận	use-case.10-module.m05.ver0.5.md	243	nhans4	Ghi lô và tiền	
-F28.A3	Phần đạt còn hạn chế riêng	use-case.10-module.m05.ver0.5.md	244	nhans4	Ghi lô và tiền	nhans4
-F28.A4	Nhập liệu sau thời điểm nhận	use-case.10-module.m05.ver0.5.md	245	nhans3	Đủ căn cứ?	
-F28.A5	Xác nhận thiếu/hỏng hoặc không có phần đạt	use-case.10-module.m05.ver0.5.md	246	nhans6	Ghi nhận 0	indexs6, nhans6
-F28.A6	Một nguyên liệu có nhiều dòng hoặc lô	use-case.10-module.m05.ver0.5.md	247	nhans4	Ghi lô và tiền	
-F28.A7	Nhập thêm khi đang có lượt giữ	use-case.10-module.m05.ver0.5.md	248	nhans5	Rà nguồn mới	
-F28.A8	Có lô cách ly	use-case.10-module.m05.ver0.5.md	249	nhans4	Ghi lô và tiền	nhans4
-F28.A9	Gửi lại cùng giao dịch	use-case.10-module.m05.ver0.5.md	250	nhans4	Ghi lô và tiền	
-F28.A10	Nhiều phiếu khác nhau cùng nhập một nguyên liệu	use-case.10-module.m05.ver0.5.md	251	nhans4	Ghi lô và tiền	
-F28.A11	Dữ liệu nguồn đã lưu nhưng bảng tổng hợp cập nhật chậm	use-case.10-module.m05.ver0.5.md	252	nhans4	Ghi lô và tiền	
-F28.A12	Phiếu không có lượng vào kho	use-case.10-module.m05.ver0.5.md	253	nhans6	Ghi nhận 0	nhans6
-F28.A13	Có nguồn để xét bù giữ cần xử lý	use-case.10-module.m05.ver0.5.md	254	nhans5	Rà nguồn mới	nhans5
-F28.E1	Phiếu thiếu dữ liệu hoặc có lô không hợp lệ	use-case.10-module.m05.ver0.5.md	258	nhans9	Giữ nháp	nhans9
-F28.E2	Dữ liệu hoặc quyền đã thay đổi	use-case.10-module.m05.ver0.5.md	259	nhans9	Giữ nháp	
-F28.E3	Thuộc phạm vi kiểm kê đang khóa nhập theo M07 F36	use-case.10-module.m05.ver0.5.md	260	nhans9	Giữ nháp	nhans3, nhans9
-F28.E4	Không có quyền xác nhận hoặc phê duyệt đảo	use-case.10-module.m05.ver0.5.md	261	nhans9	Giữ nháp	indexs10
-F28.E5	Lỗi tạo lô, ghi giá nguồn hoặc cập nhật tồn	use-case.10-module.m05.ver0.5.md	262	nhans9	Giữ nháp	
-F28.E6	Lỗi nhật ký hoặc cập nhật màn hình sau thành công	use-case.10-module.m05.ver0.5.md	263	nhans4	Ghi lô và tiền	
-F28.E7	Thiếu căn cứ tiền hoặc lượng đạt làm tròn về 0	use-case.10-module.m05.ver0.5.md	264	nhans9	Giữ nháp	nhans3, nhans9
-F28.E8	Gọi cập nhật ngoài F28 hoặc không có nguồn xác nhận hợp lệ	use-case.10-module.m05.ver0.5.md	265	nhans9	Giữ nháp	
-F28.E9	Thiếu dữ liệu hoặc phân bổ sai	use-case.10-module.m05.ver0.5.md	266	nhans9	Giữ nháp	
-F28.E10	Không ghi được một lô, giao dịch hoặc số dư	use-case.10-module.m05.ver0.5.md	267	nhans9	Giữ nháp	nhans9
-F28.E11	Số dư nguồn không khớp hoặc phát sinh xung đột dữ liệu	use-case.10-module.m05.ver0.5.md	268	nhans9	Giữ nháp	
-F28.E12	Nhật ký bổ sung lỗi sau khi đã hoàn tất	use-case.10-module.m05.ver0.5.md	269	nhans4	Ghi lô và tiền	
-F29	Tra cứu lịch sử nhập kho và xử lý sai sót	use-case.10-module.m05.ver0.5.md	271	suanhaps1	Tra phiếu gốc	suanhaps1, baos1
-F29.A1	Phát hiện sai sau xác nhận	use-case.10-module.m05.ver0.5.md	304	suanhaps2	Đề nghị sửa	nhans7
-F29.A2	Đảo toàn bộ phiếu đủ điều kiện	use-case.10-module.m05.ver0.5.md	305	suanhaps7	Đảo toàn phiếu	suanhaps7
-F29.A3	Từ chối hoặc rút đề nghị đảo	use-case.10-module.m05.ver0.5.md	306	suanhaps7	Đảo toàn phiếu	
-F29.A4	Manager kiểm tra sau nhập	use-case.10-module.m05.ver0.5.md	307	suanhaps1	Tra phiếu gốc	
-F29.A5	Ghi nhận đã xử lý phần không đạt đầu vào	use-case.10-module.m05.ver0.5.md	308	huys6	Ghi việc bỏ	indexs6, nhans6, huys6
-F29.A6	Sửa số liệu kiểm nhận hoặc quy đổi đã xác nhận	use-case.10-module.m05.ver0.5.md	309	suanhaps2	Đề nghị sửa	nhans7, suanhaps2, suanhaps3, suanhaps4, lechs8
-F29.A7	Sửa nhà cung cấp chọn nhầm trên phiếu đã xác nhận	use-case.10-module.m05.ver0.5.md	310	suanhaps5	Đổi nguồn mua	danhs5, suanhaps5
-F29.A8	Tra cứu phiếu có nguồn sơ chế trước chuyển đổi	use-case.10-module.m05.ver0.5.md	311	suanhaps1	Tra phiếu gốc	
-F29.A9	Tìm theo ngày nhận thực tế	use-case.10-module.m05.ver0.5.md	312	suanhaps1	Tra phiếu gốc	
-F29.A10	Xem phiếu Nháp hoặc Đã hủy	use-case.10-module.m05.ver0.5.md	313	suanhaps1	Tra phiếu gốc	
-F29.A11	Xem phiếu có đảo hoặc điều chỉnh	use-case.10-module.m05.ver0.5.md	314	suanhaps1	Tra phiếu gốc	
-F29.A12	Nhập và đảo ở hai kỳ khác nhau	use-case.10-module.m05.ver0.5.md	315	suanhaps1	Tra phiếu gốc	
-F29.A13	Không có kết quả	use-case.10-module.m05.ver0.5.md	316	suanhaps1	Tra phiếu gốc	
-F29.A14	Một tham chiếu mua hàng có nhiều đợt nhận	use-case.10-module.m05.ver0.5.md	317	suanhaps1	Tra phiếu gốc	
-F29.A15	Kiểm tra hao hụt đầu vào	use-case.10-module.m05.ver0.5.md	318	suanhaps1	Tra phiếu gốc	
-F29.A16	Nhận toàn bộ không đạt hoặc không có thực nhận	use-case.10-module.m05.ver0.5.md	319	suanhaps1	Tra phiếu gốc	
-F29.A17	Tra cứu phiếu đã đính chính nhà cung cấp	use-case.10-module.m05.ver0.5.md	320	suanhaps5	Đổi nguồn mua	
-F29.A18	So hai lần nhập	use-case.10-module.m05.ver0.5.md	321	suanhaps1	Tra phiếu gốc	
-F29.A19	Giá gốc bằng 0	use-case.10-module.m05.ver0.5.md	322	suanhaps1	Tra phiếu gốc	
-F29.A20	Xem phiếu đã đảo	use-case.10-module.m05.ver0.5.md	323	suanhaps1	Tra phiếu gốc	
-F29.A21	Chưa có lần nhập	use-case.10-module.m05.ver0.5.md	324	suanhaps1	Tra phiếu gốc	
-F29.A22	Sửa sai giá đã xác nhận	use-case.10-module.m05.ver0.5.md	325	suanhaps6	Sửa giá trị	suanhaps6
-F29.A23	Từ chối hoặc rút đề nghị giá	use-case.10-module.m05.ver0.5.md	326	suanhaps6	Sửa giá trị	
-F29.A24	Gửi lại quyết định điều chỉnh	use-case.10-module.m05.ver0.5.md	327	suanhaps6	Sửa giá trị	
-F29.A25	Mẫu số bằng 0	use-case.10-module.m05.ver0.5.md	328	suanhaps6	Sửa giá trị	
-F29.A26	Điều chỉnh giá của phiếu có hao hụt đầu vào	use-case.10-module.m05.ver0.5.md	329	suanhaps6	Sửa giá trị	suanhaps6
-F29.A27	Nguồn nhập đã đính chính nhà cung cấp	use-case.10-module.m05.ver0.5.md	330	suanhaps5	Đổi nguồn mua	
-F29.A28	Tra cứu đính chính giá của mẻ trước chuyển đổi	use-case.10-module.m05.ver0.5.md	331	suanhaps6	Sửa giá trị	
-F29.E1	Đảo phiếu không còn đủ điều kiện	use-case.10-module.m05.ver0.5.md	335	suanhaps7	Đảo toàn phiếu	suanhaps7
-F29.E2	Dùng hủy/đảo để xóa hàng hỏng thực tế	use-case.10-module.m05.ver0.5.md	336	huys6	Ghi việc bỏ	
-F29.E3	Không đủ căn cứ sửa nguồn sau giao dịch	use-case.10-module.m05.ver0.5.md	337	suanhaps8	Chờ đối soát	suanhaps3, suanhaps8
-F29.E4	Bộ lọc không hợp lệ	use-case.10-module.m05.ver0.5.md	338	suanhaps1	Tra phiếu gốc	
-F29.E5	Không có quyền xem phiếu, lô hoặc giá trị	use-case.10-module.m05.ver0.5.md	339	suanhaps1	Tra phiếu gốc	
-F29.E6	Lỗi tải danh sách hoặc chi tiết	use-case.10-module.m05.ver0.5.md	340	suanhaps1	Tra phiếu gốc	
-F29.E7	Yêu cầu sửa hoặc xóa phiếu đã xác nhận từ lịch sử	use-case.10-module.m05.ver0.5.md	341	suanhaps2	Đề nghị sửa	
-F29.E8	Tổng hợp chưa đầy đủ hoặc không đối soát được	use-case.10-module.m05.ver0.5.md	342	suanhaps1	Tra phiếu gốc	
-F29.E9	Lỗi nhật ký tra cứu	use-case.10-module.m05.ver0.5.md	343	suanhaps1	Tra phiếu gốc	
-F29.E10	Không có quyền hoặc nguồn ngoài phạm vi	use-case.10-module.m05.ver0.5.md	344	suanhaps6	Sửa giá trị	
-F29.E11	Thiếu giá nguồn hoặc quy đổi lịch sử	use-case.10-module.m05.ver0.5.md	345	suanhaps6	Sửa giá trị	
-F29.E12	Giá điều chỉnh không hợp lệ	use-case.10-module.m05.ver0.5.md	346	suanhaps6	Sửa giá trị	
-F29.E13	Không đối soát được phân bổ hoặc dữ liệu đã thay đổi	use-case.10-module.m05.ver0.5.md	347	suanhaps6	Sửa giá trị	suanhaps8
-F29.E14	Phiếu đã đảo hoặc sự việc đã được xử lý	use-case.10-module.m05.ver0.5.md	348	suanhaps6	Sửa giá trị	
-F29.E15	Không lưu đủ chứng từ và tác động giá trị	use-case.10-module.m05.ver0.5.md	349	suanhaps6	Sửa giá trị	suanhaps8
-F29.E16	Lỗi tải lịch sử hoặc nhật ký	use-case.10-module.m05.ver0.5.md	350	suanhaps1	Tra phiếu gốc	
-F30	Tự động giữ và giải phóng nguyên liệu theo đơn hàng	use-case.10-module.m06.ver0.7.md	46	gius4	Chốt và giữ	indexs4, gius4
-F30.A1	Thêm, giảm hoặc tách phần	use-case.10-module.m06.ver0.7.md	68	gius1	Tính nhu cầu	
-F30.A2	Hủy trước tiếp nhận	use-case.10-module.m06.ver0.7.md	69	huydons3	Giải phóng giữ	gius7, huydons3
-F30.A3	Nguồn đang giữ mất điều kiện hoặc có lô nhập mới	use-case.10-module.m06.ver0.7.md	70	bus3	Cập nhật giữ	thieus4, bus1, bus3
-F30.A4	Gửi lại cùng yêu cầu	use-case.10-module.m06.ver0.7.md	71	gius4	Chốt và giữ	
-F30.A5	Đã thanh toán hoặc món bị tắt sau xác nhận	use-case.10-module.m06.ver0.7.md	72	bus5	Giữ cam kết	bus5
-F30.E1	Không đủ nguồn hoặc chưa xác định được	use-case.10-module.m06.ver0.7.md	76	gius8	Giữ đơn nháp	
-F30.E2	Hủy cạnh tranh với tiếp nhận	use-case.10-module.m06.ver0.7.md	77	huydons2	Bếp đã nhận?	huydons2
-F30.E3	Phiên, quyền hoặc ghi nhận không hợp lệ	use-case.10-module.m06.ver0.7.md	78	gius9	Chờ đối soát	
-F31	Tự động xuất kho theo định lượng và FEFO	use-case.10-module.m06.ver0.7.md	80	xuats3	Ghi phiếu xuất	indexs5, xuats2, xuats3, thus3
-F31.A1	Một nguyên liệu cần nhiều lô hoặc nhiều dòng dùng chung	use-case.10-module.m06.ver0.7.md	103	xuats2	Đủ để xuất?	
-F31.A2	Công thức thay đổi hoặc lô mất điều kiện	use-case.10-module.m06.ver0.7.md	104	xuats2	Đủ để xuất?	
-F31.A3	Trùng yêu cầu hoặc nhiều phiên cùng thao tác	use-case.10-module.m06.ver0.7.md	105	xuats10	Tra mã thao tác	
-F31.A4	Đã chọn lô khác trên thực tế	use-case.10-module.m06.ver0.7.md	106	lechs7	Bù A, ghi B	xuats6
-F31.A5	Nhu cầu làm lại	use-case.10-module.m06.ver0.7.md	107	lamlais4	Xuất làm lại	lamlais3, lamlais4, lamlais6, lamlais7
-F31.A6	Chỉ báo cáo hoặc nhật ký bổ sung cập nhật chậm	use-case.10-module.m06.ver0.7.md	108	xuats10	Tra mã thao tác	
-F31.E1	Đơn, định lượng, quy đổi hoặc quyền không hợp lệ	use-case.10-module.m06.ver0.7.md	112	xuats1	Chọn đơn chờ	
-F31.E2	Lô mất điều kiện, thiếu nguồn, giá trị hoặc căn cứ giữ	use-case.10-module.m06.ver0.7.md	113	xuats9	Chặn cả đơn	xuats9, thieus1, lamlais9
-F31.E3	Lỗi ghi bắt buộc, xung đột hoặc phạm vi kiểm kê bị khóa	use-case.10-module.m06.ver0.7.md	114	xuats10	Tra mã thao tác	xuats10
-F32	Lập phiếu xuất kho ngoài hoạt động bán hàng	use-case.10-module.m06.ver0.7.md	116	thus2	Lưu nháp	los7, thus1, thus2, thus3
-F32.A1	Sửa hoặc hủy Nháp	use-case.10-module.m06.ver0.7.md	138	thus2	Lưu nháp	thus2
-F32.A2	Trả phần nguyên liệu chưa dùng	use-case.10-module.m06.ver0.7.md	139	thus5	Xét hoàn lại	thus5, hoans1
-F32.A3	Phiếu đã ghi có sai sót hoặc mục đích là tiêu hủy	use-case.10-module.m06.ver0.7.md	140	thus6	Đổi nghiệp vụ	thus4, thus6
-F32.E1	Không có dòng phân bổ, thiếu nguồn, sai mục đích hoặc thiếu quyền	use-case.10-module.m06.ver0.7.md	144	thus7	Dừng xác nhận	thus7
-F32.E2	Phiếu trùng, xung đột hoặc lỗi ghi	use-case.10-module.m06.ver0.7.md	145	thus7	Dừng xác nhận	thus7
-F33	Ghi nhận hao hụt, hư hỏng và tiêu hủy nguyên liệu	use-case.10-module.m06.ver0.7.md	147	huys4	Đã xử lý thật?	indexs7, thus6, saus1, saus7, huys1, huys2, huys3, huys4, huys5
-F33.A1	Lô hết hạn hoặc cách ly cần tiêu hủy	use-case.10-module.m06.ver0.7.md	170	huys2	Lập đề nghị	indexs7, los9, huys2
-F33.A2	Phần đã xuất bị hỏng hoặc làm dư	use-case.10-module.m06.ver0.7.md	171	saus3	Phân loại mất	indexs8, xuats7, saus2, saus3
-F33.A3	Hoàn nguyên liệu thực tế chưa dùng	use-case.10-module.m06.ver0.7.md	172	hoans2	Đúng nguồn?	indexs8, xuats7, huydons6, thus5, saus6, hoans1, hoans2, hoans3, hoans4
-F33.A4	Hàng không đạt trước nhập hoặc hồ sơ đã ghi khi nhập	use-case.10-module.m06.ver0.7.md	173	huys6	Ghi việc bỏ	huys6
-F33.A5	Từ chối hoặc cần sửa hồ sơ xử lý	use-case.10-module.m06.ver0.7.md	174	huys7	Trả hồ sơ	huys3, huys7
-F33.A6	Đính chính phân loại hoặc hoàn phần đã phân loại	use-case.10-module.m06.ver0.7.md	175	hoans5	Sửa phần trùng	saus3, hoans4, hoans5
-F33.E1	Thiếu căn cứ hoặc số liệu vượt nguồn	use-case.10-module.m06.ver0.7.md	179	saus8	Chờ đối soát	saus8, hoans3, hoans7
-F33.E2	Hàng trả không đạt, hết hạn hoặc đang khóa kiểm kê	use-case.10-module.m06.ver0.7.md	180	hoans6	Ghi sự việc	hoans6
-F33.E3	Thiếu quyền, chưa duyệt hoặc khác bản duyệt	use-case.10-module.m06.ver0.7.md	181	huys8	Chặn xác nhận	huys4, huys8
-F33.E4	Sự việc đã ghi giảm hoặc lỗi ghi bắt buộc	use-case.10-module.m06.ver0.7.md	182	huys8	Chặn xác nhận	hoans7, huys8
-F34	Xử lý sai lệch nguyên liệu và điều chỉnh lô ngoài kiểm kê	use-case.10-module.m06.ver0.7.md	184	lechs4	Gửi đề nghị	los8, khoas1, thieus3, lechs1, lechs3, lechs4, lechs5
-F34.A1	Chỉ báo hết, chưa biết nguyên nhân	use-case.10-module.m06.ver0.7.md	217	lechs1	Ghi sự việc	
-F34.A2	Số đo khác đơn vị cơ sở	use-case.10-module.m06.ver0.7.md	218	lechs3	Đo lại đúng lô	lechs3
-F34.A3	Không có chênh lệch sau đối chiếu	use-case.10-module.m06.ver0.7.md	219	lechs3	Đo lại đúng lô	
-F34.A4	Phát hiện thừa	use-case.10-module.m06.ver0.7.md	220	lechs5	Ghi chênh lệch	lechs4
-F34.A5	Phát hiện hư hỏng cần tiêu hủy	use-case.10-module.m06.ver0.7.md	221	huys1	Xác định lô	saus7, huys1
-F34.A6	Thuộc một phiên kiểm kê	use-case.10-module.m06.ver0.7.md	222	lechs6	Về kiểm kê	indexs11, thieus5, lechs2, lechs6
-F34.A7	Manager từ chối	use-case.10-module.m06.ver0.7.md	223	lechs10	Không đổi tồn	lechs10
-F34.A8	Duyệt lại hoặc gửi lại sau mất kết nối	use-case.10-module.m06.ver0.7.md	224	lechs10	Không đổi tồn	
-F34.A9	Phát hiện giao dịch bị thiếu hoặc ghi sai	use-case.10-module.m06.ver0.7.md	225	lechs8	Chuyển F29	lechs8
-F34.A10	Rút hoặc hủy đề nghị chưa được duyệt	use-case.10-module.m06.ver0.7.md	226	lechs10	Không đổi tồn	
-F34.A11	Lượng thiếu đã nằm trong lượng xuất	use-case.10-module.m06.ver0.7.md	227	saus3	Phân loại mất	
-F34.A12	Lấy thực tế khác lô đã ghi	use-case.10-module.m06.ver0.7.md	228	lechs7	Bù A, ghi B	xuats6, duyets6, lechs7
-F34.A13	Phát hiện hàng không đạt trước khi xác nhận nhập	use-case.10-module.m06.ver0.7.md	229	nhans3	Đủ căn cứ?	
-F34.A14	Manager lập và tự duyệt	use-case.10-module.m06.ver0.7.md	230	lechs5	Ghi chênh lệch	lechs5
-F34.A15	Truy vết đính chính mẻ đã lưu trước chuyển đổi	use-case.10-module.m06.ver0.7.md	231	lechs4	Gửi đề nghị	
-F34.E1	Thiếu số kiểm tra hoặc sai cơ sở quy đổi	use-case.10-module.m06.ver0.7.md	235	lechs9	Chờ xác minh	
-F34.E2	Lô chưa xác định hoặc hàng không rõ nguồn	use-case.10-module.m06.ver0.7.md	236	lechs9	Chờ xác minh	thieus6, lechs9
-F34.E3	Số dư hoặc giao dịch thay đổi sau kiểm tra	use-case.10-module.m06.ver0.7.md	237	lechs10	Không đổi tồn	lechs10
-F34.E4	Sự việc đã được xử lý hoặc có đề nghị trùng	use-case.10-module.m06.ver0.7.md	238	lechs10	Không đổi tồn	
-F34.E5	Vượt quyền hoặc lô đang khóa kiểm kê	use-case.10-module.m06.ver0.7.md	239	lechs10	Không đổi tồn	
-F34.E6	Lượng điều chỉnh không hợp lệ hoặc thiếu căn cứ giá trị	use-case.10-module.m06.ver0.7.md	240	lechs5	Ghi chênh lệch	
-F34.E7	Đề nghị đã được rút, sửa hoặc có quyết định khác	use-case.10-module.m06.ver0.7.md	241	lechs10	Không đổi tồn	
-F34.E8	Lỗi ghi chứng từ hoặc cập nhật số dư	use-case.10-module.m06.ver0.7.md	242	lechs10	Không đổi tồn	lechs10
-F34.E9	Chỉ lỗi nhật ký bổ sung sau điều chỉnh thành công	use-case.10-module.m06.ver0.7.md	243	lechs10	Không đổi tồn	
-F34.E10	Sửa nguồn lô chưa đủ căn cứ	use-case.10-module.m06.ver0.7.md	244	lechs7	Bù A, ghi B	
-F34.E11	Chênh lệch chỉ do làm tròn hoặc chưa rõ phần đã xuất	use-case.10-module.m06.ver0.7.md	245	lechs9	Chờ xác minh	lechs9
-F35	Tra cứu lịch sử xuất kho	use-case.10-module.m06.ver0.7.md	247	baos1	Tra nguồn	indexs12, xuats5, thus4, huys5, baos1
-F35.A1	Đối chiếu một dòng món	use-case.10-module.m06.ver0.7.md	276	baos1	Tra nguồn	
-F35.A2	Xem phiếu chưa xác nhận	use-case.10-module.m06.ver0.7.md	277	baos1	Tra nguồn	
-F35.A3	Xem hoàn nhập	use-case.10-module.m06.ver0.7.md	278	hoans4	Hoàn đúng lô	hoans2
-F35.A4	Xuất và hoàn khác ngày	use-case.10-module.m06.ver0.7.md	279	hoans4	Hoàn đúng lô	hoans4
-F35.A5	Xem điều chỉnh giá trị	use-case.10-module.m06.ver0.7.md	280	baos1	Tra nguồn	
-F35.A6	Xem điều chỉnh số lượng liên quan	use-case.10-module.m06.ver0.7.md	281	baos1	Tra nguồn	suanhaps4
-F35.A7	Không có kết quả	use-case.10-module.m06.ver0.7.md	282	baos1	Tra nguồn	
-F35.A8	Hao hụt nằm trong lượng đã xuất	use-case.10-module.m06.ver0.7.md	283	saus4	Đọc tổn thất	saus4
-F35.A9	Xem sửa nguồn và phiên bản công thức	use-case.10-module.m06.ver0.7.md	284	baos1	Tra nguồn	
-F35.A10	Chi phí đầu vào và chế biến	use-case.10-module.m06.ver0.7.md	285	saus4	Đọc tổn thất	
-F35.E1	Bộ lọc không hợp lệ	use-case.10-module.m06.ver0.7.md	289	baos1	Tra nguồn	
-F35.E2	Ngoài quyền xem phiếu, lô hoặc giá	use-case.10-module.m06.ver0.7.md	290	baos1	Tra nguồn	
-F35.E3	Lỗi tải hoặc thiếu liên kết nguồn	use-case.10-module.m06.ver0.7.md	291	baos1	Tra nguồn	
-F35.E4	Yêu cầu sửa hoặc xóa lịch sử	use-case.10-module.m06.ver0.7.md	292	baos1	Tra nguồn	
-F35.E5	Không đủ dữ liệu tổng hợp	use-case.10-module.m06.ver0.7.md	293	baos1	Tra nguồn	
-F35.E6	Lỗi nhật ký tra cứu	use-case.10-module.m06.ver0.7.md	294	baos1	Tra nguồn	
-F36	Tạo và quản lý phiên kiểm kê	use-case.10-module.m07.ver0.4.md	47	kiems1	Chọn phạm vi	indexs11, hoans6, huys8, kiems1, kiems2, kiems3
-F36.A1	Sửa Nháp	use-case.10-module.m07.ver0.4.md	83	kiems1	Chọn phạm vi	
-F36.A2	Chỉ kiểm một số lô	use-case.10-module.m07.ver0.4.md	84	kiems1	Chọn phạm vi	
-F36.A3	Kiểm toàn kho hằng ngày hoặc kiểm nhanh theo nguyên liệu	use-case.10-module.m07.ver0.4.md	85	kiems1	Chọn phạm vi	kiems1
-F36.A4	Kho hủy phiên do mình lập trước khi gửi duyệt	use-case.10-module.m07.ver0.4.md	86	kiems6	Gỡ khóa phiên	kiems6
-F36.A5	Manager hủy phiên Chờ duyệt hoặc phiên cần kiểm soát	use-case.10-module.m07.ver0.4.md	87	kiems6	Gỡ khóa phiên	kiems6
-F36.A6	Thay đổi phạm vi sau khi đã bắt đầu	use-case.10-module.m07.ver0.4.md	88	kiems3	Chốt và khóa	
-F36.A7	Tiếp tục sau mất kết nối hoặc đăng nhập lại	use-case.10-module.m07.ver0.4.md	89	kiems3	Chốt và khóa	
-F36.A8	Có đơn đã giữ trước kiểm kê	use-case.10-module.m07.ver0.4.md	90	kiems3	Chốt và khóa	huydons3, kiems3
-F36.A9	Hủy phiên đã phát hiện thiếu hoặc hỏng	use-case.10-module.m07.ver0.4.md	91	kiems6	Gỡ khóa phiên	kiems6
-F36.A10	Manager tự thực hiện kiểm kê	use-case.10-module.m07.ver0.4.md	92	kiems1	Chọn phạm vi	
-F36.A11	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.4.md	93	kiems1	Chọn phạm vi	
-F36.A12	Mở kiểm kê nhanh từ sự cố	use-case.10-module.m07.ver0.4.md	94	thieus5	Kiểm kê nhanh	indexs11, thieus5, kiems1, lechs2, lechs6
-F36.E1	Phạm vi rỗng, mã trùng hoặc dữ liệu không hợp lệ	use-case.10-module.m07.ver0.4.md	98	kiems8	Không mở trùng	
-F36.E2	Phạm vi chồng một phiên đang khóa	use-case.10-module.m07.ver0.4.md	99	kiems8	Không mở trùng	kiems2, kiems8
-F36.E3	Không tải đủ số dư hoặc không lưu được khóa và dữ liệu chốt	use-case.10-module.m07.ver0.4.md	100	kiems8	Không mở trùng	kiems8
-F36.E4	Vượt quyền hủy	use-case.10-module.m07.ver0.4.md	101	kiems6	Gỡ khóa phiên	
-F36.E5	Trạng thái vừa thay đổi	use-case.10-module.m07.ver0.4.md	102	kiems3	Chốt và khóa	
-F36.E6	Lỗi hủy hoặc chưa xác định kết quả	use-case.10-module.m07.ver0.4.md	103	kiems6	Gỡ khóa phiên	
-F36.E7	Chỉ lỗi nhật ký sau thành công	use-case.10-module.m07.ver0.4.md	104	kiems3	Chốt và khóa	
-F36.E8	Không đọc hoặc lưu được dữ liệu giữ	use-case.10-module.m07.ver0.4.md	105	kiems8	Không mở trùng	kiems8
-F37	Ghi nhận số lượng tồn kho thực tế	use-case.10-module.m07.ver0.4.md	108	kiems4	Đếm từng lô	kiems4
-F37.A1	Đã kiểm và không còn hàng	use-case.10-module.m07.ver0.4.md	143	kiems4	Đếm từng lô	kiems4
-F37.A2	Cùng lô có nhiều phần	use-case.10-module.m07.ver0.4.md	144	kiems4	Đếm từng lô	
-F37.A3	Đếm lại hoặc sửa lỗi nhập	use-case.10-module.m07.ver0.4.md	145	kiems4	Đếm từng lô	
-F37.A4	Hàng ngoài danh sách hoặc chưa rõ nguồn	use-case.10-module.m07.ver0.4.md	146	kiems7	Ghi riêng	kiems7
-F37.A5	Hàng hỏng hoặc hết hạn vẫn còn	use-case.10-module.m07.ver0.4.md	147	kiems4	Đếm từng lô	
-F37.A6	Chưa kiểm xong	use-case.10-module.m07.ver0.4.md	148	kiems9	Đếm bổ sung	kiems9
-F37.A7	Manager trả về để bổ sung	use-case.10-module.m07.ver0.4.md	149	duyets9	Trả để kiểm lại	duyets9
-F37.A8	Lượng đã giữ vẫn hiện diện	use-case.10-module.m07.ver0.4.md	150	kiems4	Đếm từng lô	kiems4
-F37.A9	Nhiều phần có số lẻ	use-case.10-module.m07.ver0.4.md	151	kiems4	Đếm từng lô	
-F37.A10	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.4.md	152	kiems4	Đếm từng lô	
-F37.E1	Số âm, ô trống khi xác nhận kết quả hoặc dữ liệu không phải số	use-case.10-module.m07.ver0.4.md	156	kiems9	Đếm bổ sung	kiems9
-F37.E2	Thiếu cơ sở đo hoặc quy đổi không hợp lệ	use-case.10-module.m07.ver0.4.md	157	kiems9	Đếm bổ sung	kiems9
-F37.E3	Lô không thuộc danh sách hoặc không xác định được nguồn	use-case.10-module.m07.ver0.4.md	158	kiems7	Ghi riêng	kiems7
-F37.E4	Phiên không còn cho phép sửa hoặc khóa không còn hợp lệ	use-case.10-module.m07.ver0.4.md	159	kiems4	Đếm từng lô	
-F37.E5	Hai người sửa cùng dòng	use-case.10-module.m07.ver0.4.md	160	kiems4	Đếm từng lô	
-F37.E6	Lỗi lưu hoặc nhật ký	use-case.10-module.m07.ver0.4.md	161	kiems4	Đếm từng lô	
-F37.E7	Chưa phân biệt được nguồn hoặc phần đo trùng	use-case.10-module.m07.ver0.4.md	162	kiems9	Đếm bổ sung	
-F38	Đối chiếu tồn kho và xác định nguyên nhân chênh lệch	use-case.10-module.m07.ver0.4.md	165	duyets1	Lệch từng lô?	kiems5, duyets1
-F38.A1	Lọc dòng thiếu, thừa hoặc chưa kiểm	use-case.10-module.m07.ver0.4.md	202	kiems5	So với sổ chốt	
-F38.A2	Dòng có số dư chốt 0	use-case.10-module.m07.ver0.4.md	203	duyets1	Lệch từng lô?	duyets1
-F38.A3	Hai lô có chênh lệch ngược dấu	use-case.10-module.m07.ver0.4.md	204	duyets1	Lệch từng lô?	duyets1
-F38.A4	Số kiểm kê được sửa	use-case.10-module.m07.ver0.4.md	205	duyets1	Lệch từng lô?	
-F38.A5	Tất cả dòng đã kiểm đều khớp	use-case.10-module.m07.ver0.4.md	206	duyets1	Lệch từng lô?	
-F38.A6	Xem phiên đã hoàn tất hoặc hủy	use-case.10-module.m07.ver0.4.md	207	kiems5	So với sổ chốt	
-F38.A7	Lượng sau kiểm thấp hơn tổng giữ	use-case.10-module.m07.ver0.4.md	208	duyets5	Ghi và gỡ khóa	
-F38.A8	Phần lẻ khác nhau nhưng lượng theo dõi khớp	use-case.10-module.m07.ver0.4.md	209	duyets1	Lệch từng lô?	
-F38.A9	A thừa và B thiếu do ghi nhầm lô xuất	use-case.10-module.m07.ver0.4.md	210	duyets6	Sửa tại nguồn	duyets6, lechs7
-F38.A10	Đối soát tiêu thụ theo kỳ	use-case.10-module.m07.ver0.4.md	211	kiems5	So với sổ chốt	
-F38.A11	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.4.md	212	kiems5	So với sổ chốt	
-F38.A12	Chưa rõ nguyên nhân	use-case.10-module.m07.ver0.4.md	213	duyets2	Ghi nguyên nhân	duyets2
-F38.A13	Chọn Khác	use-case.10-module.m07.ver0.4.md	214	duyets2	Ghi nguyên nhân	duyets2
-F38.A14	Sai số nhập kết quả hoặc sai cơ sở đo	use-case.10-module.m07.ver0.4.md	215	duyets9	Trả để kiểm lại	
-F38.A15	Sai hoặc thiếu chứng từ nguồn	use-case.10-module.m07.ver0.4.md	216	duyets6	Sửa tại nguồn	kiems7
-F38.A16	Hàng hỏng/hết hạn nhưng chưa giảm lượng thực tế	use-case.10-module.m07.ver0.4.md	217	huys1	Xác định lô	
-F38.A17	Bổ sung kết luận sau khi đã hoàn tất	use-case.10-module.m07.ver0.4.md	218	duyets2	Ghi nguyên nhân	
-F38.A18	Tra cứu theo nguyên nhân	use-case.10-module.m07.ver0.4.md	219	kiems5	So với sổ chốt	
-F38.A19	Phiên được trả lại	use-case.10-module.m07.ver0.4.md	220	duyets9	Trả để kiểm lại	
-F38.A20	Thiếu sản lượng nhưng nguyên liệu đã xuất	use-case.10-module.m07.ver0.4.md	221	duyets2	Ghi nguyên nhân	
-F38.A21	Sửa nhầm lô thay vì ghi hao hụt	use-case.10-module.m07.ver0.4.md	222	duyets6	Sửa tại nguồn	
-F38.A22	Ghi chú phần lẻ hoặc ảnh hưởng giữ trên dòng khớp	use-case.10-module.m07.ver0.4.md	223	duyets2	Ghi nguyên nhân	
-F38.A23	Phân biệt định mức với hao hụt phát sinh	use-case.10-module.m07.ver0.4.md	224	duyets2	Ghi nguyên nhân	
-F38.A24	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.4.md	225	kiems5	So với sổ chốt	
-F38.A25	Phân biệt kiểm soát và tổn thất	use-case.10-module.m07.ver0.4.md	226	duyets2	Ghi nguyên nhân	duyets2
-F38.E1	Thiếu số dư chốt hoặc quy đổi	use-case.10-module.m07.ver0.4.md	230	duyets1	Lệch từng lô?	
-F38.E2	Thiếu dữ liệu giá	use-case.10-module.m07.ver0.4.md	231	duyets1	Lệch từng lô?	
-F38.E3	Dữ liệu chốt hoặc số dư trong phạm vi có dấu hiệu bị thay đổi	use-case.10-module.m07.ver0.4.md	232	duyets1	Lệch từng lô?	
-F38.E4	Không có quyền xem giá hoặc dữ liệu phiên	use-case.10-module.m07.ver0.4.md	233	duyets1	Lệch từng lô?	
-F38.E5	Lỗi tính hoặc tải dữ liệu	use-case.10-module.m07.ver0.4.md	234	duyets1	Lệch từng lô?	
-F38.E6	Lỗi nhật ký tra cứu	use-case.10-module.m07.ver0.4.md	235	duyets1	Lệch từng lô?	
-F38.E7	Dòng chênh lệch chưa có nguyên nhân hoặc thiếu mô tả bắt buộc	use-case.10-module.m07.ver0.4.md	236	duyets2	Ghi nguyên nhân	duyets8
-F38.E8	Kết luận thất thoát chưa có căn cứ	use-case.10-module.m07.ver0.4.md	237	duyets2	Ghi nguyên nhân	
-F38.E9	Kết quả kiểm kê vừa thay đổi	use-case.10-module.m07.ver0.4.md	238	duyets2	Ghi nguyên nhân	
-F38.E10	Không có quyền hoặc phiên không cho chỉnh	use-case.10-module.m07.ver0.4.md	239	duyets2	Ghi nguyên nhân	
-F38.E11	Chứng từ liên kết không tồn tại hoặc ngoài phạm vi	use-case.10-module.m07.ver0.4.md	240	duyets2	Ghi nguyên nhân	
-F38.E12	Lỗi lưu hoặc nhật ký	use-case.10-module.m07.ver0.4.md	241	duyets2	Ghi nguyên nhân	
-F38.E13	Nguyên nhân làm phát sinh xử lý trùng	use-case.10-module.m07.ver0.4.md	242	duyets2	Ghi nguyên nhân	
-F39	Phê duyệt kết quả và điều chỉnh tồn kho	use-case.10-module.m07.ver0.4.md	245	duyets4	Đủ căn cứ?	kiems5, duyets3, duyets4, duyets5
-F39.A1	Tất cả lô đều khớp	use-case.10-module.m07.ver0.4.md	283	duyets7	Đóng không bù	duyets7
-F39.A2	Manager yêu cầu kiểm tra lại	use-case.10-module.m07.ver0.4.md	284	duyets9	Trả để kiểm lại	duyets9
-F39.A3	Có cả thiếu và thừa	use-case.10-module.m07.ver0.4.md	285	duyets5	Ghi và gỡ khóa	
-F39.A4	Có giao dịch trên lô ngoài phạm vi	use-case.10-module.m07.ver0.4.md	286	duyets5	Ghi và gỡ khóa	
-F39.A5	Lô hết hạn trong lúc chờ duyệt	use-case.10-module.m07.ver0.4.md	287	duyets5	Ghi và gỡ khóa	duyets7
-F39.A6	Gửi lại yêu cầu đã xử lý	use-case.10-module.m07.ver0.4.md	288	duyets5	Ghi và gỡ khóa	
-F39.A7	Cần xử lý chứng từ nguồn trước	use-case.10-module.m07.ver0.4.md	289	duyets6	Sửa tại nguồn	duyets6, lechs7
-F39.A8	Nguyên nhân còn Chưa xác định	use-case.10-module.m07.ver0.4.md	290	duyets4	Đủ căn cứ?	
-F39.A9	Lô kiểm kê có lượng đã giữ chưa xuất	use-case.10-module.m07.ver0.4.md	291	duyets5	Ghi và gỡ khóa	duyets5
-F39.A10	Kiểm thiếu làm không đủ nguồn giữ	use-case.10-module.m07.ver0.4.md	292	duyets5	Ghi và gỡ khóa	bus1, bus3, duyets5
-F39.A11	Có hủy hoặc đổi nguồn giữ hợp lệ trong lúc kiểm	use-case.10-module.m07.ver0.4.md	293	duyets5	Ghi và gỡ khóa	duyets5
-F39.A12	Manager tự lập và tự duyệt	use-case.10-module.m07.ver0.4.md	294	duyets3	Gửi duyệt	duyets3
-F39.A13	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.4.md	295	duyets4	Đủ căn cứ?	
-F39.A14	Tra cứu chênh lệch mẻ hoặc phần dư lịch sử	use-case.10-module.m07.ver0.4.md	296	duyets4	Đủ căn cứ?	
-F39.E1	Chưa kiểm đủ hoặc thiếu nguyên nhân	use-case.10-module.m07.ver0.4.md	300	duyets3	Gửi duyệt	duyets8
-F39.E2	Thiếu căn cứ nguồn hoặc giá trị của lượng điều chỉnh	use-case.10-module.m07.ver0.4.md	301	duyets4	Đủ căn cứ?	duyets4
-F39.E3	Số dư hoặc giao dịch trong phạm vi khác căn cứ chốt	use-case.10-module.m07.ver0.4.md	302	duyets4	Đủ căn cứ?	
-F39.E4	Phiên, bản kết quả hoặc quyền đã thay đổi	use-case.10-module.m07.ver0.4.md	303	duyets4	Đủ căn cứ?	
-F39.E5	Sự việc đã được điều chỉnh hoặc tiêu hủy ở nơi khác	use-case.10-module.m07.ver0.4.md	304	duyets4	Đủ căn cứ?	duyets4
-F39.E6	Lượng/giá trị không hợp lệ hoặc gây số dư âm	use-case.10-module.m07.ver0.4.md	305	duyets4	Đủ căn cứ?	
-F39.E7	Không lưu đầy đủ quyết định, điều chỉnh, trạng thái hoặc gỡ khóa	use-case.10-module.m07.ver0.4.md	306	duyets10	Chưa hoàn tất	duyets10
-F39.E8	Chỉ lỗi nhật ký hoặc báo cáo sau hoàn tất	use-case.10-module.m07.ver0.4.md	307	duyets5	Ghi và gỡ khóa	
-F39.E9	Chưa lưu được tác động đến giữ	use-case.10-module.m07.ver0.4.md	308	duyets10	Chưa hoàn tất	duyets10
-F39.E10	Thiếu lý do duyệt hoặc căn cứ phần lẻ/giá trị	use-case.10-module.m07.ver0.4.md	309	duyets4	Đủ căn cứ?	
-F40	Hiển thị và tra cứu danh sách món bán tại quầy	use-case.10-module.m08.ver0.7.md	50	bans1	Tìm món	gius1, mons5, bans1
-F40.A1	Món hết nguyên liệu hoặc hết suất	use-case.10-module.m08.ver0.7.md	71	bans6	Chặn đặt mới	bans2, bans6
-F40.A2	Chưa xác định được khả dụng	use-case.10-module.m08.ver0.7.md	72	bans8	Chưa xác định	bans8
-F40.E1	Lỗi tải hoặc sai quyền	use-case.10-module.m08.ver0.7.md	76	bans1	Tìm món	
-F41	Tạo và cập nhật đơn hàng	use-case.10-module.m08.ver0.7.md	78	gius1	Tính nhu cầu	gius1
-F41.A1	Tách trước thanh toán	use-case.10-module.m08.ver0.7.md	100	gius1	Tính nhu cầu	
-F41.A2	Khách gọi thêm sau khi đã thanh toán hoặc đặt lại phần đã hủy	use-case.10-module.m08.ver0.7.md	101	gius1	Tính nhu cầu	
-F41.E1	Số phần không nguyên dương hoặc dữ liệu đổi	use-case.10-module.m08.ver0.7.md	105	gius1	Tính nhu cầu	
-F41.E2	Yêu cầu sửa trực tiếp đơn đã thanh toán	use-case.10-module.m08.ver0.7.md	106	gius1	Tính nhu cầu	
-F42	Kiểm tra đơn nháp trước thanh toán	use-case.10-module.m08.ver0.7.md	108	gius2	Đủ toàn đơn?	indexs3, los5, gius1, gius2, bans4
-F42.A1	Thêm, giảm hoặc tách trước thanh toán	use-case.10-module.m08.ver0.7.md	130	gius8	Giữ đơn nháp	gius8
-F42.A2	Lô mất điều kiện hoặc đang kiểm kê	use-case.10-module.m08.ver0.7.md	131	gius2	Đủ toàn đơn?	
-F42.A3	Giá hoặc trạng thái món đổi	use-case.10-module.m08.ver0.7.md	132	gias6	Báo giá mới	gias6
-F42.E1	Thiếu nguồn, hết trần, khóa hoặc giữ chưa xác định	use-case.10-module.m08.ver0.7.md	136	gius8	Giữ đơn nháp	gius8
-F42.E2	Dữ liệu thay đổi hoặc mất phản hồi	use-case.10-module.m08.ver0.7.md	137	gius2	Đủ toàn đơn?	
-F43	Quản lý và áp dụng chương trình giảm giá, tặng món	use-case.10-module.m08.ver0.7.md	139	gius3	Xác nhận thu	gius3
-F43.A1	Phiên bản mới hoặc ngừng mã	use-case.10-module.m08.ver0.7.md	161	gius3	Xác nhận thu	
-F43.A2	Giảm thủ công hoặc tặng món	use-case.10-module.m08.ver0.7.md	162	gius3	Xác nhận thu	
-F43.A3	Đối chiếu ánh xạ chương trình	use-case.10-module.m08.ver0.7.md	163	gius3	Xác nhận thu	
-F43.E1	Mã không đủ điều kiện, giảm quá nguồn hoặc quy tắc VAT lỗi	use-case.10-module.m08.ver0.7.md	167	gius3	Xác nhận thu	
-F43.E2	Dữ liệu đổi, vượt quyền hoặc lỗi ghi	use-case.10-module.m08.ver0.7.md	168	gius3	Xác nhận thu	
-F44	Thanh toán tiền mặt và phát hành hóa đơn	use-case.10-module.m08.ver0.7.md	170	gius4	Chốt và giữ	indexs4, gius3, gius4
-F44.A1	Không phải thu	use-case.10-module.m08.ver0.7.md	193	gius6	Không phải thu	gius6
-F44.A2	Khoản tiền thực tế có dấu hiệu thiếu hoặc thừa	use-case.10-module.m08.ver0.7.md	194	gius9	Chờ đối soát	gius9
-F44.A3	Màn hình bếp chậm hiện đơn	use-case.10-module.m08.ver0.7.md	195	gius5	Chờ bếp nhận	
-F44.A4	Đơn đã thanh toán, bếp báo thiếu nguồn	use-case.10-module.m08.ver0.7.md	196	thieus1	Chặn tiếp nhận	thieus2
-F44.A5	Làm lại sau hoàn thành	use-case.10-module.m08.ver0.7.md	197	lamlais7	Đơn làm lại 0đ	gius6, lamlais7
-F44.E1	Không đủ tiền, đã có thu gốc hoặc trạng thái không hợp lệ	use-case.10-module.m08.ver0.7.md	201	gius3	Xác nhận thu	
-F44.E2	Tiền hoặc lần ghi chưa được xác minh	use-case.10-module.m08.ver0.7.md	202	gius9	Chờ đối soát	gius9, chots2, chots7
-F44.E3	Lỗi lưu dữ liệu bắt buộc hoặc mất kết nối	use-case.10-module.m08.ver0.7.md	203	gius9	Chờ đối soát	gius9
-F45	Tra cứu và in lại hóa đơn	use-case.10-module.m08.ver0.7.md	205	chots1	Tra bill	chots1
-F45.A1	Có bill thay thế hoặc đơn ngày trước trùng số	use-case.10-module.m08.ver0.7.md	227	chots1	Tra bill	
-F45.E1	Máy in lỗi hoặc không tải được nguồn	use-case.10-module.m08.ver0.7.md	231	chots1	Tra bill	
-F46	Hủy đơn hàng và hoàn tiền	use-case.10-module.m08.ver0.7.md	233	huydons4	Xác minh hoàn	gius7, thieus7, huydons1, huydons2, huydons3, huydons4
-F46.A1	Khách bỏ Nháp trước khi phát sinh tiền	use-case.10-module.m08.ver0.7.md	255	huydons5	Bỏ nội dung	huydons5
-F46.A2	Hoàn khoản đã giảm nghĩa vụ trước	use-case.10-module.m08.ver0.7.md	256	huydons4	Xác minh hoàn	huydons4
-F46.A3	Hủy đề nghị hoàn chưa thực trả	use-case.10-module.m08.ver0.7.md	257	huydons4	Xác minh hoàn	huydons4
-F46.A4	Hủy sau khi bếp tiếp nhận hoặc chỉ hoàn một phần	use-case.10-module.m08.ver0.7.md	258	huydons6	Giữ xuất gốc	huydons6, hoans1
-F46.A5	Khách đổi món sau thanh toán	use-case.10-module.m08.ver0.7.md	259	huydons1	Kiểm đơn gốc	
-F46.E1	Thiếu lý do, vượt khoản có thể hoàn hoặc tiền chưa rõ	use-case.10-module.m08.ver0.7.md	263	huydons7	Chặn ghi hoàn	huydons7
-F46.E2	Hủy cạnh tranh với tiếp nhận hoặc thao tác ghi đồng thời	use-case.10-module.m08.ver0.7.md	264	huydons2	Bếp đã nhận?	xuats8, huydons1
-F47	Xử lý sai sót và điều chỉnh hóa đơn	use-case.10-module.m08.ver0.7.md	266	chots5	Thay hóa đơn	chots1, chots5
-F47.A1	Chưa tất toán và bill thay thế tiếp tục sai	use-case.10-module.m08.ver0.7.md	289	chots5	Thay hóa đơn	
-F47.A2	Khoản thiếu do sai bill không thu được	use-case.10-module.m08.ver0.7.md	290	chots5	Thay hóa đơn	
-F47.A3	Khách trả bổ sung về sau	use-case.10-module.m08.ver0.7.md	291	chots5	Thay hóa đơn	
-F47.A4	Ghi sai khoản thu hoặc sai tiến độ	use-case.10-module.m08.ver0.7.md	292	chots5	Thay hóa đơn	chots5
-F47.E1	Bill đã bị thay, dữ liệu nguồn đổi, quyền sai hoặc tiền chưa rõ	use-case.10-module.m08.ver0.7.md	299	chots5	Thay hóa đơn	
-F47.E2	Lỗi lưu bắt buộc	use-case.10-module.m08.ver0.7.md	300	chots5	Thay hóa đơn	
-F48	Đối soát tiền mặt và chốt ngày kinh doanh	use-case.10-module.m08.ver0.7.md	302	chots3	Đủ để chốt?	huydons7, chots2, chots3, chots4
-F48.A1	Đơn còn mở qua 00:00 hoặc ngày không bán	use-case.10-module.m08.ver0.7.md	325	chots3	Đủ để chốt?	
-F48.A2	Phát sinh sau ngày đã chốt	use-case.10-module.m08.ver0.7.md	326	chots4	Chốt ngày	chots4
-F48.A3	Khoản thiếu do sai bill hoặc chênh lệch kiểm kê nhập bù được xác nhận	use-case.10-module.m08.ver0.7.md	327	chots3	Đủ để chốt?	
-F48.A4	Nhập bù đơn giấy sau mất kết nối	use-case.10-module.m08.ver0.7.md	328	chots6	Nhập bù có căn cứ	chots6
-F48.E1	Chưa đủ điều kiện hoặc nguồn thay đổi trước chốt	use-case.10-module.m08.ver0.7.md	332	chots7	Giữ ngày mở	chots3, chots7
-F48.E2	Nhập bù trùng, thiếu căn cứ nguồn hoặc tiền chưa rõ	use-case.10-module.m08.ver0.7.md	333	chots6	Nhập bù có căn cứ	chots6
-F48.E3	Lỗi kết nối hoặc lỗi lưu	use-case.10-module.m08.ver0.7.md	334	chots7	Giữ ngày mở	
-F49	Hiển thị và theo dõi danh sách đơn hàng tại bếp	use-case.10-module.m09.ver0.4.md	36	xuats1	Chọn đơn chờ	gius4, gius5, xuats1, phiens7
-F49.A1	Đơn sang ngày mới còn chờ	use-case.10-module.m09.ver0.4.md	58	xuats1	Chọn đơn chờ	
-F49.A2	Đơn chưa hiện hoặc màn hình mở lại	use-case.10-module.m09.ver0.4.md	59	gius5	Chờ bếp nhận	
-F49.A3	Thoát hoặc thu hồi phiên	use-case.10-module.m09.ver0.4.md	60	phiens7	Kích hoạt ca	
-F49.A4	Tra cứu hồ sơ giao, mẻ hoặc phân bổ lịch sử	use-case.10-module.m09.ver0.4.md	61	xuats1	Chọn đơn chờ	
-F49.E1	Phiên hết hiệu lực, sai phạm vi hoặc lấy dữ liệu tiền	use-case.10-module.m09.ver0.4.md	65	phiens7	Kích hoạt ca	
-F49.E2	Lỗi tải hàng chờ	use-case.10-module.m09.ver0.4.md	66	gius5	Chờ bếp nhận	
-F50	Tiếp nhận đơn hàng và bắt đầu chế biến	use-case.10-module.m09.ver0.4.md	68	xuats2	Đủ để xuất?	indexs5, gius5, xuats1, xuats2, xuats3, bus6, lamlais7
-F50.A1	Công thức hoặc tình trạng lô thay đổi	use-case.10-module.m09.ver0.4.md	90	xuats2	Đủ để xuất?	
-F50.A2	Có nguồn nhập bổ sung hoặc vấn đề đã xác minh xong	use-case.10-module.m09.ver0.4.md	91	bus4	Thử nhận lại	bus4
-F50.A3	Đơn chứa đồ uống hoặc nhiều món dùng chung nguyên liệu	use-case.10-module.m09.ver0.4.md	92	xuats2	Đủ để xuất?	
-F50.A4	Gửi lại sau mất phản hồi	use-case.10-module.m09.ver0.4.md	93	xuats10	Tra mã thao tác	xuats10
-F50.A5	Món bị tắt sau xác nhận hoặc còn lô từ ngày trước	use-case.10-module.m09.ver0.4.md	94	bans5	Xét lại khi nhận	bus5, bans5
-F50.E1	Thiếu nguồn, giá trị hoặc căn cứ xuất	use-case.10-module.m09.ver0.4.md	98	xuats9	Chặn cả đơn	indexs13, xuats9, thieus1
-F50.E2	Hủy và tiếp nhận đồng thời	use-case.10-module.m09.ver0.4.md	99	xuats8	Dừng nhận	xuats8, huydons1
-F50.E3	Sai phiên, tiến độ, số phần hoặc yêu cầu tiếp nhận một phần	use-case.10-module.m09.ver0.4.md	100	xuats1	Chọn đơn chờ	
-F50.E4	Lỗi ghi bắt buộc hoặc điều kiện đổi tại mốc ghi	use-case.10-module.m09.ver0.4.md	101	xuats10	Tra mã thao tác	xuats10
-F51	Xác nhận hoàn thành đơn hàng	use-case.10-module.m09.ver0.4.md	103	xuats5	Hoàn thành	indexs5, xuats4, xuats5, lamlais5
-F51.A1	Đơn mang đi	use-case.10-module.m09.ver0.4.md	125	xuats5	Hoàn thành	
-F51.A2	Khách chưa đến nhận hoặc chưa lấy đủ	use-case.10-module.m09.ver0.4.md	126	xuats5	Hoàn thành	
-F51.A3	Gửi lại hoặc chỉ nhật ký, tổng hợp lỗi	use-case.10-module.m09.ver0.4.md	127	xuats5	Hoàn thành	
-F51.E1	Chưa tiếp nhận, hủy toàn bộ hoặc còn phần không đạt	use-case.10-module.m09.ver0.4.md	131	xuats4	Chế biến	
-F51.E2	Sai phiên, xung đột hoặc lỗi ghi	use-case.10-module.m09.ver0.4.md	132	xuats5	Hoàn thành	
-F52	Báo cáo và xử lý sự cố trong quá trình chế biến	use-case.10-module.m09.ver0.4.md	134	saus1	Báo sự việc	xuats4, huydons6, saus1
-F52.A1	Hết nguyên liệu thực tế hoặc đơn đã thu tiền thiếu nguồn	use-case.10-module.m09.ver0.4.md	156	thieus2	Báo sự cố	indexs13, khoas6, xuats9, thieus2, thieus7, bus4, bus7
-F52.A2	Nguyên liệu hư hỏng	use-case.10-module.m09.ver0.4.md	157	saus2	Đã xuất chưa?	xuats7, saus2
-F52.A3	Không thể chế biến	use-case.10-module.m09.ver0.4.md	158	thieus7	Xét hủy đơn	
-F52.A4	Làm sai món hoặc có phần không đạt	use-case.10-module.m09.ver0.4.md	159	lamlais1	Ghi phần lỗi	saus5, lamlais1
-F52.A5	Yêu cầu làm lại	use-case.10-module.m09.ver0.4.md	160	lamlais1	Ghi phần lỗi	saus5, lamlais1, lamlais2, lamlais3, lamlais4, lamlais6, lamlais9
-F52.A6	Khách không đến nhận món	use-case.10-module.m09.ver0.4.md	161	saus1	Báo sự việc	
-F52.A7	Lấy sai lô hoặc cần đính chính bằng chứng	use-case.10-module.m09.ver0.4.md	162	lechs7	Bù A, ghi B	lechs1
-F52.A8	Sự cố liên quan kiểm kê hoặc hạn dùng	use-case.10-module.m09.ver0.4.md	163	thieus5	Kiểm kê nhanh	khoas1
-F52.E1	Chưa có căn cứ, số liệu vượt nguồn hoặc còn hồ sơ trùng	use-case.10-module.m09.ver0.4.md	167	thieus6	Chờ xác minh	thieus6, saus8
-F52.E2	Yêu cầu làm lại phần đã hủy hoặc đang ngoài quyền	use-case.10-module.m09.ver0.4.md	168	lamlais8	Từ chối ghi	lamlais8
-F52.E3	Lỗi ghi hoặc chưa xác định kết quả	use-case.10-module.m09.ver0.4.md	169	saus1	Báo sự việc	
-F53	Tổng hợp doanh thu, chi phí và kết quả kinh doanh	use-case.10-module.m10.ver0.3.md	41	baos2	Tổng hợp kỳ	baos2
-F53.A1	Quản lý chi phí nội bộ	use-case.10-module.m10.ver0.3.md	63	baos2	Tổng hợp kỳ	
-F53.A2	Bill thay thế, hoàn hoặc làm lại	use-case.10-module.m10.ver0.3.md	64	baos2	Tổng hợp kỳ	
-F53.A3	Kỳ thiếu chi phí hoặc có ngoại lệ nhập bù	use-case.10-module.m10.ver0.3.md	65	baos2	Tổng hợp kỳ	
-F53.E1	Ngoài quyền hoặc nguồn chưa đối soát được	use-case.10-module.m10.ver0.3.md	69	baos2	Tổng hợp kỳ	
-F54	Thống kê tình hình tiêu thụ món ăn	use-case.10-module.m10.ver0.3.md	71	baos2	Tổng hợp kỳ	baos2
-F54.A1	Giới hạn trần hoặc hết nguyên liệu	use-case.10-module.m10.ver0.3.md	93	baos2	Tổng hợp kỳ	
-F54.A2	Món đổi tên, đã ngừng hoặc thay bill	use-case.10-module.m10.ver0.3.md	94	baos2	Tổng hợp kỳ	
-F54.E1	Số lượng thiếu, lỗi tải hoặc truy cập tiền ngoài quyền	use-case.10-module.m10.ver0.3.md	98	baos2	Tổng hợp kỳ	
-F55	Báo cáo nhập, xuất và tồn kho nguyên liệu	use-case.10-module.m10.ver0.3.md	100	baos2	Tổng hợp kỳ	indexs12, baos2
-F55.A1	Phiếu đảo hoặc điều chỉnh khác kỳ	use-case.10-module.m10.ver0.3.md	122	baos2	Tổng hợp kỳ	
-F55.A2	Hàng đã giữ hoặc đang kiểm	use-case.10-module.m10.ver0.3.md	123	baos2	Tổng hợp kỳ	
-F55.E1	Chênh tổng/lô hoặc lỗi tải	use-case.10-module.m10.ver0.3.md	127	baos8	Ghi phần thiếu	baos8
-F56	Báo cáo hao hụt và tổn thất nguyên liệu	use-case.10-module.m10.ver0.3.md	129	baos2	Tổng hợp kỳ	indexs12, baos2
-F56.A1	Xuất 4 kg có 0,4 kg hao hụt đã phân loại	use-case.10-module.m10.ver0.3.md	151	saus4	Đọc tổn thất	saus4
-F56.A2	Làm lại dưới ngưỡng hoặc lượng chưa xác minh	use-case.10-module.m10.ver0.3.md	152	lamlais5	Hậu kiểm ca	
-F56.E1	Nguồn xử lý trùng hoặc chưa đối soát	use-case.10-module.m10.ver0.3.md	156	baos2	Tổng hợp kỳ	
-F57	Cảnh báo nguyên liệu sắp hết và hết hàng	use-case.10-module.m10.ver0.3.md	158	baos6	Rà bổ sung	los10, baos6
-F57.A1	Ngưỡng chưa đặt hoặc tồn có giữ treo	use-case.10-module.m10.ver0.3.md	180	baos6	Rà bổ sung	
-F57.E1	Dữ liệu tồn/giữ thiếu	use-case.10-module.m10.ver0.3.md	184	baos6	Rà bổ sung	
-F58	Cảnh báo nguyên liệu sắp hết hạn và đã hết hạn	use-case.10-module.m10.ver0.3.md	186	baos7	Kiểm hạn lô	los2, baos7
-F58.A1	Sắp hết hạn chuyển thành hết hạn	use-case.10-module.m10.ver0.3.md	208	baos7	Kiểm hạn lô	los9
-F58.A2	Lô hết hạn đang giữ hoặc bị cách ly	use-case.10-module.m10.ver0.3.md	209	baos7	Kiểm hạn lô	
-F58.E1	Thiếu hạn bắt buộc, không theo dõi hạn, lỗi quét hoặc cấu hình không hợp lệ	use-case.10-module.m10.ver0.3.md	213	baos7	Kiểm hạn lô	
-F59	Ước lượng nguy cơ dư thừa trước hạn và phát hiện tồn chậm	use-case.10-module.m10.ver0.3.md	215	baos3	Xét bất thường	baos3
-F59.A1	Dữ liệu đủ và tốc độ bằng 0	use-case.10-module.m10.ver0.3.md	237	baos3	Xét bất thường	
-F59.A2	Lô không theo dõi hạn hoặc đã mất điều kiện	use-case.10-module.m10.ver0.3.md	238	baos3	Xét bất thường	
-F59.A3	Kết quả thay đổi hoặc hoàn khác kỳ	use-case.10-module.m10.ver0.3.md	239	baos3	Xét bất thường	
-F59.E1	Thiếu kỳ, thiếu cấu hình hoặc lượng ròng âm	use-case.10-module.m10.ver0.3.md	243	baos8	Ghi phần thiếu	baos8
-F60	Phát hiện và cảnh báo chênh lệch tồn kho bất thường	use-case.10-module.m10.ver0.3.md	245	baos3	Xét bất thường	baos3, baos4
-F60.A1	Chưa rõ nguyên nhân hoặc có kết quả khác kỳ	use-case.10-module.m10.ver0.3.md	268	baos8	Ghi phần thiếu	baos8
-F60.A2	Không có số dư chốt dương hoặc đếm chưa đủ	use-case.10-module.m10.ver0.3.md	269	baos3	Xét bất thường	
-F60.E1	Sự việc đã có cảnh báo hoặc thiếu cấu hình	use-case.10-module.m10.ver0.3.md	273	baos4	Mở cảnh báo	
-F61	Thống kê hỗ trợ đánh giá định lượng và nguồn cung cấp	use-case.10-module.m10.ver0.3.md	275	baos3	Xét bất thường	baos3
-F61.A1	Trộn hàng hoặc không biết lô thực lấy	use-case.10-module.m10.ver0.3.md	297	baos3	Xét bất thường	
-F61.A2	Thay đổi công thức hoặc giá mua	use-case.10-module.m10.ver0.3.md	298	baos3	Xét bất thường	
-F61.E1	Chứng từ bị đảo, nguồn không đủ hoặc sai quyền	use-case.10-module.m10.ver0.3.md	302	baos3	Xét bất thường	
-F62	Quản lý, cấu hình và theo dõi xử lý cảnh báo	use-case.10-module.m10.ver0.3.md	304	baos5	Kết thúc mục	lamlais2, baos4, baos5
-F62.A1	Hậu kiểm cuối ca một lần làm lại trong ngưỡng	use-case.10-module.m10.ver0.3.md	326	lamlais5	Hậu kiểm ca	lamlais5
-F62.A2	Đổi ngưỡng hoặc chuyển loại cảnh báo	use-case.10-module.m10.ver0.3.md	327	baos7	Kiểm hạn lô	baos7
-F62.A3	Chưa đủ căn cứ đóng	use-case.10-module.m10.ver0.3.md	328	baos5	Kết thúc mục	baos5
-F62.E1	Sai quyền, cấu hình không hợp lệ hoặc lưu chưa xác định	use-case.10-module.m10.ver0.3.md	332	baos4	Mở cảnh báo	
-F62.E2	Tác vụ cảnh báo lỗi hoặc quét lại	use-case.10-module.m10.ver0.3.md	333	baos4	Mở cảnh báo	
+F01	Đăng nhập	use-case.01-module.m10.ver0.20.md	181	phiens2	Đăng nhập được?	indexs10, phiens1, phiens2, phiens3, quyens5
+F01.A1	Đăng nhập sau thời gian chờ	use-case.01-module.m10.ver0.20.md	211	phiens9	Sai 3 lần, chờ	phiens9
+F01.A2	Đã có phiên hợp lệ	use-case.01-module.m10.ver0.20.md	212	phiens3	Mở phiên	
+F01.A3	Đăng nhập sau khi đổi mật khẩu	use-case.01-module.m10.ver0.20.md	213	phiens2	Đăng nhập được?	
+F01.A4	Nhân viên chuyển sang nhiệm vụ khác	use-case.01-module.m10.ver0.20.md	215	phiens1	Chọn tài khoản	phiens1
+F01.A5	Đăng nhập sau khi Admin đặt lại mật khẩu	use-case.01-module.m10.ver0.20.md	216	phiens2	Đăng nhập được?	
+F01.E1	Thiếu thông tin, tại bước 3	use-case.01-module.m10.ver0.20.md	220	phiens2	Đăng nhập được?	
+F01.E2	Sai thông tin xác thực, tại bước 4	use-case.01-module.m10.ver0.20.md	221	phiens9	Sai 3 lần, chờ	phiens2, phiens9
+F01.E3	Chưa hết thời gian chờ, tại bước 3	use-case.01-module.m10.ver0.20.md	222	phiens9	Sai 3 lần, chờ	phiens9
+F01.E4	Tài khoản bị khóa, tại bước 4	use-case.01-module.m10.ver0.20.md	223	phiens2	Đăng nhập được?	
+F01.E5	Lỗi xử lý đăng nhập	use-case.01-module.m10.ver0.20.md	224	phiens2	Đăng nhập được?	
+F01.E6	Lỗi nhật ký tại bước 6	use-case.01-module.m10.ver0.20.md	225	phiens3	Mở phiên	phiens3
+F01.E7	Thiếu hoặc sai liên kết tài khoản, tại bước 5	use-case.01-module.m10.ver0.20.md	227	phiens2	Đăng nhập được?	phiens2
+F02	Đăng xuất	use-case.01-module.m10.ver0.20.md	229	phiens5	Đóng phiên	phiens5
+F02.A1	Có dữ liệu chưa lưu, tại bước 2	use-case.01-module.m10.ver0.20.md	259	phiens10	Chọn giữ hay bỏ	phiens10
+F02.A2	Phiên đã hết hạn, tại bước 3	use-case.01-module.m10.ver0.20.md	260	phiens5	Đóng phiên	
+F02.A3	Chỉ kết thúc hỗ trợ	use-case.01-module.m10.ver0.20.md	261	hotros5	Về phiên gốc	hotros5
+F02.A4	Đăng xuất khi đang hỗ trợ	use-case.01-module.m10.ver0.20.md	262	hotros5	Về phiên gốc	phiens5, hotros5
+F02.E1	Không thể xác nhận việc vô hiệu hóa phiên, tại bước 3	use-case.01-module.m10.ver0.20.md	266	phiens10	Chọn giữ hay bỏ	phiens10
+F02.E2	Không ghi được nhật ký, tại bước 4	use-case.01-module.m10.ver0.20.md	267	phiens5	Đóng phiên	
+F03	Quản lý tài khoản nhân viên	use-case.01-module.m10.ver0.20.md	269	quyens1	Chọn hồ sơ	indexs10, phiens6, quyens1, quyens2, quyens3, quyens4, quyens5
+F03.A1	Tra cứu tài khoản, thay cho bước 2	use-case.01-module.m10.ver0.20.md	313	quyens1	Chọn hồ sơ	
+F03.A2	Cập nhật hồ sơ, thay cho bước 2	use-case.01-module.m10.ver0.20.md	314	quyens6	Cập nhật hồ sơ	quyens6
+F03.A3	Admin đặt lại mật khẩu	use-case.01-module.m10.ver0.20.md	315	quyens6	Cập nhật hồ sơ	
+F03.A4	Cấp tài khoản cho vai trò khác	use-case.01-module.m10.ver0.20.md	316	quyens2	Chọn vai trò	
+F03.A5	Khóa tài khoản	use-case.01-module.m10.ver0.20.md	317	quyens6	Cập nhật hồ sơ	quyens6
+F03.A6	Xem quyền của tài khoản	use-case.01-module.m10.ver0.20.md	318	quyens2	Chọn vai trò	
+F03.A7	Hủy trước khi lưu hoặc xác nhận	use-case.01-module.m10.ver0.20.md	319	quyens1	Chọn hồ sơ	
+F03.A8	Người dùng đổi mật khẩu của chính mình	use-case.01-module.m10.ver0.20.md	320	quyens6	Cập nhật hồ sơ	
+F03.A9	Admin mở Truy cập hỗ trợ chỉ xem	use-case.01-module.m10.ver0.20.md	327	hotros2	Đủ quyền xem?	phiens8, hotros1, hotros2, hotros3, hotros4
+F03.A10	Kết thúc Truy cập hỗ trợ	use-case.01-module.m10.ver0.20.md	334	hotros5	Về phiên gốc	phiens8, hotros5
+F03.A11	Nhân viên chưa có hồ sơ	use-case.01-module.m10.ver0.20.md	336	quyens1	Chọn hồ sơ	phiens6, quyens1
+F03.A12	Mở khóa tài khoản	use-case.01-module.m10.ver0.20.md	337	quyens6	Cập nhật hồ sơ	quyens6
+F03.A13	Quản lý thông tin liên hệ cá nhân	use-case.01-module.m10.ver0.20.md	338	quyens6	Cập nhật hồ sơ	phiens4, quyens6
+F03.E1	Thiếu hoặc sai dữ liệu	use-case.01-module.m10.ver0.20.md	342	quyens3	Cặp đã có?	
+F03.E2	Trùng hồ sơ hoặc tài khoản	use-case.01-module.m10.ver0.20.md	343	quyens3	Cặp đã có?	quyens3, quyens10
+F03.E3	Vượt quyền	use-case.01-module.m10.ver0.20.md	344	quyens1	Chọn hồ sơ	
+F03.E4	Thao tác làm mất quản trị viên hoạt động cuối cùng	use-case.01-module.m10.ver0.20.md	345	quyens3	Cặp đã có?	quyens10
+F03.E5	Tài khoản không tồn tại hoặc ngoài phạm vi quản lý	use-case.01-module.m10.ver0.20.md	346	quyens1	Chọn hồ sơ	
+F03.E6	Không lưu được dữ liệu tài khoản	use-case.01-module.m10.ver0.20.md	347	quyens4	Lưu tài khoản	
+F03.E7	Đã lưu tài khoản nhưng không ghi được nhật ký	use-case.01-module.m10.ver0.20.md	348	quyens4	Lưu tài khoản	quyens4
+F03.E8	Mật khẩu không hợp lệ khi đổi hoặc đặt lại	use-case.01-module.m10.ver0.20.md	349	quyens6	Cập nhật hồ sơ	
+F03.E9	Không đủ điều kiện mở hỗ trợ	use-case.01-module.m10.ver0.20.md	350	hotros2	Đủ quyền xem?	hotros2
+F03.E10	Yêu cầu ghi trong phiên hỗ trợ, tại A9 bước 5 hoặc 6	use-case.01-module.m10.ver0.20.md	351	hotros8	Từ chối ghi	hotros8
+F03.E11	Không lưu được nhật ký cần thiết của hỗ trợ	use-case.01-module.m10.ver0.20.md	352	hotros7	Dừng hỗ trợ	hotros3, hotros7
+F03.E12	Phiên hoặc phạm vi xem thay đổi trong lúc hỗ trợ	use-case.01-module.m10.ver0.20.md	353	hotros4	Chỉ đọc dữ liệu	hotros4
+F03.E13	Yêu cầu đổi vai trò, tên đăng nhập hoặc thêm quyền cá nhân	use-case.01-module.m10.ver0.20.md	355	quyens9	Không cho sửa	quyens9
+F03.E14	Phiên hết hạn hoặc dữ liệu đã thay đổi	use-case.01-module.m10.ver0.20.md	356	quyens6	Cập nhật hồ sơ	
+F04	Quản lý vai trò	use-case.01-module.m10.ver0.20.md	358	quyens7	Lưu tên vai trò	quyens2, quyens7
+F04.A1	Tra cứu vai trò	use-case.01-module.m10.ver0.20.md	391	quyens2	Chọn vai trò	
+F04.A2	Phân biệt các vai trò tại quầy và bếp, sau bước 1	use-case.01-module.m10.ver0.20.md	392	quyens2	Chọn vai trò	
+F04.A3	Tra cứu quyền theo vai trò	use-case.01-module.m10.ver0.20.md	393	quyens2	Chọn vai trò	
+F04.A4	Hủy trước khi lưu	use-case.01-module.m10.ver0.20.md	394	quyens7	Lưu tên vai trò	
+F04.A5	Xem thông tin trước khi cấp tài khoản khác vai trò	use-case.01-module.m10.ver0.20.md	395	quyens2	Chọn vai trò	
+F04.E1	Thiếu dữ liệu hoặc trùng tên hiển thị	use-case.01-module.m10.ver0.20.md	399	quyens7	Lưu tên vai trò	
+F04.E2	Không có quyền hoặc phiên hết hạn	use-case.01-module.m10.ver0.20.md	400	quyens7	Lưu tên vai trò	
+F04.E3	Vai trò không hợp lệ hoặc danh mục thiếu	use-case.01-module.m10.ver0.20.md	401	quyens7	Lưu tên vai trò	
+F04.E4	Yêu cầu thay đổi danh mục cố định	use-case.01-module.m10.ver0.20.md	402	quyens7	Lưu tên vai trò	quyens7
+F04.E5	Dữ liệu đã được cập nhật	use-case.01-module.m10.ver0.20.md	403	quyens7	Lưu tên vai trò	
+F04.E6	Không lưu được thông tin	use-case.01-module.m10.ver0.20.md	404	quyens7	Lưu tên vai trò	
+F04.E7	Đã lưu nhưng nhật ký lỗi	use-case.01-module.m10.ver0.20.md	405	quyens7	Lưu tên vai trò	
+F05	Tra cứu quyền theo vai trò	use-case.01-module.m10.ver0.20.md	407	quyens2	Chọn vai trò	indexs10, phiens4, quyens2, quyens7
+F05.A1	Xem quyền từ tài khoản	use-case.01-module.m10.ver0.20.md	438	quyens2	Chọn vai trò	
+F05.A2	Xem vai trò khác	use-case.01-module.m10.ver0.20.md	439	quyens2	Chọn vai trò	
+F05.A3	Nhân viên thực sự kiêm nhiệm vai trò khác	use-case.01-module.m10.ver0.20.md	440	quyens2	Chọn vai trò	
+F05.A4	Restaurant Manager tra cứu	use-case.01-module.m10.ver0.20.md	441	quyens2	Chọn vai trò	
+F05.A5	Xem quyền tại quầy và bếp, tại bước 3	use-case.01-module.m10.ver0.20.md	443	phiens7	Kích hoạt ca	phiens7
+F05.E1	Không có quyền hoặc phiên hết hạn	use-case.01-module.m10.ver0.20.md	447	quyens2	Chọn vai trò	
+F05.E2	Vai trò hoặc tài khoản không hợp lệ	use-case.01-module.m10.ver0.20.md	448	quyens2	Chọn vai trò	
+F05.E3	Thiếu hoặc không tải được bộ quyền	use-case.01-module.m10.ver0.20.md	449	quyens2	Chọn vai trò	
+F05.E4	Yêu cầu thêm, bớt hoặc thay đổi quyền	use-case.01-module.m10.ver0.20.md	450	quyens9	Không cho sửa	quyens9
+F05.E5	Đối tượng hoặc phạm vi xem không còn hợp lệ	use-case.01-module.m10.ver0.20.md	451	quyens2	Chọn vai trò	
+F05.E6	Lỗi ghi nhận lượt tra cứu	use-case.01-module.m10.ver0.20.md	452	quyens2	Chọn vai trò	
+F06	Tra cứu nhật ký hoạt động	use-case.01-module.m10.ver0.20.md	454	hotros6	Lọc theo mã	quyens8, hotros6
+F06.A1	Thay đổi bộ lọc, sau bước 4	use-case.01-module.m10.ver0.20.md	487	hotros6	Lọc theo mã	
+F06.A2	Không có bản ghi phù hợp, tại bước 4	use-case.01-module.m10.ver0.20.md	488	hotros6	Lọc theo mã	
+F06.A3	Tra cứu lượt thao tác bị lỗi	use-case.01-module.m10.ver0.20.md	489	hotros6	Lọc theo mã	
+F06.A4	Chỉ xem danh sách	use-case.01-module.m10.ver0.20.md	490	hotros6	Lọc theo mã	
+F06.A5	Tra cứu thay đổi mật khẩu	use-case.01-module.m10.ver0.20.md	491	hotros6	Lọc theo mã	
+F06.A6	Tra cứu lượt hỗ trợ	use-case.01-module.m10.ver0.20.md	492	hotros6	Lọc theo mã	hotros6
+F06.A7	Tra cứu một nhân viên có nhiều tài khoản	use-case.01-module.m10.ver0.20.md	494	hotros6	Lọc theo mã	
+F06.A8	Kiểm tra Manager tự duyệt	use-case.01-module.m10.ver0.20.md	495	quyens8	Xem nhật ký	quyens8
+F06.A9	Tra cứu việc cấp tài khoản hoặc sửa liên hệ cá nhân	use-case.01-module.m10.ver0.20.md	496	quyens8	Xem nhật ký	
+F06.A10	Tra cứu kết thúc phiên	use-case.01-module.m10.ver0.20.md	497	hotros6	Lọc theo mã	
+F06.A11	Tra cứu thao tác trên thiết bị bếp, tại bước 2	use-case.01-module.m10.ver0.20.md	499	phiens7	Kích hoạt ca	phiens7, hotros6
+F06.A12	Truy vết nghiệp vụ kho và bếp trước chuyển đổi, tại bước 2	use-case.01-module.m10.ver0.20.md	501	hotros6	Lọc theo mã	
+F06.E1	Bộ lọc không hợp lệ, tại bước 3	use-case.01-module.m10.ver0.20.md	505	hotros6	Lọc theo mã	
+F06.E2	Truy cập ngoài phạm vi quyền	use-case.01-module.m10.ver0.20.md	506	hotros6	Lọc theo mã	
+F06.E3	Không tải được danh sách hoặc chi tiết	use-case.01-module.m10.ver0.20.md	507	hotros6	Lọc theo mã	
+F06.E4	Yêu cầu sửa hoặc xóa nhật ký qua chức năng tra cứu	use-case.01-module.m10.ver0.20.md	508	hotros8	Từ chối ghi	hotros8
+F06.E5	Không ghi được lỗi vào cả nơi lưu chính và dự phòng	use-case.01-module.m10.ver0.20.md	509	hotros6	Lọc theo mã	hotros7
+F07	Quản lý thông tin món ăn và nhóm món	use-case.10-module.m02.ver0.5.md	53	mons1	Lưu món nháp	indexs9, mons1
+F07.A1	Thiếu ảnh hoặc mô tả	use-case.10-module.m02.ver0.5.md	75	mons1	Lưu món nháp	
+F07.A2	Món có biến thể hoặc món thêm	use-case.10-module.m02.ver0.5.md	76	mons1	Lưu món nháp	mons1
+F07.A3	Hủy hoặc không đổi nội dung	use-case.10-module.m02.ver0.5.md	77	mons1	Lưu món nháp	
+F07.E1	Trùng mã, dữ liệu sai hoặc ảnh lỗi	use-case.10-module.m02.ver0.5.md	81	mons1	Lưu món nháp	
+F07.E2	Sai quyền, dữ liệu đã đổi hoặc mã đã có giao dịch bị sửa	use-case.10-module.m02.ver0.5.md	82	mons1	Lưu món nháp	
+F07.E3	Lỗi lưu hoặc chưa rõ kết quả	use-case.10-module.m02.ver0.5.md	83	mons1	Lưu món nháp	
+F08	Quản lý trạng thái kinh doanh món ăn	use-case.10-module.m02.ver0.5.md	85	mons4	Bật món	indexs9, mons4
+F08.A1	Thiếu nguyên liệu khi bật hoặc khôi phục	use-case.10-module.m02.ver0.5.md	107	mons9	Tạm hết món	mons9
+F08.A2	Lập, sửa hoặc hủy lịch ngừng chưa hiệu lực	use-case.10-module.m02.ver0.5.md	108	mons4	Bật món	mons4
+F08.A3	Món đang có đơn đã xác nhận	use-case.10-module.m02.ver0.5.md	109	bans5	Xét lại khi nhận	bans5
+F08.A4	Xác nhận hoặc đổi trần món/ngày	use-case.10-module.m02.ver0.5.md	110	mons6	Chốt trần bán	mons6, bans2, bans6
+F08.E1	Thiếu giá, công thức hoặc trạng thái nguồn không phù hợp	use-case.10-module.m02.ver0.5.md	114	mons7	Chờ công thức	mons7, mons8
+F08.E2	Lịch sai, lịch đã hiệu lực hoặc dữ liệu thay đổi	use-case.10-module.m02.ver0.5.md	115	mons4	Bật món	
+F08.E3	Sai quyền hoặc lỗi ghi	use-case.10-module.m02.ver0.5.md	116	mons4	Bật món	
+F09	Tìm kiếm và tra cứu món ăn	use-case.10-module.m02.ver0.5.md	118	bans1	Tìm món	indexs9, mons5, bans1
+F09.A1	Tìm theo tất cả hoặc ít nhất một nguyên liệu	use-case.10-module.m02.ver0.5.md	140	bans1	Tìm món	
+F09.A2	Xem lịch sử món, giá hoặc công thức	use-case.10-module.m02.ver0.5.md	141	bans1	Tìm món	
+F09.A3	Mở danh sách tại quầy hoặc không có kết quả	use-case.10-module.m02.ver0.5.md	142	bans1	Tìm món	bans1
+F09.E1	Bộ lọc sai hoặc dữ liệu thay đổi	use-case.10-module.m02.ver0.5.md	146	bans1	Tìm món	
+F09.E2	Sai quyền hoặc yêu cầu ghi từ lịch sử	use-case.10-module.m02.ver0.5.md	147	bans1	Tìm món	
+F09.E3	Lỗi tải hoặc dữ liệu lịch sử thiếu	use-case.10-module.m02.ver0.5.md	148	bans1	Tìm món	
+F10	Tạo và cập nhật công thức định lượng	use-case.10-module.m02.ver0.5.md	150	congthucs2	Nhập định lượng	indexs9, mons2, mons7, congthucs1, congthucs2, congthucs3
+F10.A1	Sửa bản bị từ chối hoặc lấy nội dung bản cũ	use-case.10-module.m02.ver0.5.md	172	congthucs1	Mở bản nháp	congthucs1, congthucs8
+F10.A2	Đang Chờ duyệt	use-case.10-module.m02.ver0.5.md	173	congthucs3	Gửi duyệt	congthucs3
+F10.A3	Món bán nguyên chiếc hoặc nguyên liệu lặp	use-case.10-module.m02.ver0.5.md	174	congthucs2	Nhập định lượng	congthucs2
+F10.E1	Thiếu dòng định lượng, sai định lượng, đơn vị hoặc quy đổi	use-case.10-module.m02.ver0.5.md	178	congthucs7	Chặn lưu	congthucs7
+F10.E2	Ghi đè bản đã gửi hoặc đã duyệt, món đã có bản Chờ duyệt khác, xung đột phiên bản hoặc sai quyền	use-case.10-module.m02.ver0.5.md	179	congthucs2	Nhập định lượng	
+F10.E3	Lỗi ghi	use-case.10-module.m02.ver0.5.md	180	congthucs2	Nhập định lượng	
+F11	Phê duyệt và quản lý phiên bản công thức	use-case.10-module.m02.ver0.5.md	182	congthucs4	Duyệt bản này?	indexs9, mons2, mons7, congthucs4, congthucs5, congthucs8
+F11.A1	Điều chỉnh lịch tương lai	use-case.10-module.m02.ver0.5.md	204	congthucs5	Lưu quyết định	congthucs5
+F11.A2	Tra cứu và so sánh phiên bản	use-case.10-module.m02.ver0.5.md	205	congthucs6	So sánh bản	congthucs6, gias1
+F11.A3	Chưa có lần chế biến hoặc thiếu căn cứ lịch sử	use-case.10-module.m02.ver0.5.md	206	congthucs6	So sánh bản	
+F11.E1	Sai quyền, bản chưa đủ điều kiện hoặc đã được xử lý	use-case.10-module.m02.ver0.5.md	210	congthucs4	Duyệt bản này?	
+F11.E2	Thiếu lý do hoặc căn cứ tính thay đổi	use-case.10-module.m02.ver0.5.md	211	congthucs8	Ghi lý do	congthucs4
+F11.E3	Lịch hồi tố, chồng lịch hoặc xung đột dữ liệu	use-case.10-module.m02.ver0.5.md	212	congthucs5	Lưu quyết định	congthucs9
+F11.E4	Lỗi ghi hoặc tải	use-case.10-module.m02.ver0.5.md	213	congthucs4	Duyệt bản này?	
+F12	Quản lý giá bán món ăn	use-case.10-module.m02.ver0.5.md	215	gias3	Đề xuất giá	indexs9, mons3, gias3, gias4
+F12.A1	Giá bằng 0 có xác nhận hoặc thiếu dữ liệu chi phí	use-case.10-module.m02.ver0.5.md	237	gias5	Xác nhận riêng	gias5, gias7
+F12.A2	Đơn đang nháp khi giá đổi	use-case.10-module.m02.ver0.5.md	238	gias6	Báo giá mới	gias4, gias6
+F12.E1	Giá âm, thiếu dữ liệu bắt buộc hoặc thiếu lý do khi dưới chi phí	use-case.10-module.m02.ver0.5.md	242	gias8	Từ chối lưu	mons8, gias8
+F12.E2	Sai quyền, xung đột hoặc lỗi lưu	use-case.10-module.m02.ver0.5.md	243	gias8	Từ chối lưu	gias8
+F13	Tính chi phí nguyên liệu và lãi sau nguyên liệu dự kiến	use-case.10-module.m02.ver0.5.md	245	gias2	Phân bổ thử	indexs9, mons3, gias1
+F13.A1	Nhiều lô hoặc thay số phần	use-case.10-module.m02.ver0.5.md	267	gias2	Phân bổ thử	gias2
+F13.A2	So sánh bản nháp, bản gửi, bản duyệt hoặc giá lịch sử	use-case.10-module.m02.ver0.5.md	268	gias1	Chọn căn cứ	congthucs6
+F13.A3	Không đủ lượng, thiếu giá lô hoặc giá bán bằng 0	use-case.10-module.m02.ver0.5.md	269	gias7	Báo thiếu nguồn	gias5, gias7
+F13.E1	Định lượng, mốc, giá hoặc phạm vi chọn không hợp lệ	use-case.10-module.m02.ver0.5.md	273	gias2	Phân bổ thử	
+F13.E2	Dữ liệu thay đổi hoặc lỗi khi đọc nguồn	use-case.10-module.m02.ver0.5.md	274	gias2	Phân bổ thử	
+F13.E3	Sai quyền	use-case.10-module.m02.ver0.5.md	275	gias2	Phân bổ thử	
+F14	Tự động xác định khả năng bán của món ăn	use-case.10-module.m02.ver0.5.md	277	bans3	Đủ nguyên liệu?	indexs3, indexs9, los5, gius1, mons5, congthucs5, bans2, bans3, bans4
+F14.A1	Món bật nhưng thiếu nguyên liệu hoặc lượng nguyên liệu khả dụng đã xác minh bằng 0	use-case.10-module.m02.ver0.5.md	299	bans7	Tạm hết món	mons9, bans7
+F14.A2	Kiểm nội bộ món chưa bật hoặc mốc tương lai	use-case.10-module.m02.ver0.5.md	300	bans3	Đủ nguyên liệu?	
+F14.A3	Bản công thức hoặc lô đã giữ đổi trước lúc tiếp nhận	use-case.10-module.m02.ver0.5.md	301	bans5	Xét lại khi nhận	xuats2, bans5
+F14.A4	Tồn đủ trở lại	use-case.10-module.m02.ver0.5.md	302	bans4	Trả khả dụng	bans7
+F14.E1	Thiếu công thức, quy đổi hoặc dữ liệu tồn và giữ	use-case.10-module.m02.ver0.5.md	306	bans8	Chưa xác định	bans8
+F14.E2	Dữ liệu đổi trong khi kiểm	use-case.10-module.m02.ver0.5.md	307	bans8	Chưa xác định	bans8
+F14.E3	Phạm vi đơn hoặc quyền không hợp lệ	use-case.10-module.m02.ver0.5.md	308	bans8	Chưa xác định	
+F15	Quản lý thông tin và phân loại nguyên liệu	use-case.10-module.m03.ver0.7.md	143	danhs2	Đúng vật tư?	danhs2, danhs6
+F15.A1	Nhập hàng theo kg, lít hoặc bao	use-case.10-module.m03.ver0.7.md	195	danhs3	Đổi được?	
+F15.A2	Thiếu nhóm hoặc đơn vị cần dùng	use-case.10-module.m03.ver0.7.md	196	danhs6	Bổ sung mã	
+F15.A3	Nguyên liệu không yêu cầu theo dõi hạn	use-case.10-module.m03.ver0.7.md	197	danhs2	Đúng vật tư?	
+F15.A4	Hủy tạo	use-case.10-module.m03.ver0.7.md	198	danhs2	Đúng vật tư?	
+F15.A5	Phát hiện sai lượng hoặc hao hụt	use-case.10-module.m03.ver0.7.md	199	lechs1	Ghi sự việc	
+F15.A6	Ngừng sử dụng nguyên liệu	use-case.10-module.m03.ver0.7.md	200	khoas2	Chặn nguồn	
+F15.A7	Khôi phục sử dụng	use-case.10-module.m03.ver0.7.md	201	khoas2	Chặn nguồn	
+F15.A8	Thay mã hoặc đơn vị cơ sở trước khi được sử dụng	use-case.10-module.m03.ver0.7.md	202	danhs2	Đúng vật tư?	
+F15.A9	Thay yêu cầu theo dõi hạn	use-case.10-module.m03.ver0.7.md	203	khoas2	Chặn nguồn	
+F15.A10	Chỉ xem hoặc hủy chỉnh sửa	use-case.10-module.m03.ver0.7.md	204	danhs2	Đúng vật tư?	
+F15.A11	Lượt giữ bị ảnh hưởng	use-case.10-module.m03.ver0.7.md	206	bus1	Giữ còn hợp lệ?	
+F15.A12	Gán vào nhóm đã có	use-case.10-module.m03.ver0.7.md	207	danhs2	Đúng vật tư?	
+F15.A13	Chuyển nhóm	use-case.10-module.m03.ver0.7.md	208	danhs2	Đúng vật tư?	
+F15.A14	Sửa thông tin nhóm	use-case.10-module.m03.ver0.7.md	209	danhs2	Đúng vật tư?	
+F15.A15	Ngừng dùng hoặc khôi phục nhóm	use-case.10-module.m03.ver0.7.md	210	danhs2	Đúng vật tư?	
+F15.A16	Xóa nhóm chưa được sử dụng	use-case.10-module.m03.ver0.7.md	211	danhs2	Đúng vật tư?	
+F15.A17	Lọc theo nhóm	use-case.10-module.m03.ver0.7.md	212	danhs2	Đúng vật tư?	
+F15.A18	Hủy trước khi lưu	use-case.10-module.m03.ver0.7.md	213	danhs2	Đúng vật tư?	
+F15.E1	Thiếu hoặc sai dữ liệu, tại bước 5	use-case.10-module.m03.ver0.7.md	217	danhs2	Đúng vật tư?	
+F15.E2	Mã đã tồn tại	use-case.10-module.m03.ver0.7.md	218	danhs2	Đúng vật tư?	
+F15.E3	Nhóm hoặc đơn vị không còn hợp lệ	use-case.10-module.m03.ver0.7.md	219	danhs2	Đúng vật tư?	
+F15.E4	Sửa trường vượt quyền hoặc gửi kèm số tồn	use-case.10-module.m03.ver0.7.md	220	danhs2	Đúng vật tư?	
+F15.E5	Lỗi lưu hoặc chưa xác định kết quả	use-case.10-module.m03.ver0.7.md	221	danhs2	Đúng vật tư?	
+F15.E6	Đã tạo nhưng nhật ký bổ sung lỗi	use-case.10-module.m03.ver0.7.md	222	danhs2	Đúng vật tư?	
+F15.E7	Dữ liệu không hợp lệ	use-case.10-module.m03.ver0.7.md	223	danhs2	Đúng vật tư?	
+F15.E8	Không có quyền	use-case.10-module.m03.ver0.7.md	224	danhs2	Đúng vật tư?	
+F15.E9	Đổi mã hoặc đơn vị cơ sở đã được tham chiếu	use-case.10-module.m03.ver0.7.md	225	danhs2	Đúng vật tư?	
+F15.E10	Trạng thái hoặc thông tin đã thay đổi	use-case.10-module.m03.ver0.7.md	226	danhs2	Đúng vật tư?	
+F15.E11	Nguyên liệu không tồn tại hoặc ngoài phạm vi	use-case.10-module.m03.ver0.7.md	227	danhs2	Đúng vật tư?	
+F15.E12	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.7.md	228	danhs2	Đúng vật tư?	
+F15.E13	Mã nhóm trùng hoặc tên rỗng	use-case.10-module.m03.ver0.7.md	229	danhs2	Đúng vật tư?	
+F15.E14	Gán vào nhóm đã ngừng dùng hoặc không tồn tại	use-case.10-module.m03.ver0.7.md	230	danhs2	Đúng vật tư?	
+F15.E15	Nhóm còn nguyên liệu hoặc có lịch sử cần giữ	use-case.10-module.m03.ver0.7.md	231	danhs2	Đúng vật tư?	
+F15.E16	Vượt quyền hoặc dữ liệu đã thay đổi	use-case.10-module.m03.ver0.7.md	232	danhs2	Đúng vật tư?	
+F15.E17	Lỗi xử lý hoặc ghi nhật ký	use-case.10-module.m03.ver0.7.md	233	danhs2	Đúng vật tư?	
+F16	Quản lý đơn vị tính và quy đổi	use-case.10-module.m03.ver0.7.md	235	danhs3	Đổi được?	nhans2, danhs3, congthucs2
+F16.A1	Xem đơn vị	use-case.10-module.m03.ver0.7.md	277	danhs3	Đổi được?	
+F16.A2	Cập nhật tên hoặc mô tả hiển thị	use-case.10-module.m03.ver0.7.md	278	danhs3	Đổi được?	
+F16.A3	Điều chỉnh độ chính xác hiển thị	use-case.10-module.m03.ver0.7.md	279	danhs3	Đổi được?	
+F16.A4	Sửa thuộc tính trước khi được tham chiếu	use-case.10-module.m03.ver0.7.md	280	danhs3	Đổi được?	
+F16.A5	Ngừng dùng hoặc xóa đơn vị chưa được sử dụng	use-case.10-module.m03.ver0.7.md	281	danhs3	Đổi được?	
+F16.A6	Hủy trước khi lưu	use-case.10-module.m03.ver0.7.md	282	danhs3	Đổi được?	
+F16.A7	Đơn vị đóng gói	use-case.10-module.m03.ver0.7.md	283	danhs3	Đổi được?	
+F16.A8	Dùng quy đổi chuẩn	use-case.10-module.m03.ver0.7.md	284	danhs3	Đổi được?	danhs3
+F16.A9	Từ chối quy đổi	use-case.10-module.m03.ver0.7.md	285	danhs7	Chờ quy đổi	danhs7
+F16.A10	Rút bản Chờ duyệt	use-case.10-module.m03.ver0.7.md	286	danhs7	Chờ quy đổi	
+F16.A11	Thay hệ số đã duyệt	use-case.10-module.m03.ver0.7.md	287	danhs7	Chờ quy đổi	
+F16.A12	Xem kết quả lượng và giá	use-case.10-module.m03.ver0.7.md	288	danhs3	Đổi được?	
+F16.A13	Quy đổi khác loại đại lượng	use-case.10-module.m03.ver0.7.md	289	danhs3	Đổi được?	
+F16.A14	Có nhiều quy cách đóng gói	use-case.10-module.m03.ver0.7.md	290	danhs3	Đổi được?	
+F16.A15	Xem lịch sử hoặc hủy nháp	use-case.10-module.m03.ver0.7.md	291	danhs3	Đổi được?	
+F16.A16	Manager tự lập quy đổi	use-case.10-module.m03.ver0.7.md	292	danhs7	Chờ quy đổi	
+F16.A17	Tính nhu cầu và số phần	use-case.10-module.m03.ver0.7.md	293	congthucs2	Nhập định lượng	
+F16.A18	Đối chiếu quy đổi với lượng đã giữ	use-case.10-module.m03.ver0.7.md	294	danhs3	Đổi được?	
+F16.E1	Dữ liệu không hợp lệ	use-case.10-module.m03.ver0.7.md	298	danhs3	Đổi được?	
+F16.E2	Cố thay hệ số chuẩn bằng sửa đơn vị	use-case.10-module.m03.ver0.7.md	299	danhs3	Đổi được?	
+F16.E3	Đơn vị đã được tham chiếu	use-case.10-module.m03.ver0.7.md	300	danhs3	Đổi được?	
+F16.E4	Không có quyền hoặc dữ liệu đã thay đổi	use-case.10-module.m03.ver0.7.md	301	danhs3	Đổi được?	
+F16.E5	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.7.md	302	danhs3	Đổi được?	
+F16.E6	Hệ số không hợp lệ	use-case.10-module.m03.ver0.7.md	303	danhs7	Chờ quy đổi	
+F16.E7	Thiếu quy đổi hoặc chưa được duyệt	use-case.10-module.m03.ver0.7.md	304	danhs7	Chờ quy đổi	danhs7, congthucs7
+F16.E8	Quy đổi trùng, mâu thuẫn, đã có bản Chờ duyệt khác hoặc lịch chồng nhau	use-case.10-module.m03.ver0.7.md	305	danhs7	Chờ quy đổi	
+F16.E9	Đặt hiệu lực về quá khứ hoặc sửa bản đã duyệt	use-case.10-module.m03.ver0.7.md	306	danhs7	Chờ quy đổi	
+F16.E10	Phiếu nháp dùng hệ số cũ	use-case.10-module.m03.ver0.7.md	307	danhs7	Chờ quy đổi	danhs3
+F16.E11	Không có quyền, nguyên liệu hoặc đơn vị không hợp lệ	use-case.10-module.m03.ver0.7.md	308	danhs7	Chờ quy đổi	
+F16.E12	Nội dung chờ duyệt đã thay đổi	use-case.10-module.m03.ver0.7.md	309	danhs7	Chờ quy đổi	
+F16.E13	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.7.md	310	danhs7	Chờ quy đổi	
+F17	Thiết lập mức tồn kho tối thiểu	use-case.10-module.m03.ver0.7.md	312	baos6	Rà bổ sung	los10, baos6
+F17.A1	Thay ngưỡng	use-case.10-module.m03.ver0.7.md	342	baos6	Rà bổ sung	
+F17.A2	Đặt ngưỡng bằng 0	use-case.10-module.m03.ver0.7.md	343	baos6	Rà bổ sung	
+F17.A3	Bỏ thiết lập ngưỡng	use-case.10-module.m03.ver0.7.md	344	baos6	Rà bổ sung	
+F17.A4	Xem danh sách cần bổ sung	use-case.10-module.m03.ver0.7.md	345	baos6	Rà bổ sung	
+F17.A5	Dữ liệu thay đổi	use-case.10-module.m03.ver0.7.md	346	baos6	Rà bổ sung	
+F17.A6	Hủy trước khi lưu	use-case.10-module.m03.ver0.7.md	347	baos6	Rà bổ sung	
+F17.A7	Ngưỡng cũ thiếu cơ sở đo	use-case.10-module.m03.ver0.7.md	349	baos6	Rà bổ sung	
+F17.E1	Ngưỡng âm hoặc không hợp lệ	use-case.10-module.m03.ver0.7.md	353	baos6	Rà bổ sung	
+F17.E2	Không có quyền thiết lập	use-case.10-module.m03.ver0.7.md	354	baos6	Rà bổ sung	
+F17.E3	Dữ liệu cấu hình đã thay đổi	use-case.10-module.m03.ver0.7.md	355	baos6	Rà bổ sung	
+F17.E4	Không lấy được lượng khả dụng	use-case.10-module.m03.ver0.7.md	356	baos6	Rà bổ sung	
+F17.E5	Nguyên liệu đã ngừng sử dụng	use-case.10-module.m03.ver0.7.md	357	baos6	Rà bổ sung	
+F17.E6	Lỗi lưu hoặc nhật ký	use-case.10-module.m03.ver0.7.md	358	baos6	Rà bổ sung	
+F18	Theo dõi tồn kho nguyên liệu	use-case.10-module.m03.ver0.7.md	360	los1	Tra lô đã nhập	los1, gius2, bans3
+F18.A1	Làm mới hoặc đổi bộ lọc	use-case.10-module.m03.ver0.7.md	390	los1	Tra lô đã nhập	
+F18.A2	Chưa có giao dịch	use-case.10-module.m03.ver0.7.md	391	los1	Tra lô đã nhập	
+F18.A3	Xem hàng bị khóa hoặc hết hạn	use-case.10-module.m03.ver0.7.md	392	los2	Còn dùng được?	
+F18.A4	Nguyên liệu đã ngừng sử dụng	use-case.10-module.m03.ver0.7.md	393	los2	Còn dùng được?	
+F18.A5	Phát hiện chênh lệch	use-case.10-module.m03.ver0.7.md	394	los8	Xác minh lô	
+F18.A6	Bếp báo hết dù sổ còn	use-case.10-module.m03.ver0.7.md	395	los8	Xác minh lô	
+F18.A7	Còn tồn từ ngày trước	use-case.10-module.m03.ver0.7.md	396	los1	Tra lô đã nhập	
+F18.A8	Đã giữ cho đơn	use-case.10-module.m03.ver0.7.md	397	los3	Còn lượng tự do?	los3
+F18.A9	Xem cho chính đơn đã giữ	use-case.10-module.m03.ver0.7.md	398	los3	Còn lượng tự do?	los3
+F18.A10	Tra cứu tồn sơ chế trước chuyển đổi	use-case.10-module.m03.ver0.7.md	400	los1	Tra lô đã nhập	
+F18.E1	Không có quyền xem dữ liệu yêu cầu	use-case.10-module.m03.ver0.7.md	404	los1	Tra lô đã nhập	
+F18.E2	Không tải được số dư hoặc chi tiết	use-case.10-module.m03.ver0.7.md	405	los1	Tra lô đã nhập	
+F18.E3	Số dư âm hoặc tổng lô không khớp	use-case.10-module.m03.ver0.7.md	406	los8	Xác minh lô	los8
+F18.E4	Lô thiếu thông tin bắt buộc hoặc không đạt điều kiện sử dụng	use-case.10-module.m03.ver0.7.md	407	los2	Còn dùng được?	
+F18.E5	Gửi yêu cầu sửa số dư từ màn hình xem	use-case.10-module.m03.ver0.7.md	408	los1	Tra lô đã nhập	
+F18.E6	Lỗi ghi nhật ký tra cứu	use-case.10-module.m03.ver0.7.md	409	los1	Tra lô đã nhập	
+F18.E7	Tồn và giữ không khớp	use-case.10-module.m03.ver0.7.md	410	los8	Xác minh lô	los10
+F19	Quản lý thông tin lô nguyên liệu	use-case.10-module.m03.ver0.7.md	412	danhs4	Khai từng lô	nhans2, danhs4, los1
+F19.A1	Khai báo nhiều lô trong đợt nhận	use-case.10-module.m03.ver0.7.md	444	danhs4	Khai từng lô	
+F19.A2	Mua nguyên liệu đã qua xử lý	use-case.10-module.m03.ver0.7.md	445	danhs4	Khai từng lô	
+F19.A3	Không bắt buộc theo dõi hạn	use-case.10-module.m03.ver0.7.md	446	danhs4	Khai từng lô	
+F19.A4	Chỉ lưu nháp	use-case.10-module.m03.ver0.7.md	447	nhans2	Lập phiếu nháp	
+F19.A5	Sửa hoặc bỏ lô nháp	use-case.10-module.m03.ver0.7.md	448	nhans2	Lập phiếu nháp	
+F19.A6	Gửi lại yêu cầu xác nhận	use-case.10-module.m03.ver0.7.md	449	nhans4	Ghi lô và tiền	
+F19.A7	Toàn bộ lô thực nhận không đạt	use-case.10-module.m03.ver0.7.md	450	nhans6	Ghi nhận 0	
+F19.A8	Chỉ có thiếu hàng, không có lô đã nhận	use-case.10-module.m03.ver0.7.md	451	nhans6	Ghi nhận 0	
+F19.A9	Tra cứu hồ sơ lô đã ghi nhận	use-case.10-module.m03.ver0.7.md	452	los1	Tra lô đã nhập	
+F19.E1	Thiếu hoặc sai dữ liệu	use-case.10-module.m03.ver0.7.md	456	danhs4	Khai từng lô	
+F19.E2	Hạn không hợp lệ hoặc thiếu hạn bắt buộc	use-case.10-module.m03.ver0.7.md	457	danhs4	Khai từng lô	
+F19.E3	Trùng mã nội bộ hoặc tổng lượng lô không khớp	use-case.10-module.m03.ver0.7.md	458	danhs4	Khai từng lô	
+F19.E4	Nguyên liệu ngừng sử dụng, quy đổi thay đổi hoặc vượt quyền	use-case.10-module.m03.ver0.7.md	459	danhs4	Khai từng lô	
+F19.E5	Phiếu đã xác nhận hoặc bị thay đổi	use-case.10-module.m03.ver0.7.md	460	danhs4	Khai từng lô	
+F19.E6	Không ghi nhận đầy đủ phiếu, lô hoặc tồn	use-case.10-module.m03.ver0.7.md	461	nhans4	Ghi lô và tiền	
+F19.E7	Chỉ lỗi nhật ký sau khi nhập thành công	use-case.10-module.m03.ver0.7.md	462	nhans4	Ghi lô và tiền	
+F20	Theo dõi số lượng và lịch sử biến động từng lô	use-case.10-module.m03.ver0.7.md	464	los1	Tra lô đã nhập	los1, baos1
+F20.A1	Lọc biến động theo thời gian hoặc loại	use-case.10-module.m03.ver0.7.md	493	los1	Tra lô đã nhập	
+F20.A2	Lô có số dư bằng 0	use-case.10-module.m03.ver0.7.md	494	los1	Tra lô đã nhập	
+F20.A3	Lô bị khóa hoặc hết hạn còn số dư	use-case.10-module.m03.ver0.7.md	495	los1	Tra lô đã nhập	
+F20.A4	Có báo cáo kiểm tra chưa xử lý	use-case.10-module.m03.ver0.7.md	496	los8	Xác minh lô	
+F20.A5	Làm mới	use-case.10-module.m03.ver0.7.md	497	los1	Tra lô đã nhập	
+F20.A6	Xem giao dịch sửa sai hoặc hoàn nhập lịch sử	use-case.10-module.m03.ver0.7.md	498	baos1	Tra nguồn	
+F20.A7	Xem lượt giữ	use-case.10-module.m03.ver0.7.md	499	los3	Còn lượng tự do?	
+F20.A8	Lô toàn bộ không đạt lúc nhận	use-case.10-module.m03.ver0.7.md	500	los1	Tra lô đã nhập	
+F20.A9	Xem nguồn trước chuyển đổi	use-case.10-module.m03.ver0.7.md	502	baos1	Tra nguồn	
+F20.E1	Lô không tồn tại hoặc ngoài quyền	use-case.10-module.m03.ver0.7.md	506	los1	Tra lô đã nhập	
+F20.E2	Không tải được đầy đủ giao dịch	use-case.10-module.m03.ver0.7.md	507	los1	Tra lô đã nhập	
+F20.E3	Số dư âm hoặc không khớp sổ kho	use-case.10-module.m03.ver0.7.md	508	los8	Xác minh lô	los8
+F20.E4	Yêu cầu sửa trực tiếp số dư	use-case.10-module.m03.ver0.7.md	509	los1	Tra lô đã nhập	
+F20.E5	Lỗi nhật ký tra cứu	use-case.10-module.m03.ver0.7.md	510	los1	Tra lô đã nhập	
+F20.E6	Dữ liệu giữ không đầy đủ hoặc vượt nguồn	use-case.10-module.m03.ver0.7.md	511	los3	Còn lượng tự do?	
+F21	Quản lý trạng thái và hạn sử dụng lô	use-case.10-module.m03.ver0.7.md	513	los2	Còn dùng được?	indexs2, los2, huys1, baos7
+F21.A1	Kho khóa hoặc cách ly	use-case.10-module.m03.ver0.7.md	544	khoas2	Chặn nguồn	los6, khoas2
+F21.A2	Bếp báo hết hoặc có vấn đề	use-case.10-module.m03.ver0.7.md	545	khoas1	Báo bất thường	khoas1
+F21.A3	Gửi đề nghị mở khóa	use-case.10-module.m03.ver0.7.md	546	khoas3	Xin mở khóa	los6, khoas3
+F21.A4	Manager mở khóa	use-case.10-module.m03.ver0.7.md	547	khoas4	Được mở lại?	los6, khoas4
+F21.A5	Manager từ chối mở khóa	use-case.10-module.m03.ver0.7.md	548	khoas7	Giữ hạn chế	los6, khoas7
+F21.A6	Tự cập nhật theo thời gian hoặc số dư	use-case.10-module.m03.ver0.7.md	549	los2	Còn dùng được?	los9
+F21.A7	Bổ sung hoặc sửa hạn có căn cứ	use-case.10-module.m03.ver0.7.md	550	khoas3	Xin mở khóa	khoas3
+F21.A8	Nguyên liệu ngừng sử dụng	use-case.10-module.m03.ver0.7.md	551	khoas2	Chặn nguồn	
+F21.A9	Hạn chặt hơn do mở bao hoặc bảo quản	use-case.10-module.m03.ver0.7.md	552	los2	Còn dùng được?	los2
+F21.A10	Tự bù nguồn cho đơn bị ảnh hưởng	use-case.10-module.m03.ver0.7.md	554	bus3	Cập nhật giữ	nhans5, khoas5, xuats3, thieus4, bus1, bus2, bus3, bus6, bus7
+F21.A11	Hạn chế tạm khi chưa xác định lô	use-case.10-module.m03.ver0.7.md	556	khoas6	Xác minh món	khoas2, khoas6, thieus3, lechs9
+F21.A12	Có kết quả kiểm kê trên lô đang bị khóa	use-case.10-module.m03.ver0.7.md	558	khoas4	Được mở lại?	khoas4
+F21.A13	Nguồn chờ đối soát	use-case.10-module.m03.ver0.7.md	560	bus7	Chưa thể nhận	bus7
+F21.E1	Không có quyền khóa, mở khóa hoặc xác nhận sửa hạn	use-case.10-module.m03.ver0.7.md	564	khoas7	Giữ hạn chế	
+F21.E2	Thiếu lý do hoặc chưa có kết quả kiểm tra	use-case.10-module.m03.ver0.7.md	565	khoas7	Giữ hạn chế	
+F21.E3	Hết hạn hoặc còn hạn chế chưa giải quyết	use-case.10-module.m03.ver0.7.md	566	khoas7	Giữ hạn chế	khoas7
+F21.E4	Thông tin hạn không hợp lệ hoặc thiếu căn cứ sửa	use-case.10-module.m03.ver0.7.md	567	los2	Còn dùng được?	
+F21.E5	Lô hoặc báo cáo đã thay đổi trong lúc xử lý	use-case.10-module.m03.ver0.7.md	568	khoas7	Giữ hạn chế	
+F21.E6	Không lưu được báo cáo hoặc trạng thái khóa	use-case.10-module.m03.ver0.7.md	569	los2	Còn dùng được?	
+F21.E7	Lỗi tải hoặc nhật ký	use-case.10-module.m03.ver0.7.md	570	los2	Còn dùng được?	
+F22	Xác định thứ tự sử dụng lô theo FEFO	use-case.10-module.m03.ver0.7.md	572	los4	Xếp lô FEFO	indexs2, los4, gius2, gias2, bans3
+F22.A1	Hai lô có cùng hạn	use-case.10-module.m03.ver0.7.md	601	los4	Xếp lô FEFO	los4
+F22.A2	Kiểm tra tương lai	use-case.10-module.m03.ver0.7.md	602	los2	Còn dùng được?	
+F22.A3	Không có lô đủ điều kiện	use-case.10-module.m03.ver0.7.md	604	los2	Còn dùng được?	
+F22.A4	Có cả lô có hạn và lô không theo dõi hạn	use-case.10-module.m03.ver0.7.md	605	los4	Xếp lô FEFO	los4
+F22.A5	Nhu cầu phải lấy từ nhiều lô	use-case.10-module.m03.ver0.7.md	606	los4	Xếp lô FEFO	
+F22.A6	Xem lý do loại lô	use-case.10-module.m03.ver0.7.md	607	los4	Xếp lô FEFO	
+F22.A7	Tính cho đơn đã giữ	use-case.10-module.m03.ver0.7.md	608	los3	Còn lượng tự do?	los3, xuats2
+F22.A8	Xác nhận đặt món đồng thời	use-case.10-module.m03.ver0.7.md	609	gius4	Chốt và giữ	
+F22.A9	Nguồn nhập thêm hoặc được mở khóa	use-case.10-module.m03.ver0.7.md	611	bus2	Đủ lô khác?	khoas5, bus2
+F22.E1	Nguyên liệu hoặc thời điểm không hợp lệ	use-case.10-module.m03.ver0.7.md	615	los4	Xếp lô FEFO	
+F22.E2	Dữ liệu không đủ hoặc không tải được	use-case.10-module.m03.ver0.7.md	616	los2	Còn dùng được?	
+F22.E3	Yêu cầu đưa lô bị chặn vào sử dụng	use-case.10-module.m03.ver0.7.md	617	los2	Còn dùng được?	
+F22.E4	Tình trạng hoặc lượng thay đổi trước khi xuất	use-case.10-module.m03.ver0.7.md	618	los4	Xếp lô FEFO	
+F22.E5	Lô ưu tiên thiếu giá khi tính chi phí	use-case.10-module.m03.ver0.7.md	619	xuats9	Chặn cả đơn	
+F22.E6	Không có quyền hoặc lỗi nhật ký	use-case.10-module.m03.ver0.7.md	620	los4	Xếp lô FEFO	
+F23	Quản lý thông tin nhà cung cấp	use-case.10-module.m04.ver0.5.md	32	danhs1	Nguồn còn mở?	nhans1, danhs1
+F23.A1	Tra cứu hoặc mở lịch sử nhập	use-case.10-module.m04.ver0.5.md	54	danhs1	Nguồn còn mở?	
+F23.A2	Thông tin gần trùng	use-case.10-module.m04.ver0.5.md	55	danhs1	Nguồn còn mở?	
+F23.A3	Ngừng hoặc khôi phục	use-case.10-module.m04.ver0.5.md	56	nhans8	Dừng nhập	nhans8, danhs1, suanhaps5
+F23.A4	Xóa hồ sơ tạo nhầm	use-case.10-module.m04.ver0.5.md	57	danhs1	Nguồn còn mở?	
+F23.A5	Hủy hoặc gửi lại	use-case.10-module.m04.ver0.5.md	58	danhs1	Nguồn còn mở?	
+F23.E1	Mã trùng, dữ liệu thiếu hoặc không hợp lệ	use-case.10-module.m04.ver0.5.md	62	danhs1	Nguồn còn mở?	
+F23.E2	Sai quyền hoặc phạm vi	use-case.10-module.m04.ver0.5.md	63	danhs1	Nguồn còn mở?	
+F23.E3	Hồ sơ đổi hoặc vừa có tham chiếu	use-case.10-module.m04.ver0.5.md	64	danhs1	Nguồn còn mở?	
+F23.E4	Lỗi tải hoặc lưu	use-case.10-module.m04.ver0.5.md	65	danhs1	Nguồn còn mở?	
+F24	Liên kết nguyên liệu với nhà cung cấp	use-case.10-module.m04.ver0.5.md	67	danhs2	Đúng vật tư?	danhs1
+F24.A1	Chỉ xem	use-case.10-module.m04.ver0.5.md	89	danhs2	Đúng vật tư?	
+F24.A2	Gỡ liên kết	use-case.10-module.m04.ver0.5.md	90	danhs2	Đúng vật tư?	
+F24.A3	Nguyên liệu chưa có trong danh mục	use-case.10-module.m04.ver0.5.md	91	danhs6	Bổ sung mã	danhs6
+F24.A4	Kho nhập khi chưa có liên kết	use-case.10-module.m04.ver0.5.md	92	nhans1	Nhận hàng	nhans1, danhs2
+F24.E1	Sai quyền hoặc danh mục ngừng khi thêm, sửa	use-case.10-module.m04.ver0.5.md	96	danhs2	Đúng vật tư?	
+F24.E2	Trùng cặp hoặc phiên bản đã đổi	use-case.10-module.m04.ver0.5.md	97	danhs2	Đúng vật tư?	
+F24.E3	Lỗi ghi hoặc chưa rõ kết quả	use-case.10-module.m04.ver0.5.md	98	danhs2	Đúng vật tư?	
+F25	Theo dõi lịch sử giá nhập nguyên liệu	use-case.10-module.m04.ver0.5.md	100	danhs5	Xem lịch sử	danhs5, suanhaps1
+F25.A1	So sánh các lần nhập	use-case.10-module.m04.ver0.5.md	123	danhs5	Xem lịch sử	
+F25.A2	Lượng bằng 0 hoặc giá gốc bằng 0	use-case.10-module.m04.ver0.5.md	124	danhs5	Xem lịch sử	
+F25.A3	Phiếu đã đảo hoặc đã sửa nhà cung cấp	use-case.10-module.m04.ver0.5.md	125	danhs5	Xem lịch sử	
+F25.A4	Cần sửa giá đã xác nhận	use-case.10-module.m04.ver0.5.md	126	suanhaps6	Sửa giá trị	
+F25.A5	Chưa có phiếu phù hợp	use-case.10-module.m04.ver0.5.md	127	danhs5	Xem lịch sử	
+F25.E1	Thiếu giá hoặc quy đổi lịch sử	use-case.10-module.m04.ver0.5.md	131	danhs5	Xem lịch sử	
+F25.E2	Không có quyền hoặc lỗi tải	use-case.10-module.m04.ver0.5.md	132	danhs5	Xem lịch sử	
+F26	Thống kê và gợi ý nhu cầu nhập nguyên liệu	use-case.10-module.m04.ver0.5.md	134	baos6	Rà bổ sung	danhs5, baos6
+F26.A1	Khả dụng thấp hơn hoặc bằng ngưỡng đã thiết lập	use-case.10-module.m04.ver0.5.md	157	baos6	Rà bổ sung	
+F26.A2	Không bán hoặc không sử dụng có xác minh	use-case.10-module.m04.ver0.5.md	158	baos6	Rà bổ sung	
+F26.A3	Nguồn gần hết hạn, bị khóa hoặc có hàng dự kiến giao	use-case.10-module.m04.ver0.5.md	159	baos6	Rà bổ sung	
+F26.A4	Ví dụ khoai tây	use-case.10-module.m04.ver0.5.md	160	baos6	Rà bổ sung	
+F26.E1	Thiếu dữ liệu hoặc không có ngày đầy đủ	use-case.10-module.m04.ver0.5.md	164	baos6	Rà bổ sung	
+F26.E2	Số ngày hoặc dự phòng sai, hoặc nguồn số liệu thay đổi	use-case.10-module.m04.ver0.5.md	165	baos6	Rà bổ sung	
+F26.E3	Sai quyền hoặc lỗi tải	use-case.10-module.m04.ver0.5.md	166	baos6	Rà bổ sung	
+F27	Lập và cập nhật phiếu nhập kho	use-case.10-module.m05.ver0.6.md	162	nhans2	Lập phiếu nháp	indexs1, nhans1, nhans2, danhs4
+F27.A1	Sửa phiếu Nháp	use-case.10-module.m05.ver0.6.md	192	nhans2	Lập phiếu nháp	
+F27.A2	Nhận nhiều đợt	use-case.10-module.m05.ver0.6.md	193	nhans1	Nhận hàng	
+F27.A3	Khác giá hoặc quy cách của cùng nguyên liệu	use-case.10-module.m05.ver0.6.md	194	nhans2	Lập phiếu nháp	
+F27.A4	Có chiết khấu toàn phiếu	use-case.10-module.m05.ver0.6.md	195	nhans2	Lập phiếu nháp	
+F27.A5	Hàng không đạt hoặc thiếu	use-case.10-module.m05.ver0.6.md	196	nhans6	Ghi nhận 0	
+F27.A6	Hủy phiếu Nháp đã lưu	use-case.10-module.m05.ver0.6.md	197	nhans2	Lập phiếu nháp	
+F27.A7	Giá trị hàng bằng 0	use-case.10-module.m05.ver0.6.md	198	nhans2	Lập phiếu nháp	
+F27.A8	Toàn bộ không đạt hoặc đợt giao thiếu toàn bộ đã xác minh	use-case.10-module.m05.ver0.6.md	199	nhans6	Ghi nhận 0	
+F27.A9	Phần lẻ khi kiểm nhận	use-case.10-module.m05.ver0.6.md	200	nhans2	Lập phiếu nháp	
+F27.E1	Thiếu hoặc sai dữ liệu	use-case.10-module.m05.ver0.6.md	204	nhans9	Giữ nháp	
+F27.E2	Tổng lô không khớp hoặc quy cách không rõ	use-case.10-module.m05.ver0.6.md	205	nhans9	Giữ nháp	
+F27.E3	Nhà cung cấp hoặc nguyên liệu ngừng sử dụng	use-case.10-module.m05.ver0.6.md	206	nhans8	Dừng nhập	nhans8
+F27.E4	Không có quyền hoặc phiếu đã đổi trạng thái	use-case.10-module.m05.ver0.6.md	207	nhans9	Giữ nháp	
+F27.E5	Trùng mã phiếu hoặc dấu hiệu giao hàng được ghi hai lần	use-case.10-module.m05.ver0.6.md	208	nhans9	Giữ nháp	
+F27.E6	Lỗi lưu hoặc nhật ký	use-case.10-module.m05.ver0.6.md	209	nhans9	Giữ nháp	
+F28	Kiểm nhận và xác nhận nhập kho	use-case.10-module.m05.ver0.6.md	211	nhans3	Đủ căn cứ?	indexs1, nhans3, nhans4
+F28.A1	Cần sửa trước khi nhận chính thức	use-case.10-module.m05.ver0.6.md	244	nhans9	Giữ nháp	
+F28.A2	Gửi lại hoặc người khác vừa xác nhận	use-case.10-module.m05.ver0.6.md	245	nhans4	Ghi lô và tiền	
+F28.A3	Phần đạt còn hạn chế riêng	use-case.10-module.m05.ver0.6.md	246	nhans4	Ghi lô và tiền	nhans4
+F28.A4	Nhập liệu sau thời điểm nhận	use-case.10-module.m05.ver0.6.md	247	nhans3	Đủ căn cứ?	
+F28.A5	Xác nhận thiếu/hỏng hoặc không có phần đạt	use-case.10-module.m05.ver0.6.md	248	nhans6	Ghi nhận 0	indexs6, nhans6
+F28.A6	Một nguyên liệu có nhiều dòng hoặc lô	use-case.10-module.m05.ver0.6.md	249	nhans4	Ghi lô và tiền	
+F28.A7	Nhập thêm khi đang có lượt giữ	use-case.10-module.m05.ver0.6.md	250	nhans5	Rà nguồn mới	
+F28.A8	Có lô cách ly	use-case.10-module.m05.ver0.6.md	251	nhans4	Ghi lô và tiền	nhans4
+F28.A9	Gửi lại cùng giao dịch	use-case.10-module.m05.ver0.6.md	252	nhans4	Ghi lô và tiền	
+F28.A10	Nhiều phiếu khác nhau cùng nhập một nguyên liệu	use-case.10-module.m05.ver0.6.md	253	nhans4	Ghi lô và tiền	
+F28.A11	Dữ liệu nguồn đã lưu nhưng bảng tổng hợp cập nhật chậm	use-case.10-module.m05.ver0.6.md	254	nhans4	Ghi lô và tiền	
+F28.A12	Phiếu không có lượng vào kho	use-case.10-module.m05.ver0.6.md	255	nhans6	Ghi nhận 0	nhans6
+F28.A13	Có nguồn để xét bù giữ cần xử lý	use-case.10-module.m05.ver0.6.md	256	nhans5	Rà nguồn mới	nhans5
+F28.E1	Phiếu thiếu dữ liệu hoặc có lô không hợp lệ	use-case.10-module.m05.ver0.6.md	260	nhans9	Giữ nháp	nhans9
+F28.E2	Dữ liệu hoặc quyền đã thay đổi	use-case.10-module.m05.ver0.6.md	261	nhans9	Giữ nháp	
+F28.E3	Thuộc phạm vi kiểm kê đang khóa nhập theo M07 F36	use-case.10-module.m05.ver0.6.md	262	nhans9	Giữ nháp	nhans3, nhans9
+F28.E4	Không có quyền xác nhận hoặc phê duyệt đảo	use-case.10-module.m05.ver0.6.md	263	nhans9	Giữ nháp	indexs10
+F28.E5	Lỗi tạo lô, ghi giá nguồn hoặc cập nhật tồn	use-case.10-module.m05.ver0.6.md	264	nhans9	Giữ nháp	
+F28.E6	Lỗi nhật ký hoặc cập nhật màn hình sau thành công	use-case.10-module.m05.ver0.6.md	265	nhans4	Ghi lô và tiền	
+F28.E7	Thiếu căn cứ tiền hoặc lượng đạt làm tròn về 0	use-case.10-module.m05.ver0.6.md	266	nhans9	Giữ nháp	nhans3, nhans9
+F28.E8	Gọi cập nhật ngoài F28 hoặc không có nguồn xác nhận hợp lệ	use-case.10-module.m05.ver0.6.md	267	nhans9	Giữ nháp	
+F28.E9	Thiếu dữ liệu hoặc phân bổ sai	use-case.10-module.m05.ver0.6.md	268	nhans9	Giữ nháp	
+F28.E10	Không ghi được một lô, giao dịch hoặc số dư	use-case.10-module.m05.ver0.6.md	269	nhans9	Giữ nháp	nhans9
+F28.E11	Số dư nguồn không khớp hoặc phát sinh xung đột dữ liệu	use-case.10-module.m05.ver0.6.md	270	nhans9	Giữ nháp	
+F28.E12	Nhật ký bổ sung lỗi sau khi đã hoàn tất	use-case.10-module.m05.ver0.6.md	271	nhans4	Ghi lô và tiền	
+F29	Tra cứu lịch sử nhập kho và xử lý sai sót	use-case.10-module.m05.ver0.6.md	273	suanhaps1	Tra phiếu gốc	suanhaps1, baos1
+F29.A1	Phát hiện sai sau xác nhận	use-case.10-module.m05.ver0.6.md	306	suanhaps2	Đề nghị sửa	nhans7
+F29.A2	Đảo toàn bộ phiếu đủ điều kiện	use-case.10-module.m05.ver0.6.md	307	suanhaps7	Đảo toàn phiếu	suanhaps7
+F29.A3	Từ chối hoặc rút đề nghị đảo	use-case.10-module.m05.ver0.6.md	308	suanhaps7	Đảo toàn phiếu	
+F29.A4	Manager kiểm tra sau nhập	use-case.10-module.m05.ver0.6.md	309	suanhaps1	Tra phiếu gốc	
+F29.A5	Ghi nhận đã xử lý phần không đạt đầu vào	use-case.10-module.m05.ver0.6.md	310	huys6	Ghi việc bỏ	indexs6, nhans6, huys6
+F29.A6	Sửa số liệu kiểm nhận hoặc quy đổi đã xác nhận	use-case.10-module.m05.ver0.6.md	311	suanhaps2	Đề nghị sửa	nhans7, suanhaps2, suanhaps3, suanhaps4, lechs8
+F29.A7	Sửa nhà cung cấp chọn nhầm trên phiếu đã xác nhận	use-case.10-module.m05.ver0.6.md	312	suanhaps5	Đổi nguồn mua	danhs5, suanhaps5
+F29.A8	Tra cứu phiếu có nguồn sơ chế trước chuyển đổi	use-case.10-module.m05.ver0.6.md	313	suanhaps1	Tra phiếu gốc	
+F29.A9	Tìm theo ngày nhận thực tế	use-case.10-module.m05.ver0.6.md	314	suanhaps1	Tra phiếu gốc	
+F29.A10	Xem phiếu Nháp hoặc Đã hủy	use-case.10-module.m05.ver0.6.md	315	suanhaps1	Tra phiếu gốc	
+F29.A11	Xem phiếu có đảo hoặc điều chỉnh	use-case.10-module.m05.ver0.6.md	316	suanhaps1	Tra phiếu gốc	
+F29.A12	Nhập và đảo ở hai kỳ khác nhau	use-case.10-module.m05.ver0.6.md	317	suanhaps1	Tra phiếu gốc	
+F29.A13	Không có kết quả	use-case.10-module.m05.ver0.6.md	318	suanhaps1	Tra phiếu gốc	
+F29.A14	Một tham chiếu mua hàng có nhiều đợt nhận	use-case.10-module.m05.ver0.6.md	319	suanhaps1	Tra phiếu gốc	
+F29.A15	Kiểm tra hao hụt đầu vào	use-case.10-module.m05.ver0.6.md	320	suanhaps1	Tra phiếu gốc	
+F29.A16	Nhận toàn bộ không đạt hoặc không có thực nhận	use-case.10-module.m05.ver0.6.md	321	suanhaps1	Tra phiếu gốc	
+F29.A17	Tra cứu phiếu đã đính chính nhà cung cấp	use-case.10-module.m05.ver0.6.md	322	suanhaps5	Đổi nguồn mua	
+F29.A18	So hai lần nhập	use-case.10-module.m05.ver0.6.md	323	suanhaps1	Tra phiếu gốc	
+F29.A19	Giá gốc bằng 0	use-case.10-module.m05.ver0.6.md	324	suanhaps1	Tra phiếu gốc	
+F29.A20	Xem phiếu đã đảo	use-case.10-module.m05.ver0.6.md	325	suanhaps1	Tra phiếu gốc	
+F29.A21	Chưa có lần nhập	use-case.10-module.m05.ver0.6.md	326	suanhaps1	Tra phiếu gốc	
+F29.A22	Sửa sai giá đã xác nhận	use-case.10-module.m05.ver0.6.md	327	suanhaps6	Sửa giá trị	suanhaps6
+F29.A23	Từ chối hoặc rút đề nghị giá	use-case.10-module.m05.ver0.6.md	328	suanhaps6	Sửa giá trị	
+F29.A24	Gửi lại quyết định điều chỉnh	use-case.10-module.m05.ver0.6.md	329	suanhaps6	Sửa giá trị	
+F29.A25	Mẫu số bằng 0	use-case.10-module.m05.ver0.6.md	330	suanhaps6	Sửa giá trị	
+F29.A26	Điều chỉnh giá của phiếu có hao hụt đầu vào	use-case.10-module.m05.ver0.6.md	331	suanhaps6	Sửa giá trị	suanhaps6
+F29.A27	Nguồn nhập đã đính chính nhà cung cấp	use-case.10-module.m05.ver0.6.md	332	suanhaps5	Đổi nguồn mua	
+F29.A28	Tra cứu đính chính giá của mẻ trước chuyển đổi	use-case.10-module.m05.ver0.6.md	333	suanhaps6	Sửa giá trị	
+F29.E1	Đảo phiếu không còn đủ điều kiện	use-case.10-module.m05.ver0.6.md	337	suanhaps7	Đảo toàn phiếu	suanhaps7
+F29.E2	Dùng hủy/đảo để xóa hàng hỏng thực tế	use-case.10-module.m05.ver0.6.md	338	huys6	Ghi việc bỏ	
+F29.E3	Không đủ căn cứ sửa nguồn sau giao dịch	use-case.10-module.m05.ver0.6.md	339	suanhaps8	Chờ đối soát	suanhaps3, suanhaps8
+F29.E4	Bộ lọc không hợp lệ	use-case.10-module.m05.ver0.6.md	340	suanhaps1	Tra phiếu gốc	
+F29.E5	Không có quyền xem phiếu, lô hoặc giá trị	use-case.10-module.m05.ver0.6.md	341	suanhaps1	Tra phiếu gốc	
+F29.E6	Lỗi tải danh sách hoặc chi tiết	use-case.10-module.m05.ver0.6.md	342	suanhaps1	Tra phiếu gốc	
+F29.E7	Yêu cầu sửa hoặc xóa phiếu đã xác nhận từ lịch sử	use-case.10-module.m05.ver0.6.md	343	suanhaps2	Đề nghị sửa	
+F29.E8	Tổng hợp chưa đầy đủ hoặc không đối soát được	use-case.10-module.m05.ver0.6.md	344	suanhaps1	Tra phiếu gốc	
+F29.E9	Lỗi nhật ký tra cứu	use-case.10-module.m05.ver0.6.md	345	suanhaps1	Tra phiếu gốc	
+F29.E10	Không có quyền hoặc nguồn ngoài phạm vi	use-case.10-module.m05.ver0.6.md	346	suanhaps6	Sửa giá trị	
+F29.E11	Thiếu giá nguồn hoặc quy đổi lịch sử	use-case.10-module.m05.ver0.6.md	347	suanhaps6	Sửa giá trị	
+F29.E12	Giá điều chỉnh không hợp lệ	use-case.10-module.m05.ver0.6.md	348	suanhaps6	Sửa giá trị	
+F29.E13	Không đối soát được phân bổ hoặc dữ liệu đã thay đổi	use-case.10-module.m05.ver0.6.md	349	suanhaps6	Sửa giá trị	suanhaps8
+F29.E14	Phiếu đã đảo hoặc sự việc đã được xử lý	use-case.10-module.m05.ver0.6.md	350	suanhaps6	Sửa giá trị	
+F29.E15	Không lưu đủ chứng từ và tác động giá trị	use-case.10-module.m05.ver0.6.md	351	suanhaps6	Sửa giá trị	suanhaps8
+F29.E16	Lỗi tải lịch sử hoặc nhật ký	use-case.10-module.m05.ver0.6.md	352	suanhaps1	Tra phiếu gốc	
+F30	Tự động giữ và giải phóng nguyên liệu theo đơn hàng	use-case.10-module.m06.ver0.8.md	48	gius4	Chốt và giữ	indexs4, gius4
+F30.A1	Thêm, giảm hoặc tách phần	use-case.10-module.m06.ver0.8.md	70	gius1	Tính nhu cầu	
+F30.A2	Hủy trước tiếp nhận	use-case.10-module.m06.ver0.8.md	71	huydons3	Giải phóng giữ	gius7, huydons3
+F30.A3	Tự bù khi điều kiện nguồn đổi	use-case.10-module.m06.ver0.8.md	72	bus3	Cập nhật giữ	thieus4, bus1, bus3
+F30.A4	Gửi lại cùng yêu cầu	use-case.10-module.m06.ver0.8.md	73	gius4	Chốt và giữ	
+F30.A5	Đã thanh toán hoặc món bị tắt sau xác nhận	use-case.10-module.m06.ver0.8.md	74	bus5	Giữ cam kết	bus5
+F30.A6	Đối soát tranh nguồn	use-case.10-module.m06.ver0.8.md	76	bus7	Chưa thể nhận	bus7
+F30.E1	Không đủ nguồn hoặc chưa xác định được	use-case.10-module.m06.ver0.8.md	80	gius8	Giữ đơn nháp	
+F30.E2	Hủy cạnh tranh với tiếp nhận	use-case.10-module.m06.ver0.8.md	81	huydons2	Bếp đã nhận?	huydons2
+F30.E3	Phiên, quyền hoặc ghi nhận không hợp lệ	use-case.10-module.m06.ver0.8.md	82	gius9	Chờ đối soát	
+F31	Tự động xuất kho theo định lượng và FEFO	use-case.10-module.m06.ver0.8.md	84	xuats3	Ghi phiếu xuất	indexs5, xuats2, xuats3, thus3
+F31.A1	Một nguyên liệu cần nhiều lô hoặc nhiều dòng dùng chung	use-case.10-module.m06.ver0.8.md	107	xuats2	Đủ để xuất?	
+F31.A2	Công thức thay đổi hoặc lô mất điều kiện	use-case.10-module.m06.ver0.8.md	108	xuats2	Đủ để xuất?	
+F31.A3	Trùng yêu cầu hoặc nhiều phiên cùng thao tác	use-case.10-module.m06.ver0.8.md	109	xuats10	Tra mã thao tác	
+F31.A4	Đã chọn lô khác trên thực tế	use-case.10-module.m06.ver0.8.md	110	lechs7	Bù A, ghi B	xuats6
+F31.A5	Nhu cầu làm lại	use-case.10-module.m06.ver0.8.md	111	lamlais4	Xuất làm lại	lamlais3, lamlais4, lamlais6, lamlais7
+F31.A6	Chỉ báo cáo hoặc nhật ký bổ sung cập nhật chậm	use-case.10-module.m06.ver0.8.md	112	xuats10	Tra mã thao tác	
+F31.A7	Cấp thay nguyên liệu đã xuất nhưng chưa dùng	use-case.10-module.m06.ver0.8.md	114	saus2	Đã xuất chưa?	saus2
+F31.A8	Chỉ một phần cần thay	use-case.10-module.m06.ver0.8.md	116	saus2	Đã xuất chưa?	saus2
+F31.E1	Đơn, định lượng, quy đổi hoặc quyền không hợp lệ	use-case.10-module.m06.ver0.8.md	120	xuats1	Chọn đơn chờ	
+F31.E2	Lô mất điều kiện, thiếu nguồn, giá trị hoặc căn cứ giữ	use-case.10-module.m06.ver0.8.md	121	xuats9	Chặn cả đơn	xuats9, thieus1, lamlais9
+F31.E3	Lỗi ghi bắt buộc, xung đột hoặc phạm vi kiểm kê bị khóa	use-case.10-module.m06.ver0.8.md	122	xuats10	Tra mã thao tác	xuats10
+F32	Lập phiếu xuất kho ngoài hoạt động bán hàng	use-case.10-module.m06.ver0.8.md	124	thus2	Lưu nháp	los7, thus1, thus2, thus3
+F32.A1	Sửa hoặc hủy Nháp	use-case.10-module.m06.ver0.8.md	146	thus2	Lưu nháp	thus2
+F32.A2	Trả phần nguyên liệu chưa dùng	use-case.10-module.m06.ver0.8.md	147	thus5	Xét hoàn lại	thus5, hoans1
+F32.A3	Phiếu đã ghi có sai sót hoặc mục đích là tiêu hủy	use-case.10-module.m06.ver0.8.md	148	thus6	Đổi nghiệp vụ	thus4, thus6
+F32.E1	Không có dòng phân bổ, thiếu nguồn, sai mục đích hoặc thiếu quyền	use-case.10-module.m06.ver0.8.md	152	thus7	Dừng xác nhận	thus7
+F32.E2	Phiếu trùng, xung đột hoặc lỗi ghi	use-case.10-module.m06.ver0.8.md	153	thus7	Dừng xác nhận	thus7
+F33	Ghi nhận hao hụt, hư hỏng và tiêu hủy nguyên liệu	use-case.10-module.m06.ver0.8.md	155	huys4	Đã xử lý thật?	indexs7, thus6, saus1, saus7, huys1, huys2, huys3, huys4, huys5
+F33.A1	Lô hết hạn hoặc cách ly cần tiêu hủy	use-case.10-module.m06.ver0.8.md	178	huys2	Lập đề nghị	indexs7, los9, huys2
+F33.A2	Phần đã xuất bị hỏng hoặc làm dư	use-case.10-module.m06.ver0.8.md	179	saus3	Phân loại mất	indexs8, xuats7, saus2, saus3
+F33.A3	Hoàn nguyên liệu thực tế chưa dùng	use-case.10-module.m06.ver0.8.md	180	hoans2	Đúng nguồn?	indexs8, xuats7, huydons6, thus5, saus6, hoans1, hoans2, hoans3, hoans4
+F33.A4	Hàng không đạt trước nhập hoặc hồ sơ đã ghi khi nhập	use-case.10-module.m06.ver0.8.md	181	huys6	Ghi việc bỏ	huys6
+F33.A5	Từ chối hoặc cần sửa hồ sơ xử lý	use-case.10-module.m06.ver0.8.md	182	huys7	Trả hồ sơ	huys3, huys7
+F33.A6	Đính chính phân loại hoặc hoàn phần đã phân loại	use-case.10-module.m06.ver0.8.md	183	hoans5	Sửa phần trùng	saus3, hoans4, hoans5
+F33.E1	Thiếu căn cứ hoặc số liệu vượt nguồn	use-case.10-module.m06.ver0.8.md	187	saus8	Chờ đối soát	saus8, hoans3, hoans7
+F33.E2	Hàng trả không đạt, hết hạn hoặc đang khóa kiểm kê	use-case.10-module.m06.ver0.8.md	188	hoans6	Ghi sự việc	hoans6
+F33.E3	Thiếu quyền, chưa duyệt hoặc khác bản duyệt	use-case.10-module.m06.ver0.8.md	189	huys8	Chặn xác nhận	huys4, huys8
+F33.E4	Sự việc đã ghi giảm hoặc lỗi ghi bắt buộc	use-case.10-module.m06.ver0.8.md	190	huys8	Chặn xác nhận	hoans7, huys8
+F34	Xử lý sai lệch nguyên liệu và điều chỉnh lô ngoài kiểm kê	use-case.10-module.m06.ver0.8.md	192	lechs4	Gửi đề nghị	los8, khoas1, thieus3, lechs1, lechs3, lechs4, lechs5
+F34.A1	Chỉ báo hết, chưa biết nguyên nhân	use-case.10-module.m06.ver0.8.md	225	lechs1	Ghi sự việc	
+F34.A2	Số đo khác đơn vị cơ sở	use-case.10-module.m06.ver0.8.md	226	lechs3	Đo lại đúng lô	lechs3
+F34.A3	Không có chênh lệch sau đối chiếu	use-case.10-module.m06.ver0.8.md	227	lechs3	Đo lại đúng lô	
+F34.A4	Phát hiện thừa	use-case.10-module.m06.ver0.8.md	228	lechs5	Ghi chênh lệch	lechs4
+F34.A5	Phát hiện hư hỏng cần tiêu hủy	use-case.10-module.m06.ver0.8.md	229	huys1	Xác định lô	saus7, huys1
+F34.A6	Thuộc một phiên kiểm kê	use-case.10-module.m06.ver0.8.md	230	lechs6	Về kiểm kê	indexs11, thieus5, lechs2, lechs6
+F34.A7	Manager từ chối	use-case.10-module.m06.ver0.8.md	231	lechs10	Không đổi tồn	lechs10
+F34.A8	Duyệt lại hoặc gửi lại sau mất kết nối	use-case.10-module.m06.ver0.8.md	232	lechs10	Không đổi tồn	
+F34.A9	Phát hiện giao dịch bị thiếu hoặc ghi sai	use-case.10-module.m06.ver0.8.md	233	lechs8	Chuyển F29	lechs8
+F34.A10	Rút hoặc hủy đề nghị chưa được duyệt	use-case.10-module.m06.ver0.8.md	234	lechs10	Không đổi tồn	
+F34.A11	Lượng thiếu đã nằm trong lượng xuất	use-case.10-module.m06.ver0.8.md	235	saus3	Phân loại mất	
+F34.A12	Lấy thực tế khác lô đã ghi	use-case.10-module.m06.ver0.8.md	236	lechs7	Bù A, ghi B	xuats6, duyets6, lechs7
+F34.A13	Phát hiện hàng không đạt trước khi xác nhận nhập	use-case.10-module.m06.ver0.8.md	237	nhans3	Đủ căn cứ?	
+F34.A14	Manager lập và tự duyệt	use-case.10-module.m06.ver0.8.md	238	lechs5	Ghi chênh lệch	lechs5
+F34.A15	Truy vết đính chính mẻ đã lưu trước chuyển đổi	use-case.10-module.m06.ver0.8.md	239	lechs4	Gửi đề nghị	
+F34.E1	Thiếu số kiểm tra hoặc sai cơ sở quy đổi	use-case.10-module.m06.ver0.8.md	243	lechs9	Chờ xác minh	
+F34.E2	Lô chưa xác định hoặc hàng không rõ nguồn	use-case.10-module.m06.ver0.8.md	244	lechs9	Chờ xác minh	thieus6, lechs9
+F34.E3	Số dư hoặc giao dịch thay đổi sau kiểm tra	use-case.10-module.m06.ver0.8.md	245	lechs10	Không đổi tồn	lechs10
+F34.E4	Sự việc đã được xử lý hoặc có đề nghị trùng	use-case.10-module.m06.ver0.8.md	246	lechs10	Không đổi tồn	
+F34.E5	Vượt quyền hoặc lô đang khóa kiểm kê	use-case.10-module.m06.ver0.8.md	247	lechs10	Không đổi tồn	
+F34.E6	Lượng điều chỉnh không hợp lệ hoặc thiếu căn cứ giá trị	use-case.10-module.m06.ver0.8.md	248	lechs5	Ghi chênh lệch	
+F34.E7	Đề nghị đã được rút, sửa hoặc có quyết định khác	use-case.10-module.m06.ver0.8.md	249	lechs10	Không đổi tồn	
+F34.E8	Lỗi ghi chứng từ hoặc cập nhật số dư	use-case.10-module.m06.ver0.8.md	250	lechs10	Không đổi tồn	lechs10
+F34.E9	Chỉ lỗi nhật ký bổ sung sau điều chỉnh thành công	use-case.10-module.m06.ver0.8.md	251	lechs10	Không đổi tồn	
+F34.E10	Sửa nguồn lô chưa đủ căn cứ	use-case.10-module.m06.ver0.8.md	252	lechs7	Bù A, ghi B	
+F34.E11	Chênh lệch chỉ do làm tròn hoặc chưa rõ phần đã xuất	use-case.10-module.m06.ver0.8.md	253	lechs9	Chờ xác minh	lechs9
+F35	Tra cứu lịch sử xuất kho	use-case.10-module.m06.ver0.8.md	255	baos1	Tra nguồn	indexs12, xuats5, thus4, huys5, baos1
+F35.A1	Đối chiếu một dòng món	use-case.10-module.m06.ver0.8.md	284	baos1	Tra nguồn	
+F35.A2	Xem phiếu chưa xác nhận	use-case.10-module.m06.ver0.8.md	285	baos1	Tra nguồn	
+F35.A3	Xem hoàn nhập	use-case.10-module.m06.ver0.8.md	286	hoans4	Hoàn đúng lô	hoans2
+F35.A4	Xuất và hoàn khác ngày	use-case.10-module.m06.ver0.8.md	287	hoans4	Hoàn đúng lô	hoans4
+F35.A5	Xem điều chỉnh giá trị	use-case.10-module.m06.ver0.8.md	288	baos1	Tra nguồn	
+F35.A6	Xem điều chỉnh số lượng liên quan	use-case.10-module.m06.ver0.8.md	289	baos1	Tra nguồn	suanhaps4
+F35.A7	Không có kết quả	use-case.10-module.m06.ver0.8.md	290	baos1	Tra nguồn	
+F35.A8	Hao hụt nằm trong lượng đã xuất	use-case.10-module.m06.ver0.8.md	291	saus4	Đọc tổn thất	saus4
+F35.A9	Xem sửa nguồn và phiên bản công thức	use-case.10-module.m06.ver0.8.md	292	baos1	Tra nguồn	
+F35.A10	Chi phí đầu vào và chế biến	use-case.10-module.m06.ver0.8.md	293	saus4	Đọc tổn thất	
+F35.E1	Bộ lọc không hợp lệ	use-case.10-module.m06.ver0.8.md	297	baos1	Tra nguồn	
+F35.E2	Ngoài quyền xem phiếu, lô hoặc giá	use-case.10-module.m06.ver0.8.md	298	baos1	Tra nguồn	
+F35.E3	Lỗi tải hoặc thiếu liên kết nguồn	use-case.10-module.m06.ver0.8.md	299	baos1	Tra nguồn	
+F35.E4	Yêu cầu sửa hoặc xóa lịch sử	use-case.10-module.m06.ver0.8.md	300	baos1	Tra nguồn	
+F35.E5	Không đủ dữ liệu tổng hợp	use-case.10-module.m06.ver0.8.md	301	baos1	Tra nguồn	
+F35.E6	Lỗi nhật ký tra cứu	use-case.10-module.m06.ver0.8.md	302	baos1	Tra nguồn	
+F36	Tạo và quản lý phiên kiểm kê	use-case.10-module.m07.ver0.5.md	49	kiems1	Chọn phạm vi	indexs11, hoans6, huys8, kiems1, kiems2, kiems3
+F36.A1	Sửa Nháp	use-case.10-module.m07.ver0.5.md	85	kiems1	Chọn phạm vi	
+F36.A2	Chỉ kiểm một số lô	use-case.10-module.m07.ver0.5.md	86	kiems1	Chọn phạm vi	
+F36.A3	Kiểm toàn kho hằng ngày hoặc kiểm nhanh theo nguyên liệu	use-case.10-module.m07.ver0.5.md	87	kiems1	Chọn phạm vi	kiems1
+F36.A4	Kho hủy phiên do mình lập trước khi gửi duyệt	use-case.10-module.m07.ver0.5.md	88	kiems6	Gỡ khóa phiên	kiems6
+F36.A5	Manager hủy phiên Chờ duyệt hoặc phiên cần kiểm soát	use-case.10-module.m07.ver0.5.md	89	kiems6	Gỡ khóa phiên	kiems6
+F36.A6	Thay đổi phạm vi sau khi đã bắt đầu	use-case.10-module.m07.ver0.5.md	90	kiems3	Chốt và khóa	
+F36.A7	Tiếp tục sau mất kết nối hoặc đăng nhập lại	use-case.10-module.m07.ver0.5.md	91	kiems3	Chốt và khóa	
+F36.A8	Có đơn đã giữ trước kiểm kê	use-case.10-module.m07.ver0.5.md	92	kiems3	Chốt và khóa	huydons3, kiems3
+F36.A9	Hủy phiên đã phát hiện thiếu hoặc hỏng	use-case.10-module.m07.ver0.5.md	93	kiems6	Gỡ khóa phiên	kiems6
+F36.A10	Manager tự thực hiện kiểm kê	use-case.10-module.m07.ver0.5.md	94	kiems1	Chọn phạm vi	
+F36.A11	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.5.md	95	kiems1	Chọn phạm vi	
+F36.A12	Mở kiểm kê nhanh từ sự cố	use-case.10-module.m07.ver0.5.md	96	thieus5	Kiểm kê nhanh	indexs11, thieus5, kiems1, lechs2, lechs6
+F36.E1	Phạm vi rỗng, mã trùng hoặc dữ liệu không hợp lệ	use-case.10-module.m07.ver0.5.md	100	kiems8	Không mở trùng	
+F36.E2	Phạm vi chồng một phiên đang khóa	use-case.10-module.m07.ver0.5.md	101	kiems8	Không mở trùng	kiems2, kiems8
+F36.E3	Không tải đủ số dư hoặc không lưu được khóa và dữ liệu chốt	use-case.10-module.m07.ver0.5.md	102	kiems8	Không mở trùng	kiems8
+F36.E4	Vượt quyền hủy	use-case.10-module.m07.ver0.5.md	103	kiems6	Gỡ khóa phiên	
+F36.E5	Trạng thái vừa thay đổi	use-case.10-module.m07.ver0.5.md	104	kiems3	Chốt và khóa	
+F36.E6	Lỗi hủy hoặc chưa xác định kết quả	use-case.10-module.m07.ver0.5.md	105	kiems6	Gỡ khóa phiên	
+F36.E7	Chỉ lỗi nhật ký sau thành công	use-case.10-module.m07.ver0.5.md	106	kiems3	Chốt và khóa	
+F36.E8	Không đọc hoặc lưu được dữ liệu giữ	use-case.10-module.m07.ver0.5.md	107	kiems8	Không mở trùng	kiems8
+F37	Ghi nhận số lượng tồn kho thực tế	use-case.10-module.m07.ver0.5.md	110	kiems4	Đếm từng lô	kiems4
+F37.A1	Đã kiểm và không còn hàng	use-case.10-module.m07.ver0.5.md	145	kiems4	Đếm từng lô	kiems4
+F37.A2	Cùng lô có nhiều phần	use-case.10-module.m07.ver0.5.md	146	kiems4	Đếm từng lô	
+F37.A3	Đếm lại hoặc sửa lỗi nhập	use-case.10-module.m07.ver0.5.md	147	kiems4	Đếm từng lô	
+F37.A4	Hàng ngoài danh sách hoặc chưa rõ nguồn	use-case.10-module.m07.ver0.5.md	148	kiems7	Ghi riêng	kiems7
+F37.A5	Hàng hỏng hoặc hết hạn vẫn còn	use-case.10-module.m07.ver0.5.md	149	kiems4	Đếm từng lô	
+F37.A6	Chưa kiểm xong	use-case.10-module.m07.ver0.5.md	150	kiems9	Đếm bổ sung	kiems9
+F37.A7	Manager trả về để bổ sung	use-case.10-module.m07.ver0.5.md	151	duyets9	Trả để kiểm lại	duyets9
+F37.A8	Lượng đã giữ vẫn hiện diện	use-case.10-module.m07.ver0.5.md	152	kiems4	Đếm từng lô	kiems4
+F37.A9	Nhiều phần có số lẻ	use-case.10-module.m07.ver0.5.md	153	kiems4	Đếm từng lô	
+F37.A10	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.5.md	154	kiems4	Đếm từng lô	
+F37.E1	Số âm, ô trống khi xác nhận kết quả hoặc dữ liệu không phải số	use-case.10-module.m07.ver0.5.md	158	kiems9	Đếm bổ sung	kiems9
+F37.E2	Thiếu cơ sở đo hoặc quy đổi không hợp lệ	use-case.10-module.m07.ver0.5.md	159	kiems9	Đếm bổ sung	kiems9
+F37.E3	Lô không thuộc danh sách hoặc không xác định được nguồn	use-case.10-module.m07.ver0.5.md	160	kiems7	Ghi riêng	kiems7
+F37.E4	Phiên không còn cho phép sửa hoặc khóa không còn hợp lệ	use-case.10-module.m07.ver0.5.md	161	kiems4	Đếm từng lô	
+F37.E5	Hai người sửa cùng dòng	use-case.10-module.m07.ver0.5.md	162	kiems4	Đếm từng lô	
+F37.E6	Lỗi lưu hoặc nhật ký	use-case.10-module.m07.ver0.5.md	163	kiems4	Đếm từng lô	
+F37.E7	Chưa phân biệt được nguồn hoặc phần đo trùng	use-case.10-module.m07.ver0.5.md	164	kiems9	Đếm bổ sung	
+F38	Đối chiếu tồn kho và xác định nguyên nhân chênh lệch	use-case.10-module.m07.ver0.5.md	167	duyets1	Lệch từng lô?	kiems5, duyets1
+F38.A1	Lọc dòng thiếu, thừa hoặc chưa kiểm	use-case.10-module.m07.ver0.5.md	204	kiems5	So với sổ chốt	
+F38.A2	Dòng có số dư chốt 0	use-case.10-module.m07.ver0.5.md	205	duyets1	Lệch từng lô?	duyets1
+F38.A3	Hai lô có chênh lệch ngược dấu	use-case.10-module.m07.ver0.5.md	206	duyets1	Lệch từng lô?	duyets1
+F38.A4	Số kiểm kê được sửa	use-case.10-module.m07.ver0.5.md	207	duyets1	Lệch từng lô?	
+F38.A5	Tất cả dòng đã kiểm đều khớp	use-case.10-module.m07.ver0.5.md	208	duyets1	Lệch từng lô?	
+F38.A6	Xem phiên đã hoàn tất hoặc hủy	use-case.10-module.m07.ver0.5.md	209	kiems5	So với sổ chốt	
+F38.A7	Lượng sau kiểm thấp hơn tổng giữ	use-case.10-module.m07.ver0.5.md	210	duyets5	Ghi và gỡ khóa	
+F38.A8	Phần lẻ khác nhau nhưng lượng theo dõi khớp	use-case.10-module.m07.ver0.5.md	211	duyets1	Lệch từng lô?	
+F38.A9	A thừa và B thiếu do ghi nhầm lô xuất	use-case.10-module.m07.ver0.5.md	212	duyets6	Sửa tại nguồn	duyets6, lechs7
+F38.A10	Đối soát tiêu thụ theo kỳ	use-case.10-module.m07.ver0.5.md	213	kiems5	So với sổ chốt	
+F38.A11	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.5.md	214	kiems5	So với sổ chốt	
+F38.A12	Chưa rõ nguyên nhân	use-case.10-module.m07.ver0.5.md	215	duyets2	Ghi nguyên nhân	duyets2
+F38.A13	Chọn Khác	use-case.10-module.m07.ver0.5.md	216	duyets2	Ghi nguyên nhân	duyets2
+F38.A14	Sai số nhập kết quả hoặc sai cơ sở đo	use-case.10-module.m07.ver0.5.md	217	duyets9	Trả để kiểm lại	
+F38.A15	Sai hoặc thiếu chứng từ nguồn	use-case.10-module.m07.ver0.5.md	218	duyets6	Sửa tại nguồn	kiems7
+F38.A16	Hàng hỏng/hết hạn nhưng chưa giảm lượng thực tế	use-case.10-module.m07.ver0.5.md	219	huys1	Xác định lô	
+F38.A17	Bổ sung kết luận sau khi đã hoàn tất	use-case.10-module.m07.ver0.5.md	220	duyets2	Ghi nguyên nhân	
+F38.A18	Tra cứu theo nguyên nhân	use-case.10-module.m07.ver0.5.md	221	kiems5	So với sổ chốt	
+F38.A19	Phiên được trả lại	use-case.10-module.m07.ver0.5.md	222	duyets9	Trả để kiểm lại	
+F38.A20	Thiếu sản lượng nhưng nguyên liệu đã xuất	use-case.10-module.m07.ver0.5.md	223	duyets2	Ghi nguyên nhân	
+F38.A21	Sửa nhầm lô thay vì ghi hao hụt	use-case.10-module.m07.ver0.5.md	224	duyets6	Sửa tại nguồn	
+F38.A22	Ghi chú phần lẻ hoặc ảnh hưởng giữ trên dòng khớp	use-case.10-module.m07.ver0.5.md	225	duyets2	Ghi nguyên nhân	
+F38.A23	Phân biệt định mức với hao hụt phát sinh	use-case.10-module.m07.ver0.5.md	226	duyets2	Ghi nguyên nhân	
+F38.A24	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.5.md	227	kiems5	So với sổ chốt	
+F38.A25	Phân biệt kiểm soát và tổn thất	use-case.10-module.m07.ver0.5.md	228	duyets2	Ghi nguyên nhân	duyets2
+F38.E1	Thiếu số dư chốt hoặc quy đổi	use-case.10-module.m07.ver0.5.md	232	duyets1	Lệch từng lô?	
+F38.E2	Thiếu dữ liệu giá	use-case.10-module.m07.ver0.5.md	233	duyets1	Lệch từng lô?	
+F38.E3	Dữ liệu chốt hoặc số dư trong phạm vi có dấu hiệu bị thay đổi	use-case.10-module.m07.ver0.5.md	234	duyets1	Lệch từng lô?	
+F38.E4	Không có quyền xem giá hoặc dữ liệu phiên	use-case.10-module.m07.ver0.5.md	235	duyets1	Lệch từng lô?	
+F38.E5	Lỗi tính hoặc tải dữ liệu	use-case.10-module.m07.ver0.5.md	236	duyets1	Lệch từng lô?	
+F38.E6	Lỗi nhật ký tra cứu	use-case.10-module.m07.ver0.5.md	237	duyets1	Lệch từng lô?	
+F38.E7	Dòng chênh lệch chưa có nguyên nhân hoặc thiếu mô tả bắt buộc	use-case.10-module.m07.ver0.5.md	238	duyets2	Ghi nguyên nhân	duyets8
+F38.E8	Kết luận thất thoát chưa có căn cứ	use-case.10-module.m07.ver0.5.md	239	duyets2	Ghi nguyên nhân	
+F38.E9	Kết quả kiểm kê vừa thay đổi	use-case.10-module.m07.ver0.5.md	240	duyets2	Ghi nguyên nhân	
+F38.E10	Không có quyền hoặc phiên không cho chỉnh	use-case.10-module.m07.ver0.5.md	241	duyets2	Ghi nguyên nhân	
+F38.E11	Chứng từ liên kết không tồn tại hoặc ngoài phạm vi	use-case.10-module.m07.ver0.5.md	242	duyets2	Ghi nguyên nhân	
+F38.E12	Lỗi lưu hoặc nhật ký	use-case.10-module.m07.ver0.5.md	243	duyets2	Ghi nguyên nhân	
+F38.E13	Nguyên nhân làm phát sinh xử lý trùng	use-case.10-module.m07.ver0.5.md	244	duyets2	Ghi nguyên nhân	
+F39	Phê duyệt kết quả và điều chỉnh tồn kho	use-case.10-module.m07.ver0.5.md	247	duyets4	Đủ căn cứ?	kiems5, duyets3, duyets4, duyets5
+F39.A1	Tất cả lô đều khớp	use-case.10-module.m07.ver0.5.md	285	duyets7	Đóng không bù	duyets7
+F39.A2	Manager yêu cầu kiểm tra lại	use-case.10-module.m07.ver0.5.md	286	duyets9	Trả để kiểm lại	duyets9
+F39.A3	Có cả thiếu và thừa	use-case.10-module.m07.ver0.5.md	287	duyets5	Ghi và gỡ khóa	
+F39.A4	Có giao dịch trên lô ngoài phạm vi	use-case.10-module.m07.ver0.5.md	288	duyets5	Ghi và gỡ khóa	
+F39.A5	Lô hết hạn trong lúc chờ duyệt	use-case.10-module.m07.ver0.5.md	289	duyets5	Ghi và gỡ khóa	duyets7
+F39.A6	Gửi lại yêu cầu đã xử lý	use-case.10-module.m07.ver0.5.md	290	duyets5	Ghi và gỡ khóa	
+F39.A7	Cần xử lý chứng từ nguồn trước	use-case.10-module.m07.ver0.5.md	291	duyets6	Sửa tại nguồn	duyets6, lechs7
+F39.A8	Nguyên nhân còn Chưa xác định	use-case.10-module.m07.ver0.5.md	292	duyets4	Đủ căn cứ?	
+F39.A9	Lô kiểm kê có lượng đã giữ chưa xuất	use-case.10-module.m07.ver0.5.md	293	duyets5	Ghi và gỡ khóa	duyets5
+F39.A10	Kiểm thiếu làm không đủ nguồn giữ	use-case.10-module.m07.ver0.5.md	294	duyets5	Ghi và gỡ khóa	bus1, bus3, duyets5
+F39.A11	Có hủy hoặc đổi nguồn giữ hợp lệ trong lúc kiểm	use-case.10-module.m07.ver0.5.md	295	duyets5	Ghi và gỡ khóa	duyets5
+F39.A12	Manager tự lập và tự duyệt	use-case.10-module.m07.ver0.5.md	296	duyets3	Gửi duyệt	duyets3
+F39.A13	Tra cứu nguồn giao đầu ca hoặc mẻ lịch sử	use-case.10-module.m07.ver0.5.md	297	duyets4	Đủ căn cứ?	
+F39.A14	Tra cứu chênh lệch mẻ hoặc phần dư lịch sử	use-case.10-module.m07.ver0.5.md	298	duyets4	Đủ căn cứ?	
+F39.E1	Chưa kiểm đủ hoặc thiếu nguyên nhân	use-case.10-module.m07.ver0.5.md	302	duyets3	Gửi duyệt	duyets8
+F39.E2	Thiếu căn cứ nguồn hoặc giá trị của lượng điều chỉnh	use-case.10-module.m07.ver0.5.md	303	duyets4	Đủ căn cứ?	duyets4
+F39.E3	Số dư hoặc giao dịch trong phạm vi khác căn cứ chốt	use-case.10-module.m07.ver0.5.md	304	duyets4	Đủ căn cứ?	
+F39.E4	Phiên, bản kết quả hoặc quyền đã thay đổi	use-case.10-module.m07.ver0.5.md	305	duyets4	Đủ căn cứ?	
+F39.E5	Sự việc đã được điều chỉnh hoặc tiêu hủy ở nơi khác	use-case.10-module.m07.ver0.5.md	306	duyets4	Đủ căn cứ?	duyets4
+F39.E6	Lượng/giá trị không hợp lệ hoặc gây số dư âm	use-case.10-module.m07.ver0.5.md	307	duyets4	Đủ căn cứ?	
+F39.E7	Không lưu đầy đủ quyết định, điều chỉnh, trạng thái hoặc gỡ khóa	use-case.10-module.m07.ver0.5.md	308	duyets10	Chưa hoàn tất	duyets10
+F39.E8	Chỉ lỗi nhật ký hoặc báo cáo sau hoàn tất	use-case.10-module.m07.ver0.5.md	309	duyets5	Ghi và gỡ khóa	
+F39.E9	Chưa lưu được tác động đến giữ	use-case.10-module.m07.ver0.5.md	310	duyets10	Chưa hoàn tất	duyets10
+F39.E10	Thiếu lý do duyệt hoặc căn cứ phần lẻ/giá trị	use-case.10-module.m07.ver0.5.md	311	duyets4	Đủ căn cứ?	
+F40	Hiển thị và tra cứu danh sách món bán tại quầy	use-case.10-module.m08.ver0.8.md	52	bans1	Tìm món	gius1, mons5, bans1
+F40.A1	Món hết nguyên liệu hoặc hết suất	use-case.10-module.m08.ver0.8.md	73	bans6	Chặn đặt mới	bans2, bans6
+F40.A2	Chưa xác định được khả dụng	use-case.10-module.m08.ver0.8.md	74	bans8	Chưa xác định	bans8
+F40.E1	Lỗi tải hoặc sai quyền	use-case.10-module.m08.ver0.8.md	78	bans1	Tìm món	
+F41	Tạo và cập nhật đơn hàng	use-case.10-module.m08.ver0.8.md	80	gius1	Tính nhu cầu	gius1
+F41.A1	Tách trước thanh toán	use-case.10-module.m08.ver0.8.md	102	gius1	Tính nhu cầu	
+F41.A2	Khách gọi thêm sau khi đã thanh toán hoặc đặt lại phần đã hủy	use-case.10-module.m08.ver0.8.md	103	gius1	Tính nhu cầu	
+F41.E1	Số phần không nguyên dương hoặc dữ liệu đổi	use-case.10-module.m08.ver0.8.md	107	gius1	Tính nhu cầu	
+F41.E2	Yêu cầu sửa trực tiếp đơn đã thanh toán	use-case.10-module.m08.ver0.8.md	108	gius1	Tính nhu cầu	
+F42	Kiểm tra đơn nháp trước thanh toán	use-case.10-module.m08.ver0.8.md	110	gius2	Đủ toàn đơn?	indexs3, los5, gius1, gius2, bans4
+F42.A1	Thêm, giảm hoặc tách trước thanh toán	use-case.10-module.m08.ver0.8.md	132	gius8	Giữ đơn nháp	gius8
+F42.A2	Lô mất điều kiện hoặc đang kiểm kê	use-case.10-module.m08.ver0.8.md	133	gius2	Đủ toàn đơn?	
+F42.A3	Giá hoặc trạng thái món đổi	use-case.10-module.m08.ver0.8.md	134	gias6	Báo giá mới	gias6
+F42.E1	Thiếu nguồn, hết trần, khóa hoặc giữ chưa xác định	use-case.10-module.m08.ver0.8.md	138	gius8	Giữ đơn nháp	gius8
+F42.E2	Dữ liệu thay đổi hoặc mất phản hồi	use-case.10-module.m08.ver0.8.md	139	gius2	Đủ toàn đơn?	
+F43	Quản lý và áp dụng chương trình giảm giá, tặng món	use-case.10-module.m08.ver0.8.md	141	gius3	Xác nhận thu	gius3
+F43.A1	Phiên bản mới hoặc ngừng mã	use-case.10-module.m08.ver0.8.md	163	gius3	Xác nhận thu	
+F43.A2	Giảm thủ công hoặc tặng món	use-case.10-module.m08.ver0.8.md	164	gius3	Xác nhận thu	
+F43.A3	Đối chiếu ánh xạ chương trình	use-case.10-module.m08.ver0.8.md	165	gius3	Xác nhận thu	
+F43.E1	Mã không đủ điều kiện, giảm quá nguồn hoặc quy tắc VAT lỗi	use-case.10-module.m08.ver0.8.md	169	gius3	Xác nhận thu	
+F43.E2	Dữ liệu đổi, vượt quyền hoặc lỗi ghi	use-case.10-module.m08.ver0.8.md	170	gius3	Xác nhận thu	
+F44	Thanh toán tiền mặt và phát hành hóa đơn	use-case.10-module.m08.ver0.8.md	172	gius4	Chốt và giữ	indexs4, gius3, gius4
+F44.A1	Không phải thu	use-case.10-module.m08.ver0.8.md	195	gius6	Không phải thu	gius6
+F44.A2	Khoản tiền thực tế có dấu hiệu thiếu hoặc thừa	use-case.10-module.m08.ver0.8.md	196	gius9	Chờ đối soát	gius9
+F44.A3	Màn hình bếp chậm hiện đơn	use-case.10-module.m08.ver0.8.md	197	gius5	Chờ bếp nhận	
+F44.A4	Đơn đã thanh toán, bếp báo thiếu nguồn	use-case.10-module.m08.ver0.8.md	198	thieus1	Chặn tiếp nhận	thieus2
+F44.A5	Làm lại sau hoàn thành	use-case.10-module.m08.ver0.8.md	199	lamlais7	Đơn làm lại 0đ	gius6, lamlais7
+F44.E1	Không đủ tiền, đã có thu gốc hoặc trạng thái không hợp lệ	use-case.10-module.m08.ver0.8.md	203	gius3	Xác nhận thu	
+F44.E2	Tiền hoặc lần ghi chưa được xác minh	use-case.10-module.m08.ver0.8.md	204	gius9	Chờ đối soát	gius9, chots2, chots7
+F44.E3	Lỗi lưu dữ liệu bắt buộc hoặc mất kết nối	use-case.10-module.m08.ver0.8.md	205	gius9	Chờ đối soát	gius9
+F45	Tra cứu và in lại hóa đơn	use-case.10-module.m08.ver0.8.md	207	chots1	Tra bill	chots1
+F45.A1	Có bill thay thế hoặc đơn ngày trước trùng số	use-case.10-module.m08.ver0.8.md	229	chots1	Tra bill	
+F45.E1	Máy in lỗi hoặc không tải được nguồn	use-case.10-module.m08.ver0.8.md	233	chots1	Tra bill	
+F46	Hủy đơn hàng và hoàn tiền	use-case.10-module.m08.ver0.8.md	235	huydons4	Xác minh hoàn	gius7, thieus7, huydons1, huydons2, huydons3, huydons4
+F46.A1	Khách bỏ Nháp trước khi phát sinh tiền	use-case.10-module.m08.ver0.8.md	257	huydons5	Bỏ nội dung	huydons5
+F46.A2	Hoàn khoản đã giảm nghĩa vụ trước	use-case.10-module.m08.ver0.8.md	258	huydons4	Xác minh hoàn	huydons4
+F46.A3	Hủy đề nghị hoàn chưa thực trả	use-case.10-module.m08.ver0.8.md	259	huydons4	Xác minh hoàn	huydons4
+F46.A4	Hủy sau khi bếp tiếp nhận hoặc chỉ hoàn một phần	use-case.10-module.m08.ver0.8.md	260	huydons6	Giữ xuất gốc	huydons6, hoans1
+F46.A5	Khách đổi món sau thanh toán	use-case.10-module.m08.ver0.8.md	261	huydons1	Kiểm đơn gốc	
+F46.A6	Thiếu nguồn đã xác minh	use-case.10-module.m08.ver0.8.md	263	thieus7	Xét hủy đơn	thieus7
+F46.E1	Thiếu lý do, vượt khoản có thể hoàn hoặc tiền chưa rõ	use-case.10-module.m08.ver0.8.md	267	huydons7	Chặn ghi hoàn	huydons7
+F46.E2	Hủy cạnh tranh với tiếp nhận hoặc thao tác ghi đồng thời	use-case.10-module.m08.ver0.8.md	268	huydons2	Bếp đã nhận?	xuats8, huydons1
+F47	Xử lý sai sót và điều chỉnh hóa đơn	use-case.10-module.m08.ver0.8.md	270	chots5	Thay hóa đơn	chots1, chots5
+F47.A1	Chưa tất toán và bill thay thế tiếp tục sai	use-case.10-module.m08.ver0.8.md	293	chots5	Thay hóa đơn	
+F47.A2	Khoản thiếu do sai bill không thu được	use-case.10-module.m08.ver0.8.md	294	chots5	Thay hóa đơn	
+F47.A3	Khách trả bổ sung về sau	use-case.10-module.m08.ver0.8.md	295	chots5	Thay hóa đơn	
+F47.A4	Ghi sai khoản thu hoặc sai tiến độ	use-case.10-module.m08.ver0.8.md	296	chots5	Thay hóa đơn	chots5
+F47.E1	Bill đã bị thay, dữ liệu nguồn đổi, quyền sai hoặc tiền chưa rõ	use-case.10-module.m08.ver0.8.md	303	chots5	Thay hóa đơn	
+F47.E2	Lỗi lưu bắt buộc	use-case.10-module.m08.ver0.8.md	304	chots5	Thay hóa đơn	
+F48	Đối soát tiền mặt và chốt ngày kinh doanh	use-case.10-module.m08.ver0.8.md	306	chots3	Đủ để chốt?	huydons7, chots2, chots3, chots4
+F48.A1	Đơn còn mở qua 00:00 hoặc ngày không bán	use-case.10-module.m08.ver0.8.md	329	chots3	Đủ để chốt?	
+F48.A2	Phát sinh sau ngày đã chốt	use-case.10-module.m08.ver0.8.md	330	chots4	Chốt ngày	chots4
+F48.A3	Khoản thiếu do sai bill hoặc chênh lệch kiểm kê nhập bù được xác nhận	use-case.10-module.m08.ver0.8.md	331	chots3	Đủ để chốt?	
+F48.A4	Nhập bù đơn giấy sau mất kết nối	use-case.10-module.m08.ver0.8.md	332	chots6	Nhập bù có căn cứ	chots6
+F48.A5	Kiểm sự cố lô trước chốt	use-case.10-module.m08.ver0.8.md	334	chots3	Đủ để chốt?	chots3
+F48.E1	Chưa đủ điều kiện hoặc nguồn thay đổi trước chốt	use-case.10-module.m08.ver0.8.md	338	chots7	Giữ ngày mở	chots3, chots7
+F48.E2	Nhập bù trùng, thiếu căn cứ nguồn hoặc tiền chưa rõ	use-case.10-module.m08.ver0.8.md	339	chots6	Nhập bù có căn cứ	chots6
+F48.E3	Lỗi kết nối hoặc lỗi lưu	use-case.10-module.m08.ver0.8.md	340	chots7	Giữ ngày mở	
+F49	Hiển thị và theo dõi danh sách đơn hàng tại bếp	use-case.10-module.m09.ver0.5.md	38	xuats1	Chọn đơn chờ	gius4, gius5, xuats1, phiens7
+F49.A1	Đơn sang ngày mới còn chờ	use-case.10-module.m09.ver0.5.md	60	xuats1	Chọn đơn chờ	
+F49.A2	Đơn chưa hiện hoặc màn hình mở lại	use-case.10-module.m09.ver0.5.md	61	gius5	Chờ bếp nhận	
+F49.A3	Thoát hoặc thu hồi phiên	use-case.10-module.m09.ver0.5.md	62	phiens7	Kích hoạt ca	
+F49.A4	Tra cứu hồ sơ giao, mẻ hoặc phân bổ lịch sử	use-case.10-module.m09.ver0.5.md	63	xuats1	Chọn đơn chờ	
+F49.E1	Phiên hết hiệu lực, sai phạm vi hoặc lấy dữ liệu tiền	use-case.10-module.m09.ver0.5.md	67	phiens7	Kích hoạt ca	
+F49.E2	Lỗi tải hàng chờ	use-case.10-module.m09.ver0.5.md	68	gius5	Chờ bếp nhận	
+F50	Tiếp nhận đơn hàng và bắt đầu chế biến	use-case.10-module.m09.ver0.5.md	70	xuats2	Đủ để xuất?	indexs5, gius5, xuats1, xuats2, xuats3, bus6, lamlais7
+F50.A1	Công thức hoặc tình trạng lô thay đổi	use-case.10-module.m09.ver0.5.md	92	xuats2	Đủ để xuất?	
+F50.A2	Có nguồn nhập bổ sung hoặc vấn đề đã xác minh xong	use-case.10-module.m09.ver0.5.md	93	bus4	Thử nhận lại	bus4
+F50.A3	Đơn chứa đồ uống hoặc nhiều món dùng chung nguyên liệu	use-case.10-module.m09.ver0.5.md	94	xuats2	Đủ để xuất?	
+F50.A4	Gửi lại sau mất phản hồi	use-case.10-module.m09.ver0.5.md	95	xuats10	Tra mã thao tác	xuats10
+F50.A5	Món bị tắt sau xác nhận hoặc còn lô từ ngày trước	use-case.10-module.m09.ver0.5.md	96	bans5	Xét lại khi nhận	bus5, bans5
+F50.E1	Thiếu nguồn, giá trị hoặc căn cứ xuất	use-case.10-module.m09.ver0.5.md	100	xuats9	Chặn cả đơn	indexs13, xuats9, thieus1
+F50.E2	Hủy và tiếp nhận đồng thời	use-case.10-module.m09.ver0.5.md	101	xuats8	Dừng nhận	xuats8, huydons1
+F50.E3	Sai phiên, tiến độ, số phần hoặc yêu cầu tiếp nhận một phần	use-case.10-module.m09.ver0.5.md	102	xuats1	Chọn đơn chờ	
+F50.E4	Lỗi ghi bắt buộc hoặc điều kiện đổi tại mốc ghi	use-case.10-module.m09.ver0.5.md	103	xuats10	Tra mã thao tác	xuats10
+F51	Xác nhận hoàn thành đơn hàng	use-case.10-module.m09.ver0.5.md	105	xuats5	Hoàn thành	indexs5, xuats4, xuats5, lamlais5
+F51.A1	Đơn mang đi	use-case.10-module.m09.ver0.5.md	127	xuats5	Hoàn thành	
+F51.A2	Khách chưa đến nhận hoặc chưa lấy đủ	use-case.10-module.m09.ver0.5.md	128	xuats5	Hoàn thành	
+F51.A3	Gửi lại hoặc chỉ nhật ký, tổng hợp lỗi	use-case.10-module.m09.ver0.5.md	129	xuats5	Hoàn thành	
+F51.E1	Chưa tiếp nhận, hủy toàn bộ hoặc còn phần không đạt	use-case.10-module.m09.ver0.5.md	133	xuats4	Chế biến	
+F51.E2	Sai phiên, xung đột hoặc lỗi ghi	use-case.10-module.m09.ver0.5.md	134	xuats5	Hoàn thành	
+F52	Báo cáo và xử lý sự cố trong quá trình chế biến	use-case.10-module.m09.ver0.5.md	136	saus1	Báo sự việc	xuats4, huydons6, saus1
+F52.A1	Hết nguyên liệu thực tế hoặc đơn đã thu tiền thiếu nguồn	use-case.10-module.m09.ver0.5.md	158	thieus2	Báo sự cố	indexs13, khoas6, xuats9, thieus2, thieus7, bus4, bus7
+F52.A2	Nguyên liệu hư hỏng	use-case.10-module.m09.ver0.5.md	159	saus2	Đã xuất chưa?	xuats7, saus2
+F52.A3	Không thể chế biến	use-case.10-module.m09.ver0.5.md	160	thieus7	Xét hủy đơn	
+F52.A4	Làm sai món hoặc có phần không đạt	use-case.10-module.m09.ver0.5.md	161	lamlais1	Ghi phần lỗi	saus5, lamlais1
+F52.A5	Yêu cầu làm lại	use-case.10-module.m09.ver0.5.md	162	lamlais1	Ghi phần lỗi	saus5, lamlais1, lamlais2, lamlais3, lamlais4, lamlais6, lamlais9
+F52.A6	Khách không đến nhận món	use-case.10-module.m09.ver0.5.md	163	saus1	Báo sự việc	
+F52.A7	Lấy sai lô hoặc cần đính chính bằng chứng	use-case.10-module.m09.ver0.5.md	164	lechs7	Bù A, ghi B	lechs1
+F52.A8	Sự cố liên quan kiểm kê hoặc hạn dùng	use-case.10-module.m09.ver0.5.md	165	thieus5	Kiểm kê nhanh	khoas1
+F52.A9	Xác nhận tình trạng giao khi có sự cố	use-case.10-module.m09.ver0.5.md	167	saus5	Xét làm lại	saus5
+F52.A10	Đính chính kết luận giao	use-case.10-module.m09.ver0.5.md	169	saus5	Xét làm lại	saus5
+F52.E1	Chưa có căn cứ, số liệu vượt nguồn hoặc còn hồ sơ trùng	use-case.10-module.m09.ver0.5.md	173	thieus6	Chờ xác minh	thieus6, saus8
+F52.E2	Yêu cầu làm lại phần đã hủy hoặc đang ngoài quyền	use-case.10-module.m09.ver0.5.md	174	lamlais8	Từ chối ghi	lamlais8
+F52.E3	Lỗi ghi hoặc chưa xác định kết quả	use-case.10-module.m09.ver0.5.md	175	saus1	Báo sự việc	
+F53	Tổng hợp doanh thu, chi phí và kết quả kinh doanh	use-case.10-module.m10.ver0.4.md	43	baos2	Tổng hợp kỳ	baos2
+F53.A1	Quản lý chi phí nội bộ	use-case.10-module.m10.ver0.4.md	65	baos2	Tổng hợp kỳ	
+F53.A2	Bill thay thế, hoàn hoặc làm lại	use-case.10-module.m10.ver0.4.md	66	baos2	Tổng hợp kỳ	
+F53.A3	Kỳ thiếu chi phí hoặc có ngoại lệ nhập bù	use-case.10-module.m10.ver0.4.md	67	baos2	Tổng hợp kỳ	
+F53.E1	Ngoài quyền hoặc nguồn chưa đối soát được	use-case.10-module.m10.ver0.4.md	71	baos2	Tổng hợp kỳ	
+F54	Thống kê tình hình tiêu thụ món ăn	use-case.10-module.m10.ver0.4.md	73	baos2	Tổng hợp kỳ	baos2
+F54.A1	Giới hạn trần hoặc hết nguyên liệu	use-case.10-module.m10.ver0.4.md	95	baos2	Tổng hợp kỳ	
+F54.A2	Món đổi tên, đã ngừng hoặc thay bill	use-case.10-module.m10.ver0.4.md	96	baos2	Tổng hợp kỳ	
+F54.E1	Số lượng thiếu, lỗi tải hoặc truy cập tiền ngoài quyền	use-case.10-module.m10.ver0.4.md	100	baos2	Tổng hợp kỳ	
+F55	Báo cáo nhập, xuất và tồn kho nguyên liệu	use-case.10-module.m10.ver0.4.md	102	baos2	Tổng hợp kỳ	indexs12, baos2
+F55.A1	Phiếu đảo hoặc điều chỉnh khác kỳ	use-case.10-module.m10.ver0.4.md	124	baos2	Tổng hợp kỳ	
+F55.A2	Hàng đã giữ hoặc đang kiểm	use-case.10-module.m10.ver0.4.md	125	baos2	Tổng hợp kỳ	
+F55.E1	Chênh tổng/lô hoặc lỗi tải	use-case.10-module.m10.ver0.4.md	129	baos8	Ghi phần thiếu	baos8
+F56	Báo cáo hao hụt và tổn thất nguyên liệu	use-case.10-module.m10.ver0.4.md	131	baos2	Tổng hợp kỳ	indexs12, baos2
+F56.A1	Xuất 4 kg có 0,4 kg hao hụt đã phân loại	use-case.10-module.m10.ver0.4.md	153	saus4	Đọc tổn thất	saus4
+F56.A2	Làm lại dưới ngưỡng hoặc lượng chưa xác minh	use-case.10-module.m10.ver0.4.md	154	lamlais5	Hậu kiểm ca	
+F56.E1	Nguồn xử lý trùng hoặc chưa đối soát	use-case.10-module.m10.ver0.4.md	158	baos2	Tổng hợp kỳ	
+F57	Cảnh báo nguyên liệu sắp hết và hết hàng	use-case.10-module.m10.ver0.4.md	160	baos6	Rà bổ sung	los10, baos6
+F57.A1	Ngưỡng chưa đặt hoặc tồn có giữ treo	use-case.10-module.m10.ver0.4.md	182	baos6	Rà bổ sung	
+F57.E1	Dữ liệu tồn/giữ thiếu	use-case.10-module.m10.ver0.4.md	186	baos6	Rà bổ sung	
+F58	Cảnh báo nguyên liệu sắp hết hạn và đã hết hạn	use-case.10-module.m10.ver0.4.md	188	baos7	Kiểm hạn lô	los2, baos7
+F58.A1	Sắp hết hạn chuyển thành hết hạn	use-case.10-module.m10.ver0.4.md	210	baos7	Kiểm hạn lô	los9
+F58.A2	Lô hết hạn đang giữ hoặc bị cách ly	use-case.10-module.m10.ver0.4.md	211	baos7	Kiểm hạn lô	
+F58.E1	Thiếu hạn bắt buộc, không theo dõi hạn, lỗi quét hoặc cấu hình không hợp lệ	use-case.10-module.m10.ver0.4.md	215	baos7	Kiểm hạn lô	
+F59	Ước lượng nguy cơ dư thừa trước hạn và phát hiện tồn chậm	use-case.10-module.m10.ver0.4.md	217	baos3	Xét bất thường	baos3
+F59.A1	Dữ liệu đủ và tốc độ bằng 0	use-case.10-module.m10.ver0.4.md	239	baos3	Xét bất thường	
+F59.A2	Lô không theo dõi hạn hoặc đã mất điều kiện	use-case.10-module.m10.ver0.4.md	240	baos3	Xét bất thường	
+F59.A3	Kết quả thay đổi hoặc hoàn khác kỳ	use-case.10-module.m10.ver0.4.md	241	baos3	Xét bất thường	
+F59.E1	Thiếu kỳ, thiếu cấu hình hoặc lượng ròng âm	use-case.10-module.m10.ver0.4.md	245	baos8	Ghi phần thiếu	baos8
+F60	Phát hiện và cảnh báo chênh lệch tồn kho bất thường	use-case.10-module.m10.ver0.4.md	247	baos3	Xét bất thường	baos3, baos4
+F60.A1	Chưa rõ nguyên nhân hoặc có kết quả khác kỳ	use-case.10-module.m10.ver0.4.md	270	baos8	Ghi phần thiếu	baos8
+F60.A2	Không có số dư chốt dương hoặc đếm chưa đủ	use-case.10-module.m10.ver0.4.md	271	baos3	Xét bất thường	
+F60.E1	Sự việc đã có cảnh báo hoặc thiếu cấu hình	use-case.10-module.m10.ver0.4.md	275	baos4	Mở cảnh báo	
+F61	Thống kê hỗ trợ đánh giá định lượng và nguồn cung cấp	use-case.10-module.m10.ver0.4.md	277	baos3	Xét bất thường	baos3
+F61.A1	Trộn hàng hoặc không biết lô thực lấy	use-case.10-module.m10.ver0.4.md	299	baos3	Xét bất thường	
+F61.A2	Thay đổi công thức hoặc giá mua	use-case.10-module.m10.ver0.4.md	300	baos3	Xét bất thường	
+F61.E1	Chứng từ bị đảo, nguồn không đủ hoặc sai quyền	use-case.10-module.m10.ver0.4.md	304	baos3	Xét bất thường	
+F62	Quản lý, cấu hình và theo dõi xử lý cảnh báo	use-case.10-module.m10.ver0.4.md	306	baos5	Kết thúc mục	lamlais2, baos4, baos5
+F62.A1	Hậu kiểm cuối ca một lần làm lại trong ngưỡng	use-case.10-module.m10.ver0.4.md	328	lamlais5	Hậu kiểm ca	lamlais5
+F62.A2	Đổi ngưỡng hoặc chuyển loại cảnh báo	use-case.10-module.m10.ver0.4.md	329	baos7	Kiểm hạn lô	baos7
+F62.A3	Chưa đủ căn cứ đóng	use-case.10-module.m10.ver0.4.md	330	baos5	Kết thúc mục	baos5
+F62.E1	Sai quyền, cấu hình không hợp lệ hoặc lưu chưa xác định	use-case.10-module.m10.ver0.4.md	334	baos4	Mở cảnh báo	
+F62.E2	Tác vụ cảnh báo lỗi hoặc quét lại	use-case.10-module.m10.ver0.4.md	335	baos4	Mở cảnh báo	

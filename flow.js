@@ -26,10 +26,10 @@ const journeys=[
 ['Bếp tiếp nhận',['50 Kiểm lại','31 Ghi xuất','51 Hoàn thành']],
 ['Kiểm kê',['36 Mở phiên','37 Đếm','38 Đối chiếu','39 Duyệt','60 Cảnh báo']]]
 $('main').innerHTML=`<div class="home"><div class="eyebrow">AIMS &nbsp; / &nbsp; SƠ ĐỒ TÍCH HỢP</div><div class="title"><h1>Luồng nghiệp vụ AIMS</h1><a class="cta" href="overview.html">Mở sơ đồ Archify &nbsp; ↗</a></div>
-<p class="stats">10 module &nbsp; · &nbsp; 62 sơ đồ chức năng &nbsp; · &nbsp; 406 nhánh thay thế &nbsp; · &nbsp; 287 ngoại lệ</p>
+<p class="stats">10 module &nbsp; · &nbsp; 62 sơ đồ chức năng &nbsp; · &nbsp; 414 nhánh thay thế &nbsp; · &nbsp; 287 ngoại lệ</p>
 <div class="journeys">${journeys.map(([t,seq])=>`<div><strong>${t}</strong><section>${seq.map(v=>`<a href="F${v.slice(0,2)}.html">${v.slice(3)} <small>F${v.slice(0,2)}</small></a>`).join('<em>→</em>')}</section></div>`).join('')}</div>
 <h2>Chọn module hoặc chức năng</h2><div class="grid">${catalog.map(u=>`<article><a class="mod" href="${u.id}.html"><b>${u.id}</b> ${u.name} <span>↗</span></a>${u.fs.map(n=>`<a class="row" href="${n}.html"><b>${n}</b> ${esc(pages[n].name)} <small>${pages[n].nA+pages[n].nE} nhánh</small></a>`).join('')}</article>`).join('')}</div>
-<footer>UC Detail hiện hành · 27.12.2026 &nbsp; / &nbsp; Kiến trúc v0.12 · mục 4.1 · Một nhà hàng, một kho bếp</footer></div>`
+<footer>UC Detail làm việc Q1–Q6 · 28.12.2026 &nbsp; / &nbsp; Kiến trúc v0.13 · mục 4.1 · Một nhà hàng, một kho bếp</footer></div>`
 }
 
 function reader(){
@@ -100,7 +100,7 @@ if(c&&['F03.A8','F03.A13','F21.A2','F53.A1'].includes(c.code)&&n===1)why='Lối 
 let source=c?' · dòng '+c.ln:' · dòng '+step.ln
 notes.innerHTML=`<div class="nhead"><strong>${c?c.code+' · '+esc(c.t):'Bước '+n+' · '+esc(step.label)}</strong><button id="close" aria-label="Đóng chi tiết">×</button></div>
 <div class="body">${c?`<div class="jump">Rẽ từ ${c.froms.map(v=>`<a href="#s${v}">Bước ${v} · ${f.steps[v-1].label}</a>`).join(' hoặc ')}${nested?' qua <a href="#A9">F03.A9</a>':''} &nbsp; · &nbsp; ${esc(c.role)}</div><p>${ref(c.body)}</p>`:`<p>${ref(step.t)}</p><div class="jump">${f.codes.filter(c=>c.froms.includes(n)).map(c=>`<a href="#${c.k}${n===c.froms[0]?'':'b'+n}">${c.k}</a>`).join(' ')}</div>`}
-${warn?'<p class="warn"><b>Cần xác minh</b> · Ai được tái phân bổ giữ riêng ngoài F50? Dự thảo Phase 3A, DC-INV-11 dòng 695 nêu nhân viên kho hoặc quản lý dùng phiên cá nhân. UC đích chưa chốt quyền này.</p>':''}
+${warn?'<p class="warn"><b>Q1 đã chốt</b> · Chỉ Workflow tự bù giữ. Kho xác minh nguồn, Manager đối soát tranh nguồn. Không có lệnh bù tay cho người dùng.</p>':''}
 <div class="srcnote"><a href="UC-${id}.html#${k}">${m.file}${source} ↗</a> · ${m.id} · ${esc(m.owner)}${c?" · "+why:""}</div></div>`
 notes.hidden=false;$('#close').onclick=closeNotes
 resize()
